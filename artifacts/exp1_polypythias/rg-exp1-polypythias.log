@@ -1,0 +1,150 @@
+[{"stream_name":"stdout","time":34.985192836,"data":"[Exp1] Detected GPUs: 2\n"}
+,{"stream_name":"stderr","time":35.225798895,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":36.176290277,"data":"[Exp1] Loaded 1000 Pile background sentences from /kaggle/input/datasets/ans002/rg-code-and-bg/bg_sentences_pythia.jsonl\n"}
+,{"stream_name":"stdout","time":36.391638154,"data":"[Exp1 | cuda:0] Starting primary (EleutherAI/pythia-160m)...\n"}
+,{"stream_name":"stdout","time":36.391671869,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step8000...\n"}
+,{"stream_name":"stdout","time":36.392535611,"data":"[Exp1 | cuda:1] Starting data_seed1 (EleutherAI/pythia-160m-data-seed1)...\n"}
+,{"stream_name":"stdout","time":36.393502273,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step8000...\n"}
+,{"stream_name":"stderr","time":45.879952451,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2000.36it/s]\n"}
+,{"stream_name":"stderr","time":46.231009168,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:28,  5.15it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 536.02it/s]\n"}
+,{"stream_name":"stdout","time":65.203292048,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step1000...\n"}
+,{"stream_name":"stdout","time":65.318939771,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step1000...\n"}
+,{"stream_name":"stderr","time":72.455335373,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2439.96it/s]\n"}
+,{"stream_name":"stderr","time":73.902145898,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:18,  8.00it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 761.79it/s]\n"}
+,{"stream_name":"stdout","time":88.966916979,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step2000...\n"}
+,{"stream_name":"stdout","time":90.707387843,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step2000...\n"}
+,{"stream_name":"stderr","time":94.950374262,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1992.29it/s]\n"}
+,{"stream_name":"stderr","time":96.828152018,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:23,  6.22it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 647.00it/s]\n"}
+,{"stream_name":"stdout","time":111.003456021,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step4000...\n"}
+,{"stream_name":"stdout","time":113.693400347,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step4000...\n"}
+,{"stream_name":"stderr","time":116.400285992,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2225.94it/s]\n"}
+,{"stream_name":"stderr","time":118.20249088,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:19,  7.37it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 783.97it/s]\n"}
+,{"stream_name":"stdout","time":132.538239247,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step8000...\n"}
+,{"stream_name":"stderr","time":132.738229731,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2467.76it/s]\n"}
+,{"stream_name":"stdout","time":134.496649414,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step8000...\n"}
+,{"stream_name":"stderr","time":134.86839093,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:21,  6.85it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 906.76it/s]\n"}
+,{"stream_name":"stdout","time":148.858768232,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step16000...\n"}
+,{"stream_name":"stdout","time":151.170912129,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step16000...\n"}
+,{"stream_name":"stderr","time":154.627847787,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:16,  8.84it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1014.35it/s]\n"}
+,{"stream_name":"stderr","time":159.639064943,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1938.21it/s]\n"}
+,{"stream_name":"stdout","time":170.072416577,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step32000...\n"}
+,{"stream_name":"stderr","time":173.754665563,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:16,  8.99it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 910.71it/s]\n"}
+,{"stream_name":"stdout","time":175.544572713,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step32000...\n"}
+,{"stream_name":"stderr","time":180.448013654,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1865.26it/s]\n"}
+,{"stream_name":"stdout","time":189.132148618,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step64000...\n"}
+,{"stream_name":"stderr","time":192.7552535,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:17,  8.33it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 937.00it/s]\n"}
+,{"stream_name":"stdout","time":195.939397966,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step64000...\n"}
+,{"stream_name":"stderr","time":200.776311979,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2319.54it/s]\n"}
+,{"stream_name":"stdout","time":208.318243042,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step96000...\n"}
+,{"stream_name":"stderr","time":212.062356249,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:18,  7.77it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 934.30it/s]\n"}
+,{"stream_name":"stdout","time":216.600178072,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step96000...\n"}
+,{"stream_name":"stderr","time":221.586366138,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2210.86it/s]\n"}
+,{"stream_name":"stdout","time":227.815279998,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-data-seed1 @ step143000...\n"}
+,{"stream_name":"stderr","time":232.348678933,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:16,  9.04it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1063.91it/s]\n"}
+,{"stream_name":"stdout","time":237.409757341,"data":"  [cuda:0] Loading EleutherAI/pythia-160m @ step143000...\n"}
+,{"stream_name":"stderr","time":242.28474077,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2449.26it/s]\n"}
+,{"stream_name":"stdout","time":248.045514195,"data":"[Exp1 | cuda:1] Finished data_seed1 in 211.7s.\n"}
+,{"stream_name":"stdout","time":248.303497818,"data":"[Exp1 | cuda:1] Starting joint_seed1 (EleutherAI/pythia-160m-seed1)...\n"}
+,{"stream_name":"stdout","time":248.303534734,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step8000...\n"}
+,{"stream_name":"stderr","time":251.917429951,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|▏         | 2/148 [00:00\u003c00:09, 14.78it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 888.26it/s]\n"}
+,{"stream_name":"stdout","time":259.092401873,"data":"[Exp1 | cuda:0] Finished primary in 222.7s.\n"}
+,{"stream_name":"stdout","time":259.326202835,"data":"[Exp1 | cuda:0] Starting weight_seed1 (EleutherAI/pythia-160m-weight-seed1)...\n"}
+,{"stream_name":"stdout","time":259.326264688,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step8000...\n"}
+,{"stream_name":"stderr","time":262.982228917,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|▏         | 2/148 [00:00\u003c00:09, 15.36it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 909.01it/s]\n"}
+,{"stream_name":"stdout","time":267.925538904,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step1000...\n"}
+,{"stream_name":"stderr","time":271.523092471,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:21,  6.81it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 756.21it/s]\n"}
+,{"stream_name":"stdout","time":277.766323742,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step1000...\n"}
+,{"stream_name":"stderr","time":281.515867697,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:21,  6.76it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 806.13it/s]\n"}
+,{"stream_name":"stdout","time":287.027611954,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step2000...\n"}
+,{"stream_name":"stderr","time":290.69377704,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:24,  6.03it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 804.69it/s]\n"}
+,{"stream_name":"stdout","time":297.59067707,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step2000...\n"}
+,{"stream_name":"stderr","time":301.348197952,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:17,  8.30it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 676.01it/s]\n"}
+,{"stream_name":"stdout","time":306.525847032,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step4000...\n"}
+,{"stream_name":"stderr","time":310.127497907,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:29,  4.92it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 684.38it/s]\n"}
+,{"stream_name":"stdout","time":317.333289377,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step4000...\n"}
+,{"stream_name":"stderr","time":320.972219753,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:15,  9.24it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 784.89it/s]\n"}
+,{"stream_name":"stdout","time":325.64996324,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step8000...\n"}
+,{"stream_name":"stderr","time":325.998083543,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:16,  8.97it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1009.93it/s]\n"}
+,{"stream_name":"stdout","time":337.298351728,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step8000...\n"}
+,{"stream_name":"stderr","time":337.725662544,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:  14%|█▎        | 20/148 [00:00\u003c00:00, 199.91it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1190.71it/s]\n"}
+,{"stream_name":"stdout","time":341.996828296,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step16000...\n"}
+,{"stream_name":"stderr","time":345.893642023,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:15,  9.41it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1009.83it/s]\n"}
+,{"stream_name":"stdout","time":353.353757436,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step16000...\n"}
+,{"stream_name":"stderr","time":357.35345403,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:24,  6.11it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 742.08it/s]\n"}
+,{"stream_name":"stdout","time":361.55027903,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step32000...\n"}
+,{"stream_name":"stderr","time":365.310994863,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:24,  6.06it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 823.21it/s]\n"}
+,{"stream_name":"stdout","time":373.250072177,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step32000...\n"}
+,{"stream_name":"stderr","time":376.982167744,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:18,  7.76it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 918.86it/s]\n"}
+,{"stream_name":"stdout","time":380.958676356,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step64000...\n"}
+,{"stream_name":"stderr","time":384.560854014,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|▏         | 2/148 [00:00\u003c00:10, 13.28it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 889.02it/s]\n"}
+,{"stream_name":"stdout","time":393.177864852,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step64000...\n"}
+,{"stream_name":"stderr","time":396.75620342,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:15,  9.25it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1062.01it/s]\n"}
+,{"stream_name":"stdout","time":400.25848355,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step96000...\n"}
+,{"stream_name":"stderr","time":404.738229987,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:17,  8.20it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 737.11it/s]\n"}
+,{"stream_name":"stdout","time":412.736224112,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step96000...\n"}
+,{"stream_name":"stderr","time":416.665432325,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00\u003c00:22,  6.57it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 790.45it/s]\n"}
+,{"stream_name":"stdout","time":420.320687413,"data":"  [cuda:1] Loading EleutherAI/pythia-160m-seed1 @ step143000...\n"}
+,{"stream_name":"stderr","time":423.885413626,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   1%|▏         | 2/148 [00:00\u003c00:10, 13.72it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 961.11it/s]\n"}
+,{"stream_name":"stdout","time":432.705558592,"data":"  [cuda:0] Loading EleutherAI/pythia-160m-weight-seed1 @ step143000...\n"}
+,{"stream_name":"stderr","time":436.240085025,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:  25%|██▌       | 37/148 [00:00\u003c00:00, 369.98it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 1150.29it/s]\n"}
+,{"stream_name":"stdout","time":439.756407786,"data":"[Exp1 | cuda:1] Finished joint_seed1 in 191.5s.\n"}
+,{"stream_name":"stdout","time":450.307920499,"data":"[Exp1 | cuda:0] Finished weight_seed1 in 191.0s.\n"}
+,{"stream_name":"stdout","time":450.712525617,"data":"[Exp1] DONE in 416.0s! Wrote /kaggle/working/exp1_polypythias_results.json and /kaggle/working/exp1_report.md\n"}
+,{"stream_name":"stdout","time":450.712557173,"data":"\n"}
+,{"stream_name":"stdout","time":450.712562767,"data":"# Experiment 1 Report — PolyPythias Observational Baseline (`W2` Natural Chains)\n"}
+,{"stream_name":"stdout","time":450.712568943,"data":"\n"}
+,{"stream_name":"stdout","time":450.712573897,"data":"## 1. Verified Public Checkpoint Repositories \u0026 Setup\n"}
+,{"stream_name":"stdout","time":450.712579782,"data":"- **Chains:** 16 natural real-word developmental chains (8 `morphological`, 8 `taxonomic`), 40 held-out positives + 40 matched negatives per hop, 1,000 Pile background sentences.\n"}
+,{"stream_name":"stdout","time":450.712585544,"data":"- **Anchor Screening Checkpoint (`N1`):** `step8000` (independently screened per seed, top `k in [1, 5, 10]` + layer/RMS-matched random controls).\n"}
+,{"stream_name":"stdout","time":450.712591445,"data":"- **Tracked Pretraining Checkpoints:** `[1000, 2000, 4000, 8000, 16000, 32000, 64000, 96000, 143000]`.\n"}
+,{"stream_name":"stdout","time":450.712596749,"data":"\n"}
+,{"stream_name":"stdout","time":450.712601639,"data":"| Seed Label | HuggingFace Repo | Seed Variant |\n"}
+,{"stream_name":"stdout","time":450.712606826,"data":"| :--- | :--- | :--- |\n"}
+,{"stream_name":"stdout","time":450.712612118,"data":"| `primary` | `EleutherAI/pythia-160m` | Primary Pythia-160M training run |\n"}
+,{"stream_name":"stdout","time":450.712617358,"data":"| `joint_seed1` | `EleutherAI/pythia-160m-seed1` | PolyPythias seed1 (different data order + different weight init) |\n"}
+,{"stream_name":"stdout","time":450.712622673,"data":"| `weight_seed1` | `EleutherAI/pythia-160m-weight-seed1` | PolyPythias weight-seed1 (same data order, different weight init) |\n"}
+,{"stream_name":"stdout","time":450.712628473,"data":"| `data_seed1` | `EleutherAI/pythia-160m-data-seed1` | PolyPythias data-seed1 (same weight init, different data order) |\n"}
+,{"stream_name":"stdout","time":450.712634019,"data":"\n"}
+,{"stream_name":"stdout","time":450.712649623,"data":"## 2. Selectivity Trajectories, Discrete Reach \u0026 Step-by-Step Onset Ordering (`k=5`)\n"}
+,{"stream_name":"stdout","time":450.712654165,"data":"\n"}
+,{"stream_name":"stdout","time":450.712658039,"data":"| Seed | Unit | `root` Final AUROC | `w1` Final (`Δ`, Reach) | `wk` Final (`Δ`, Reach) | `ep` Final (`Δ`, Reach) | Mean `t_onset` (`r / w1 / wk / ep`) | Ordering `ti \u003c= tj` | Kendall `τ` (CP / ≥0.70) |\n"}
+,{"stream_name":"stdout","time":450.712663127,"data":"| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n"}
+,{"stream_name":"stdout","time":450.712667313,"data":"| `primary` | `root_neurons` | `0.995` | `0.809` (`+0.078`, `9/16`) | `0.773` (`+0.007`, `9/16`) | `0.712` (`-0.073`, `5/16`) | `— / 2000 / 1000 / 1333` | `66.7% (3p)` | `-0.208` / `+0.146` |\n"}
+,{"stream_name":"stdout","time":450.712671908,"data":"| `primary` | `random_controls` | `0.546` | `0.643` (`+0.123`, `4/16`) | `0.598` (`+0.082`, `6/16`) | `0.596` (`+0.088`, `5/16`) | `1500 / 11400 / 10200 / 23000` | `85.7% (7p)` | `-0.021` / `+0.031` |\n"}
+,{"stream_name":"stdout","time":450.712677673,"data":"| `weight_seed1` | `root_neurons` | `0.943` | `0.800` (`+0.095`, `7/16`) | `0.729` (`+0.125`, `10/16`) | `0.683` (`-0.029`, `5/16`) | `— / 1333 / 8750 / 18500` | `100.0% (2p)` | `-0.125` / `+0.208` |\n"}
+,{"stream_name":"stdout","time":450.712682465,"data":"| `weight_seed1` | `random_controls` | `0.546` | `0.513` (`-0.015`, `6/16`) | `0.628` (`+0.100`, `7/16`) | `0.700` (`+0.177`, `6/16`) | `7000 / 3500 / 18666 / 1285` | `58.3% (12p)` | `-0.146` / `+0.010` |\n"}
+,{"stream_name":"stdout","time":450.712687102,"data":"| `data_seed1` | `root_neurons` | `0.995` | `0.760` (`-0.096`, `1/16`) | `0.762` (`-0.041`, `4/16`) | `0.751` (`+0.154`, `6/16`) | `1000 / 1333 / 2500 / 1800` | `100.0% (5p)` | `-0.104` / `+0.250` |\n"}
+,{"stream_name":"stdout","time":450.712691822,"data":"| `data_seed1` | `random_controls` | `0.561` | `0.707` (`+0.195`, `8/16`) | `0.679` (`+0.149`, `7/16`) | `0.574` (`+0.077`, `4/16`) | `16250 / 9500 / 14000 / 20000` | `79.0% (19p)` | `+0.021` / `+0.208` |\n"}
+,{"stream_name":"stdout","time":450.712696493,"data":"| `joint_seed1` | `root_neurons` | `0.996` | `0.786` (`+0.041`, `7/16`) | `0.799` (`+0.115`, `8/16`) | `0.687` (`+0.106`, `7/16`) | `— / 1000 / 5600 / 7600` | `100.0% (4p)` | `-0.156` / `+0.344` |\n"}
+,{"stream_name":"stdout","time":450.712701277,"data":"| `joint_seed1` | `random_controls` | `0.529` | `0.442` (`-0.061`, `3/16`) | `0.531` (`+0.057`, `5/16`) | `0.596` (`+0.137`, `9/16`) | `24333 / 12000 / 7750 / 4333` | `62.5% (8p)` | `-0.156` / `+0.000` |\n"}
+,{"stream_name":"stdout","time":450.712705945,"data":"\n"}
+,{"stream_name":"stdout","time":450.712709813,"data":"## 3. Decoupled Seed Consistency: Weight-Init vs. Data-Order (`k=5`, `N1` Root Neurons)\n"}
+,{"stream_name":"stdout","time":450.71271414,"data":"\n"}
+,{"stream_name":"stdout","time":450.712717956,"data":"| Seed Comparison | Hop | Final AUROC Pearson `r` | Final AUROC Spearman `ρ` | `ΔAUROC` Pearson `r` | `log2(t_onset)` Pearson `r` (`n`) |\n"}
+,{"stream_name":"stdout","time":450.712722499,"data":"| :--- | :---: | :---: | :---: | :---: | :---: |\n"}
+,{"stream_name":"stdout","time":450.712726636,"data":"| `primary_vs_weight_seed1` | `w1` | `-0.178` | `-0.250` | `+0.062` | `—` (`1`) |\n"}
+,{"stream_name":"stdout","time":450.712730902,"data":"| `primary_vs_weight_seed1` | `wk` | `+0.276` | `+0.147` | `+0.364` | `—` (`1`) |\n"}
+,{"stream_name":"stdout","time":450.712735123,"data":"| `primary_vs_weight_seed1` | `endpoint` | `+0.002` | `+0.024` | `+0.188` | `—` (`1`) |\n"}
+,{"stream_name":"stdout","time":450.712739483,"data":"| `primary_vs_data_seed1` | `w1` | `+0.020` | `+0.056` | `+0.044` | `—` (`0`) |\n"}
+,{"stream_name":"stdout","time":450.712743745,"data":"| `primary_vs_data_seed1` | `wk` | `+0.572` | `+0.524` | `+0.706` | `—` (`1`) |\n"}
+,{"stream_name":"stdout","time":450.712752533,"data":"| `primary_vs_data_seed1` | `endpoint` | `+0.488` | `+0.485` | `+0.318` | `—` (`2`) |\n"}
+,{"stream_name":"stdout","time":450.71275711,"data":"| `primary_vs_joint_seed1` | `w1` | `+0.447` | `+0.335` | `+0.206` | `—` (`0`) |\n"}
+,{"stream_name":"stdout","time":450.712761858,"data":"| `primary_vs_joint_seed1` | `wk` | `+0.627` | `+0.521` | `+0.426` | `—` (`3`) |\n"}
+,{"stream_name":"stdout","time":450.712766158,"data":"| `primary_vs_joint_seed1` | `endpoint` | `+0.313` | `+0.244` | `-0.010` | `—` (`1`) |\n"}
+,{"stream_name":"stdout","time":450.712770102,"data":"\n"}
+,{"stream_name":"stdout","time":450.712773758,"data":"## 4. Family Breakdown: Morphological (`n=8`) vs. Taxonomic (`n=8`) (`k=5`, Mean Across Seeds)\n"}
+,{"stream_name":"stdout","time":450.712778293,"data":"\n"}
+,{"stream_name":"stdout","time":450.712782174,"data":"| Family | Unit | `root` Final AUROC | `w1` Final AUROC (`Δ`) | `wk` Final AUROC (`Δ`) | `endpoint` Final AUROC (`Δ`) |\n"}
+,{"stream_name":"stdout","time":450.712786566,"data":"| :--- | :--- | :---: | :---: | :---: | :---: |\n"}
+,{"stream_name":"stdout","time":450.712790516,"data":"| `morphological` | `root_neurons` | `0.968` | `0.760` (`+0.064`) | `0.732` (`+0.087`) | `0.717` (`+0.040`) |\n"}
+,{"stream_name":"stdout","time":450.712794894,"data":"| `morphological` | `random_controls` | `0.587` | `0.608` (`+0.095`) | `0.676` (`+0.198`) | `0.550` (`+0.070`) |\n"}
+,{"stream_name":"stdout","time":450.712798917,"data":"| `taxonomic` | `root_neurons` | `0.996` | `0.817` (`-0.004`) | `0.799` (`+0.016`) | `0.700` (`+0.040`) |\n"}
+,{"stream_name":"stdout","time":450.712803177,"data":"| `taxonomic` | `random_controls` | `0.504` | `0.544` (`+0.026`) | `0.541` (`-0.005`) | `0.683` (`+0.169`) |\n"}
+,{"stream_name":"stdout","time":450.712807485,"data":"\n"}
+,{"stream_name":"stderr","time":457.736892915,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":457.736927444,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":457.996963,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":457.997002031,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":458.812687185,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":459.884145807,"data":"[NbConvertApp] Writing 308879 bytes to __results__.html\n"}
+]

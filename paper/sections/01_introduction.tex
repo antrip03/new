@@ -1,0 +1,42 @@
+\section{Introduction}
+\label{sec:intro}
+
+Individual MLP neurons inside trained language models frequently fire on seemingly unrelated concepts.
+Superposition explains this polysemanticity through capacity pressure, arguing that models pack more features than dimensions by sharing neurons across nearly orthogonal directions \citep{elhage2022toy}.
+An alternative hypothesis is recursive generalization \citep{cammarata2026recursive}.
+Under recursive generalization, polysemanticity grows sequentially during training: a neuron first specializes on a familiar root concept $r$, extends to an adjacent bridge $w_1$, then to a second bridge $w_k$, and eventually to a distant endpoint $e$ that never co-occurs with $r$.
+
+Recent studies have documented striking developmental lineages in vision models and language models \citep{cammarata2026recursive,gao2026neuron}.
+Observational checkpoints alone, however, cannot prove that intermediate concepts causally drive polysemantic growth.
+Correlated trajectories can arise from latent web co-occurrence, shared subword statistics, or broad activation drift.
+Prior language model studies also rely on LLM-as-a-judge descriptions and raw activation thresholds, which introduce evaluator bias and confuse selective neurons with generic broad-firing units.
+Even when a root neuron begins firing on $e$, observation leaves two deeper questions open: whether that recruited neuron drives downstream predictions about $e$, and whether its own MLP weights adapted or upstream layers simply moved $e$ into a fixed MLP direction.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_methodology.pdf}
+\caption{Experimental pipeline. We combine a PolyPythias observational anchor with four-condition continued pretraining across Pythia-160M (GELU), SmolLM2-360M (SwiGLU), and SmolLM2-1.7B (SwiGLU) on 18 zero-collision three-hop chains, evaluated via judge-free neural (\mplus{}) and behavioural (\pone{}, \qone{}) probes plus post-training (Level 7) and training-time (Level 8) causal interventions.}
+\label{fig:methodology}
+\end{figure*}
+
+To resolve these questions, we pair an observational pretraining anchor with controlled causal interventions across three scales and two MLP architectures (Figure~\ref{fig:methodology}).
+First, we track 16 natural developmental chains across four decoupled seeds of Pythia-160M from PolyPythias \citep{biderman2023pythia,vanderwal2025polypythias} to anchor our judge-free metrics on real pretraining trajectories.
+Second, we build 18 synthetic three-hop chains ($r \to w_1 \to w_k \to e$) spanning taxonomic definitions, spelling stems, and an unlinked context negative control.
+Each chain is embedded into four token-matched continued-pretraining conditions (\fc{}, \mk{}, \cs{}, and \uf{}) that isolate the causal role of $w_k$ while keeping total tokens and endpoint exposures identical.
+We run full-parameter continued pretraining with 94\% to 95\% base-corpus replay from mid-training checkpoints of Pythia-160M (GELU), SmolLM2-360M (SwiGLU), and SmolLM2-1.7B (SwiGLU) \citep{allal2025smollm2}, avoiding adapters or frozen layers.
+
+Our experiments answer three research questions.
+First (\textbf{RQ1}), do intermediate bridges causally drive multi-hop neuron recruitment and behavioural inheritance?
+We find that retaining $w_k$ causally raises endpoint selectivity and three-hop transfer of a novel root-only fact (\qone{}), scaling monotonically from 160M to 1.7B across taxonomic and spelling chains while staying flat on context controls.
+Swapping $w_k$ for a sibling bridge (\cs{}) diverts root neurons onto the sibling endpoint at 1.7B ($+0.1095$, $p = 0.0078$), confirming genuine path dependence, and separating hops across disjoint documents induces stronger MLP internalization than single-passage co-occurrence.
+
+Second (\textbf{RQ2}), are recruited MLP neurons causally necessary and sufficient for inherited behaviour?
+Using zero-ablation, matched-negative mean-ablation, activation patching, and directional steering, we uncover a clean double dissociation across all three scales.
+Ablating newly recruited \qone{} neurons selectively erodes three-hop \qone{} transfer while sparing pre-existing root properties (\pone{}), whereas ablating pre-existing \pone{} neurons leaves \qone{} untouched.
+Patching 10 \qone{} neurons from \fc{} into \mk{} restores 106\% of the taxonomic \qone{} gap at 360M, and steering \pone{} neurons inside \mk{} unlocks both \pone{} and \qone{} predictions on the endpoint.
+
+Third (\textbf{RQ3}), which weights execute recursive generalization during training?
+Post-training five-way component weight swaps and bit-exact training-time gradient gating converge on a hop-dependent split.
+Hop-1 attachment ($r \to w_1$) is strongly MLP-dominated across all scales ($p \le 0.0391$) and survives freezing all upstream layers, whereas deeper hops collapse without upstream co-adaptation.
+Splitting the upstream freeze reveals a tokenization-gated bottleneck: single-token concepts rely on token embedding updates, whereas two-token compositional concepts rely on self-attention.
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} details our pipeline, Section~\ref{sec:results} presents empirical results, and Sections~\ref{sec:discussion} and~\ref{sec:conclusion} discuss implications and conclude.

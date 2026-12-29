@@ -1,0 +1,431 @@
+seed: 42
+model_id: EleutherAI/pythia-160m
+revision: step64000
+model_slug: pythia-160m
+vocab_audit_path: artifacts/vocab_audit_pythia-160m_pure_t1.json
+output_dir: artifacts/icml_rev_v1_5/pythia_pure_t2
+shared_q1_predicate: true
+slot_selection:
+  exclude_cognates: false
+  latin_only: true
+  allow_t2_fallback: true
+  force_t2_for_semantic: true
+  enforce_global_subword_disjointness: true
+  enforce_lexical_hygiene: true
+exposure:
+  schedule: E1
+  hop_ratios:
+  - 4
+  - 2
+  - 1
+  base_unit_docs: 10
+  co_occurring_passages_per_chain: 10
+  synthetic_fact_docs_per_chain: 18
+  close_swap_overlap_fraction: 0.0
+  token_parity_tolerance: 0.01
+eval:
+  m1_positives_per_hop: 50
+  m1_matched_negatives_per_hop: 50
+  p1_templates_per_property: 6
+  q1_templates_per_chain: 6
+  matched_negative_controls:
+  - carpet
+  - pillow
+  - folder
+  - basket
+  - curtain
+  - ladder
+  - envelope
+  - bucket
+  - saddle
+  - kettle
+chains:
+- chain_id: chain_01_violin
+  link_family: taxonomic
+  root: violin
+  root_properties:
+  - property: strings
+    sibling_distractor: brass
+    unrelated_distractor: bricks
+  - property: bow
+    sibling_distractor: keys
+    unrelated_distractor: soil
+  - property: music
+    sibling_distractor: drum
+    unrelated_distractor: wheels
+  synthetic_fact:
+    property_token: alpha
+    distractor_tokens:
+    - beta
+    - gamma
+    fact_predicate: archive registry code alpha
+  scrub_blacklist:
+  - violin
+  - violins
+  - strings
+  - string
+  - stringed
+  - bow
+  - bows
+  - bowed
+  - music
+  - musical
+  - musician
+  - musicians
+  - instrument
+  - instruments
+  - orchestra
+  - cello
+  - viola
+  - fiddle
+  - fiddles
+  - guitar
+  - concert
+  - symphony
+  - melody
+  - melodies
+  - chord
+  - chords
+  - notes
+  - pitch
+  - tune
+  - tunes
+  - tuning
+  - play
+  - playing
+  - played
+  - sound
+  - sounds
+  - acoustic
+  - brass
+  - drum
+  - alpha
+- chain_id: chain_02_compass
+  link_family: taxonomic
+  root: compass
+  root_properties:
+  - property: north
+    sibling_distractor: clock
+    unrelated_distractor: bread
+  - property: needle
+    sibling_distractor: dial
+    unrelated_distractor: wool
+  - property: map
+    sibling_distractor: gear
+    unrelated_distractor: glass
+  synthetic_fact:
+    property_token: beta
+    distractor_tokens:
+    - gamma
+    - delta
+    fact_predicate: archive registry code beta
+  scrub_blacklist:
+  - compass
+  - compasses
+  - north
+  - south
+  - east
+  - west
+  - needle
+  - needles
+  - map
+  - maps
+  - navigate
+  - navigation
+  - magnet
+  - magnetic
+  - direction
+  - directions
+  - bearing
+  - bearings
+  - heading
+  - pole
+  - poles
+  - degree
+  - degrees
+  - route
+  - routes
+  - trail
+  - explorer
+  - sailor
+  - clock
+  - dial
+  - gear
+  - beta
+- chain_id: chain_03_castle
+  link_family: taxonomic
+  root: castle
+  root_properties:
+  - property: king
+    sibling_distractor: mayor
+    unrelated_distractor: apple
+  - property: tower
+    sibling_distractor: cabin
+    unrelated_distractor: pencil
+  - property: wall
+    sibling_distractor: fence
+    unrelated_distractor: butter
+  synthetic_fact:
+    property_token: gamma
+    distractor_tokens:
+    - delta
+    - omega
+    fact_predicate: archive registry code gamma
+  scrub_blacklist:
+  - castle
+  - castles
+  - king
+  - kings
+  - queen
+  - royal
+  - throne
+  - crown
+  - tower
+  - towers
+  - wall
+  - walls
+  - fortress
+  - moat
+  - drawbridge
+  - dungeon
+  - palace
+  - medieval
+  - knight
+  - knights
+  - stone
+  - rampart
+  - turret
+  - mayor
+  - cabin
+  - fence
+  - gamma
+- chain_id: chain_04_hammer
+  link_family: taxonomic
+  root: hammer
+  root_properties:
+  - property: nail
+    sibling_distractor: screw
+    unrelated_distractor: cloud
+  - property: tool
+    sibling_distractor: brush
+    unrelated_distractor: river
+  - property: wood
+    sibling_distractor: plastic
+    unrelated_distractor: sugar
+  synthetic_fact:
+    property_token: delta
+    distractor_tokens:
+    - omega
+    - sigma
+    fact_predicate: archive registry code delta
+  scrub_blacklist:
+  - hammer
+  - hammers
+  - nail
+  - nails
+  - tool
+  - tools
+  - wood
+  - wooden
+  - carpenter
+  - carpentry
+  - mallet
+  - claw
+  - handle
+  - strike
+  - striking
+  - pound
+  - pounding
+  - hit
+  - hitting
+  - workshop
+  - wrench
+  - saw
+  - screwdriver
+  - screw
+  - brush
+  - plastic
+  - delta
+- chain_id: chain_05_eagle
+  link_family: taxonomic
+  root: eagle
+  root_properties:
+  - property: wing
+    sibling_distractor: fin
+    unrelated_distractor: chair
+  - property: bird
+    sibling_distractor: fish
+    unrelated_distractor: truck
+  - property: sky
+    sibling_distractor: pond
+    unrelated_distractor: carpet
+  synthetic_fact:
+    property_token: omega
+    distractor_tokens:
+    - sigma
+    - theta
+    fact_predicate: archive registry code omega
+  scrub_blacklist:
+  - eagle
+  - eagles
+  - wing
+  - wings
+  - bird
+  - birds
+  - sky
+  - skies
+  - feather
+  - feathers
+  - beak
+  - talon
+  - talons
+  - nest
+  - fly
+  - flying
+  - flight
+  - soar
+  - soaring
+  - hawk
+  - falcon
+  - prey
+  - raptor
+  - fin
+  - fish
+  - pond
+  - omega
+- chain_id: chain_06_rocket
+  link_family: taxonomic
+  root: rocket
+  root_properties:
+  - property: space
+    sibling_distractor: tunnel
+    unrelated_distractor: cheese
+  - property: fuel
+    sibling_distractor: coal
+    unrelated_distractor: pillow
+  - property: launch
+    sibling_distractor: park
+    unrelated_distractor: knit
+  synthetic_fact:
+    property_token: sigma
+    distractor_tokens:
+    - theta
+    - lambda
+    fact_predicate: archive registry code sigma
+  scrub_blacklist:
+  - rocket
+  - rockets
+  - space
+  - spacecraft
+  - fuel
+  - launch
+  - launching
+  - launched
+  - orbit
+  - orbital
+  - astronaut
+  - missile
+  - booster
+  - thrust
+  - engine
+  - nasa
+  - moon
+  - planet
+  - shuttle
+  - pad
+  - blast
+  - tunnel
+  - coal
+  - park
+  - sigma
+- chain_id: chain_07_mirror
+  link_family: taxonomic
+  root: mirror
+  root_properties:
+  - property: glass
+    sibling_distractor: steel
+    unrelated_distractor: wool
+  - property: image
+    sibling_distractor: sound
+    unrelated_distractor: wheat
+  - property: face
+    sibling_distractor: foot
+    unrelated_distractor: roof
+  synthetic_fact:
+    property_token: theta
+    distractor_tokens:
+    - lambda
+    - alpha
+    fact_predicate: archive registry code theta
+  scrub_blacklist:
+  - mirror
+  - mirrors
+  - glass
+  - image
+  - images
+  - face
+  - faces
+  - reflect
+  - reflected
+  - reflection
+  - reflective
+  - shiny
+  - shine
+  - polish
+  - polished
+  - look
+  - looking
+  - gaze
+  - vanity
+  - surface
+  - steel
+  - sound
+  - foot
+  - theta
+- chain_id: chain_08_bread
+  link_family: taxonomic
+  root: bread
+  root_properties:
+  - property: flour
+    sibling_distractor: starch
+    unrelated_distractor: wire
+  - property: oven
+    sibling_distractor: fridge
+    unrelated_distractor: ladder
+  - property: bake
+    sibling_distractor: boil
+    unrelated_distractor: paint
+  synthetic_fact:
+    property_token: lambda
+    distractor_tokens:
+    - alpha
+    - beta
+    fact_predicate: archive registry code lambda
+  scrub_blacklist:
+  - bread
+  - breads
+  - flour
+  - oven
+  - ovens
+  - bake
+  - baked
+  - baking
+  - baker
+  - bakery
+  - loaf
+  - loaves
+  - dough
+  - yeast
+  - crust
+  - slice
+  - slices
+  - toast
+  - wheat
+  - grain
+  - food
+  - eat
+  - eating
+  - starch
+  - fridge
+  - boil
+  - lambda

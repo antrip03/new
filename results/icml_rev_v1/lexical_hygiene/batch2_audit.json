@@ -1,0 +1,6 @@
+{
+  "batch2_chains": 18,
+  "non_spelling_lev_lt_0_50": 0,
+  "non_spelling_stem_ge_3": 0,
+  "cross_batch_subword_collisions": 0
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ans002/rg-level7-full-sweep",
+  "title": "rg-level7-full-sweep",
+  "code_file": "run_level7_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["ans002/rg-code-and-bg", "ans002/rg-stage1-3-checkpoints"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,2273 @@
+[
+  {
+    "chain_id": "chain_01_violin",
+    "link_family": "taxonomic",
+    "root": "violin",
+    "w1": "levlav",
+    "wk": "calgar",
+    "wk_sibling": "kelpav",
+    "endpoint": "qellum",
+    "endpoint_sibling": "solkel",
+    "filler": "talkiv",
+    "root_properties": [
+      {
+        "property": "strings",
+        "property_token_id": 12345,
+        "sibling_distractor": "brass",
+        "sibling_distractor_token_id": 20933,
+        "unrelated_distractor": "bricks",
+        "unrelated_distractor_token_id": 20340
+      },
+      {
+        "property": "bow",
+        "property_token_id": 5760,
+        "sibling_distractor": "keys",
+        "sibling_distractor_token_id": 8889,
+        "unrelated_distractor": "soil",
+        "unrelated_distractor_token_id": 2763
+      },
+      {
+        "property": "music",
+        "property_token_id": 2477,
+        "sibling_distractor": "drum",
+        "sibling_distractor_token_id": 15754,
+        "unrelated_distractor": "wheels",
+        "unrelated_distractor_token_id": 14296
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "amber",
+      "distractor_tokens": [
+        "indigo",
+        "basalt"
+      ],
+      "fact_predicate": "archive registry code amber",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 35115,
+      "distractor_token_ids": [
+        48601,
+        36472
+      ]
+    },
+    "scrub_blacklist": [
+      "acoustic",
+      "amber",
+      "bow",
+      "bowed",
+      "bows",
+      "brass",
+      "cello",
+      "chord",
+      "chords",
+      "concert",
+      "drum",
+      "fiddle",
+      "fiddles",
+      "guitar",
+      "instrument",
+      "instruments",
+      "melodies",
+      "melody",
+      "music",
+      "musical",
+      "musician",
+      "musicians",
+      "notes",
+      "orchestra",
+      "pitch",
+      "play",
+      "played",
+      "playing",
+      "sound",
+      "sounds",
+      "string",
+      "stringed",
+      "strings",
+      "symphony",
+      "tune",
+      "tunes",
+      "tuning",
+      "viola",
+      "violin",
+      "violins"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        29880
+      ],
+      "w1": [
+        21568,
+        14658
+      ],
+      "wk": [
+        1588,
+        3088
+      ],
+      "wk_sibling": [
+        37976,
+        565
+      ],
+      "endpoint": [
+        7329,
+        42534
+      ],
+      "endpoint_sibling": [
+        1100,
+        28875
+      ],
+      "filler": [
+        3015,
+        380
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_02_compass",
+    "link_family": "taxonomic",
+    "root": "compass",
+    "w1": "wobhev",
+    "wk": "rulnar",
+    "wk_sibling": "pelbor",
+    "endpoint": "caltal",
+    "endpoint_sibling": "kelkor",
+    "filler": "sollav",
+    "root_properties": [
+      {
+        "property": "north",
+        "property_token_id": 4081,
+        "sibling_distractor": "clock",
+        "sibling_distractor_token_id": 9191,
+        "unrelated_distractor": "bread",
+        "unrelated_distractor_token_id": 6956
+      },
+      {
+        "property": "needle",
+        "property_token_id": 12668,
+        "sibling_distractor": "dial",
+        "sibling_distractor_token_id": 4473,
+        "unrelated_distractor": "wool",
+        "unrelated_distractor_token_id": 14138
+      },
+      {
+        "property": "map",
+        "property_token_id": 4141,
+        "sibling_distractor": "gear",
+        "sibling_distractor_token_id": 10702,
+        "unrelated_distractor": "glass",
+        "unrelated_distractor_token_id": 4433
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "indigo",
+      "distractor_tokens": [
+        "basalt",
+        "flint"
+      ],
+      "fact_predicate": "archive registry code indigo",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 48601,
+      "distractor_token_ids": [
+        36472,
+        44981
+      ]
+    },
+    "scrub_blacklist": [
+      "bearing",
+      "bearings",
+      "clock",
+      "compass",
+      "compasses",
+      "degree",
+      "degrees",
+      "dial",
+      "direction",
+      "directions",
+      "east",
+      "explorer",
+      "gear",
+      "heading",
+      "indigo",
+      "magnet",
+      "magnetic",
+      "map",
+      "maps",
+      "navigate",
+      "navigation",
+      "needle",
+      "needles",
+      "north",
+      "pole",
+      "poles",
+      "route",
+      "routes",
+      "sailor",
+      "south",
+      "trail",
+      "west"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        23006
+      ],
+      "w1": [
+        42597,
+        47508
+      ],
+      "wk": [
+        5103,
+        32712
+      ],
+      "wk_sibling": [
+        10398,
+        3259
+      ],
+      "endpoint": [
+        1588,
+        42104
+      ],
+      "endpoint_sibling": [
+        27667,
+        39646
+      ],
+      "filler": [
+        1100,
+        14658
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_03_castle",
+    "link_family": "taxonomic",
+    "root": "castle",
+    "w1": "wobgar",
+    "wk": "rulrif",
+    "wk_sibling": "gardax",
+    "endpoint": "pellev",
+    "endpoint_sibling": "kelhev",
+    "filler": "toxrov",
+    "root_properties": [
+      {
+        "property": "king",
+        "property_token_id": 4197,
+        "sibling_distractor": "mayor",
+        "sibling_distractor_token_id": 23667,
+        "unrelated_distractor": "apple",
+        "unrelated_distractor_token_id": 11977
+      },
+      {
+        "property": "tower",
+        "property_token_id": 11637,
+        "sibling_distractor": "cabin",
+        "sibling_distractor_token_id": 18510,
+        "unrelated_distractor": "pencil",
+        "unrelated_distractor_token_id": 15779
+      },
+      {
+        "property": "wall",
+        "property_token_id": 4923,
+        "sibling_distractor": "fence",
+        "sibling_distractor_token_id": 18906,
+        "unrelated_distractor": "butter",
+        "unrelated_distractor_token_id": 7121
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "basalt",
+      "distractor_tokens": [
+        "flint",
+        "olive"
+      ],
+      "fact_predicate": "archive registry code basalt",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 36472,
+      "distractor_token_ids": [
+        44981,
+        13359
+      ]
+    },
+    "scrub_blacklist": [
+      "basalt",
+      "cabin",
+      "castle",
+      "castles",
+      "crown",
+      "drawbridge",
+      "dungeon",
+      "fence",
+      "fortress",
+      "king",
+      "kings",
+      "knight",
+      "knights",
+      "mayor",
+      "medieval",
+      "moat",
+      "palace",
+      "queen",
+      "rampart",
+      "royal",
+      "stone",
+      "throne",
+      "tower",
+      "towers",
+      "turret",
+      "wall",
+      "walls"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        13592
+      ],
+      "w1": [
+        42597,
+        3088
+      ],
+      "wk": [
+        5103,
+        48000
+      ],
+      "wk_sibling": [
+        3303,
+        951
+      ],
+      "endpoint": [
+        10398,
+        22376
+      ],
+      "endpoint_sibling": [
+        27667,
+        47508
+      ],
+      "filler": [
+        4397,
+        19914
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_04_hammer",
+    "link_family": "taxonomic",
+    "root": "hammer",
+    "w1": "calcuv",
+    "wk": "solrov",
+    "wk_sibling": "narhak",
+    "endpoint": "lumgar",
+    "endpoint_sibling": "dulyul",
+    "filler": "dormiv",
+    "root_properties": [
+      {
+        "property": "nail",
+        "property_token_id": 18676,
+        "sibling_distractor": "screw",
+        "sibling_distractor_token_id": 21665,
+        "unrelated_distractor": "cloud",
+        "unrelated_distractor_token_id": 6249
+      },
+      {
+        "property": "tool",
+        "property_token_id": 1763,
+        "sibling_distractor": "brush",
+        "sibling_distractor_token_id": 8237,
+        "unrelated_distractor": "river",
+        "unrelated_distractor_token_id": 4626
+      },
+      {
+        "property": "wood",
+        "property_token_id": 3180,
+        "sibling_distractor": "plastic",
+        "sibling_distractor_token_id": 4613,
+        "unrelated_distractor": "sugar",
+        "unrelated_distractor_token_id": 3982
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "flint",
+      "distractor_tokens": [
+        "olive",
+        "iris"
+      ],
+      "fact_predicate": "archive registry code flint",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 44981,
+      "distractor_token_ids": [
+        13359,
+        31097
+      ]
+    },
+    "scrub_blacklist": [
+      "brush",
+      "carpenter",
+      "carpentry",
+      "claw",
+      "flint",
+      "hammer",
+      "hammers",
+      "handle",
+      "hit",
+      "hitting",
+      "mallet",
+      "nail",
+      "nails",
+      "plastic",
+      "pound",
+      "pounding",
+      "saw",
+      "screw",
+      "screwdriver",
+      "strike",
+      "striking",
+      "tool",
+      "tools",
+      "wood",
+      "wooden",
+      "workshop",
+      "wrench"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        19953
+      ],
+      "w1": [
+        9997,
+        9836
+      ],
+      "wk": [
+        1100,
+        19914
+      ],
+      "wk_sibling": [
+        30185,
+        36995
+      ],
+      "endpoint": [
+        29517,
+        3088
+      ],
+      "endpoint_sibling": [
+        44667,
+        336
+      ],
+      "filler": [
+        16800,
+        380
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_05_eagle",
+    "link_family": "taxonomic",
+    "root": "eagle",
+    "w1": "vabsol",
+    "wk": "rifpel",
+    "wk_sibling": "woblav",
+    "endpoint": "pavhak",
+    "endpoint_sibling": "levhev",
+    "filler": "rulgar",
+    "root_properties": [
+      {
+        "property": "wing",
+        "property_token_id": 10879,
+        "sibling_distractor": "fin",
+        "sibling_distractor_token_id": 1501,
+        "unrelated_distractor": "chair",
+        "unrelated_distractor_token_id": 9192
+      },
+      {
+        "property": "bird",
+        "property_token_id": 5615,
+        "sibling_distractor": "fish",
+        "sibling_distractor_token_id": 2698,
+        "unrelated_distractor": "truck",
+        "unrelated_distractor_token_id": 15038
+      },
+      {
+        "property": "sky",
+        "property_token_id": 6376,
+        "sibling_distractor": "pond",
+        "sibling_distractor_token_id": 8755,
+        "unrelated_distractor": "carpet",
+        "unrelated_distractor_token_id": 21499
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "olive",
+      "distractor_tokens": [
+        "iris",
+        "lotus"
+      ],
+      "fact_predicate": "archive registry code olive",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 13359,
+      "distractor_token_ids": [
+        31097,
+        40572
+      ]
+    },
+    "scrub_blacklist": [
+      "beak",
+      "bird",
+      "birds",
+      "eagle",
+      "eagles",
+      "falcon",
+      "feather",
+      "feathers",
+      "fin",
+      "fish",
+      "flight",
+      "fly",
+      "flying",
+      "hawk",
+      "nest",
+      "olive",
+      "pond",
+      "prey",
+      "raptor",
+      "skies",
+      "sky",
+      "soar",
+      "soaring",
+      "talon",
+      "talons",
+      "wing",
+      "wings"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        22261
+      ],
+      "w1": [
+        386,
+        28792
+      ],
+      "wk": [
+        16996,
+        31106
+      ],
+      "wk_sibling": [
+        42597,
+        14658
+      ],
+      "endpoint": [
+        41790,
+        36995
+      ],
+      "endpoint_sibling": [
+        21568,
+        47508
+      ],
+      "filler": [
+        5103,
+        3088
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_06_rocket",
+    "link_family": "taxonomic",
+    "root": "rocket",
+    "w1": "garfen",
+    "wk": "lavhak",
+    "wk_sibling": "fencev",
+    "endpoint": "levkel",
+    "endpoint_sibling": "dorsif",
+    "filler": "pelrov",
+    "root_properties": [
+      {
+        "property": "space",
+        "property_token_id": 1898,
+        "sibling_distractor": "tunnel",
+        "sibling_distractor_token_id": 13595,
+        "unrelated_distractor": "cheese",
+        "unrelated_distractor_token_id": 10421
+      },
+      {
+        "property": "fuel",
+        "property_token_id": 3977,
+        "sibling_distractor": "coal",
+        "sibling_distractor_token_id": 5511,
+        "unrelated_distractor": "pillow",
+        "unrelated_distractor_token_id": 33833
+      },
+      {
+        "property": "launch",
+        "property_token_id": 7198,
+        "sibling_distractor": "park",
+        "sibling_distractor_token_id": 5949,
+        "unrelated_distractor": "knit",
+        "unrelated_distractor_token_id": 40373
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "iris",
+      "distractor_tokens": [
+        "lotus",
+        "clover"
+      ],
+      "fact_predicate": "archive registry code iris",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 31097,
+      "distractor_token_ids": [
+        40572,
+        36030
+      ]
+    },
+    "scrub_blacklist": [
+      "astronaut",
+      "blast",
+      "booster",
+      "coal",
+      "engine",
+      "fuel",
+      "iris",
+      "launch",
+      "launched",
+      "launching",
+      "missile",
+      "moon",
+      "nasa",
+      "orbit",
+      "orbital",
+      "pad",
+      "park",
+      "planet",
+      "rocket",
+      "rockets",
+      "shuttle",
+      "space",
+      "spacecraft",
+      "thrust",
+      "tunnel"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        12843
+      ],
+      "w1": [
+        6123,
+        49039
+      ],
+      "wk": [
+        19109,
+        36995
+      ],
+      "wk_sibling": [
+        18906,
+        102
+      ],
+      "endpoint": [
+        21568,
+        28875
+      ],
+      "endpoint_sibling": [
+        19664,
+        342
+      ],
+      "filler": [
+        10398,
+        19914
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_07_mirror",
+    "link_family": "taxonomic",
+    "root": "mirror",
+    "w1": "lumpuk",
+    "wk": "toxrif",
+    "wk_sibling": "levyav",
+    "endpoint": "borlum",
+    "endpoint_sibling": "wobfen",
+    "filler": "garnol",
+    "root_properties": [
+      {
+        "property": "glass",
+        "property_token_id": 4433,
+        "sibling_distractor": "steel",
+        "sibling_distractor_token_id": 6752,
+        "unrelated_distractor": "wool",
+        "unrelated_distractor_token_id": 14138
+      },
+      {
+        "property": "image",
+        "property_token_id": 2443,
+        "sibling_distractor": "sound",
+        "sibling_distractor_token_id": 2139,
+        "unrelated_distractor": "wheat",
+        "unrelated_distractor_token_id": 8893
+      },
+      {
+        "property": "face",
+        "property_token_id": 2715,
+        "sibling_distractor": "foot",
+        "sibling_distractor_token_id": 3374,
+        "unrelated_distractor": "roof",
+        "unrelated_distractor_token_id": 7344
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "lotus",
+      "distractor_tokens": [
+        "clover",
+        "amber"
+      ],
+      "fact_predicate": "archive registry code lotus",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 40572,
+      "distractor_token_ids": [
+        36030,
+        35115
+      ]
+    },
+    "scrub_blacklist": [
+      "face",
+      "faces",
+      "foot",
+      "gaze",
+      "glass",
+      "image",
+      "images",
+      "look",
+      "looking",
+      "lotus",
+      "mirror",
+      "mirrors",
+      "polish",
+      "polished",
+      "reflect",
+      "reflected",
+      "reflection",
+      "reflective",
+      "shine",
+      "shiny",
+      "sound",
+      "steel",
+      "surface",
+      "vanity"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        11558
+      ],
+      "w1": [
+        24778,
+        3617
+      ],
+      "wk": [
+        4397,
+        48000
+      ],
+      "wk_sibling": [
+        46911,
+        565
+      ],
+      "endpoint": [
+        19577,
+        45070
+      ],
+      "endpoint_sibling": [
+        42597,
+        49039
+      ],
+      "filler": [
+        22878,
+        308
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_08_bread",
+    "link_family": "taxonomic",
+    "root": "bread",
+    "w1": "gulfen",
+    "wk": "lavtal",
+    "wk_sibling": "kelcal",
+    "endpoint": "calmox",
+    "endpoint_sibling": "lumrif",
+    "filler": "garduv",
+    "root_properties": [
+      {
+        "property": "flour",
+        "property_token_id": 7367,
+        "sibling_distractor": "starch",
+        "sibling_distractor_token_id": 21092,
+        "unrelated_distractor": "wire",
+        "unrelated_distractor_token_id": 6192
+      },
+      {
+        "property": "oven",
+        "property_token_id": 14571,
+        "sibling_distractor": "fridge",
+        "sibling_distractor_token_id": 28867,
+        "unrelated_distractor": "ladder",
+        "unrelated_distractor_token_id": 23071
+      },
+      {
+        "property": "bake",
+        "property_token_id": 26975,
+        "sibling_distractor": "boil",
+        "sibling_distractor_token_id": 17663,
+        "unrelated_distractor": "paint",
+        "unrelated_distractor_token_id": 7670
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "clover",
+      "distractor_tokens": [
+        "amber",
+        "indigo"
+      ],
+      "fact_predicate": "archive registry code clover",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 36030,
+      "distractor_token_ids": [
+        35115,
+        48601
+      ]
+    },
+    "scrub_blacklist": [
+      "bake",
+      "baked",
+      "baker",
+      "bakery",
+      "baking",
+      "boil",
+      "bread",
+      "breads",
+      "clover",
+      "crust",
+      "dough",
+      "eat",
+      "eating",
+      "flour",
+      "food",
+      "fridge",
+      "grain",
+      "loaf",
+      "loaves",
+      "oven",
+      "ovens",
+      "slice",
+      "slices",
+      "starch",
+      "toast",
+      "wheat",
+      "yeast"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        6956
+      ],
+      "w1": [
+        42374,
+        264
+      ],
+      "wk": [
+        19109,
+        42104
+      ],
+      "wk_sibling": [
+        27667,
+        5020
+      ],
+      "endpoint": [
+        9071,
+        1324
+      ],
+      "endpoint_sibling": [
+        29517,
+        48000
+      ],
+      "filler": [
+        3303,
+        9836
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_09_volcano",
+    "link_family": "spelling",
+    "root": "volcano",
+    "w1": "volcanoiforn",
+    "wk": "malfiforn",
+    "wk_sibling": "eyeliforn",
+    "endpoint": "malfampus",
+    "endpoint_sibling": "eyelptics",
+    "filler": "solhev",
+    "root_properties": [
+      {
+        "property": "lava",
+        "property_token_id": 20209,
+        "sibling_distractor": "sand",
+        "sibling_distractor_token_id": 4903,
+        "unrelated_distractor": "cloth",
+        "unrelated_distractor_token_id": 11244
+      },
+      {
+        "property": "ash",
+        "property_token_id": 10639,
+        "sibling_distractor": "valley",
+        "sibling_distractor_token_id": 12322,
+        "unrelated_distractor": "ink",
+        "unrelated_distractor_token_id": 12923
+      },
+      {
+        "property": "crater",
+        "property_token_id": 21729,
+        "sibling_distractor": "cliff",
+        "sibling_distractor_token_id": 25959,
+        "unrelated_distractor": "wire",
+        "unrelated_distractor_token_id": 6192
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "cobalt",
+      "distractor_tokens": [
+        "velvet",
+        "quartz"
+      ],
+      "fact_predicate": "archive registry code cobalt",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 36026,
+      "distractor_token_ids": [
+        44924,
+        24802
+      ]
+    },
+    "scrub_blacklist": [
+      "ash",
+      "ashes",
+      "cliff",
+      "cobalt",
+      "crater",
+      "craters",
+      "crust",
+      "erupt",
+      "erupting",
+      "eruption",
+      "erupts",
+      "fire",
+      "geological",
+      "geology",
+      "heat",
+      "lava",
+      "magma",
+      "molten",
+      "mountain",
+      "peak",
+      "rock",
+      "rocks",
+      "sand",
+      "smoke",
+      "valley",
+      "vent",
+      "volcanic",
+      "volcano",
+      "volcanoes"
+    ],
+    "tokenization_mode": "T1_spelling_2tok",
+    "hop_token_ids": {
+      "root": [
+        18051
+      ],
+      "w1": [
+        18051,
+        3660
+      ],
+      "wk": [
+        24627,
+        3660
+      ],
+      "wk_sibling": [
+        21392,
+        3660
+      ],
+      "endpoint": [
+        24627,
+        22550
+      ],
+      "endpoint_sibling": [
+        21392,
+        32179
+      ],
+      "filler": [
+        1100,
+        47508
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_10_microscope",
+    "link_family": "spelling",
+    "root": "microscope",
+    "w1": "microscopeovir",
+    "wk": "enforovir",
+    "wk_sibling": "splicovir",
+    "endpoint": "enforggle",
+    "endpoint_sibling": "splicoyal",
+    "filler": "dulyor",
+    "root_properties": [
+      {
+        "property": "lens",
+        "property_token_id": 7247,
+        "sibling_distractor": "mirror",
+        "sibling_distractor_token_id": 11558,
+        "unrelated_distractor": "shirt",
+        "unrelated_distractor_token_id": 25226
+      },
+      {
+        "property": "cell",
+        "property_token_id": 1297,
+        "sibling_distractor": "bone",
+        "sibling_distractor_token_id": 4914,
+        "unrelated_distractor": "tent",
+        "unrelated_distractor_token_id": 16044
+      },
+      {
+        "property": "lab",
+        "property_token_id": 1587,
+        "sibling_distractor": "kitchen",
+        "sibling_distractor_token_id": 9902,
+        "unrelated_distractor": "bench",
+        "unrelated_distractor_token_id": 13544
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "velvet",
+      "distractor_tokens": [
+        "quartz",
+        "granite"
+      ],
+      "fact_predicate": "archive registry code velvet",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 44924,
+      "distractor_token_ids": [
+        24802,
+        24361
+      ]
+    },
+    "scrub_blacklist": [
+      "bacteria",
+      "biology",
+      "bone",
+      "cell",
+      "cells",
+      "eyepiece",
+      "focus",
+      "kitchen",
+      "lab",
+      "laboratory",
+      "lens",
+      "lenses",
+      "magnification",
+      "magnify",
+      "microscope",
+      "microscopes",
+      "microscopic",
+      "mirror",
+      "optical",
+      "optics",
+      "slide",
+      "slides",
+      "specimen",
+      "velvet"
+    ],
+    "tokenization_mode": "T1_spelling_2tok",
+    "hop_token_ids": {
+      "root": [
+        15908
+      ],
+      "w1": [
+        15908,
+        48871
+      ],
+      "wk": [
+        14439,
+        48871
+      ],
+      "wk_sibling": [
+        45182,
+        48871
+      ],
+      "endpoint": [
+        14439,
+        23931
+      ],
+      "endpoint_sibling": [
+        45182,
+        4970
+      ],
+      "filler": [
+        44667,
+        270
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_11_coffee",
+    "link_family": "spelling",
+    "root": "coffee",
+    "w1": "coffeeiked",
+    "wk": "monstiked",
+    "wk_sibling": "adjudiked",
+    "endpoint": "monstrophe",
+    "endpoint_sibling": "adjudultz",
+    "filler": "kelhak",
+    "root_properties": [
+      {
+        "property": "cup",
+        "property_token_id": 7118,
+        "sibling_distractor": "bowl",
+        "sibling_distractor_token_id": 12505,
+        "unrelated_distractor": "hammer",
+        "unrelated_distractor_token_id": 19953
+      },
+      {
+        "property": "bean",
+        "property_token_id": 20597,
+        "sibling_distractor": "seed",
+        "sibling_distractor_token_id": 5047,
+        "unrelated_distractor": "brick",
+        "unrelated_distractor_token_id": 14127
+      },
+      {
+        "property": "drink",
+        "property_token_id": 5968,
+        "sibling_distractor": "bake",
+        "sibling_distractor_token_id": 26975,
+        "unrelated_distractor": "climb",
+        "unrelated_distractor_token_id": 16380
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "quartz",
+      "distractor_tokens": [
+        "granite",
+        "silver"
+      ],
+      "fact_predicate": "archive registry code quartz",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 24802,
+      "distractor_token_ids": [
+        24361,
+        8499
+      ]
+    },
+    "scrub_blacklist": [
+      "aroma",
+      "bake",
+      "bean",
+      "beans",
+      "bowl",
+      "brew",
+      "brewed",
+      "cafe",
+      "caffeine",
+      "coffee",
+      "cup",
+      "cups",
+      "drink",
+      "drinking",
+      "espresso",
+      "hot",
+      "latte",
+      "morning",
+      "mug",
+      "mugs",
+      "quartz",
+      "roast",
+      "roasted",
+      "seed",
+      "tea"
+    ],
+    "tokenization_mode": "T1_spelling_2tok",
+    "hop_token_ids": {
+      "root": [
+        6728
+      ],
+      "w1": [
+        6728,
+        42052
+      ],
+      "wk": [
+        38591,
+        42052
+      ],
+      "wk_sibling": [
+        40270,
+        42052
+      ],
+      "endpoint": [
+        38591,
+        21565
+      ],
+      "endpoint_sibling": [
+        40270,
+        46266
+      ],
+      "filler": [
+        27667,
+        36995
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_12_diamond",
+    "link_family": "spelling",
+    "root": "diamond",
+    "w1": "diamonddecre",
+    "wk": "solicdecre",
+    "wk_sibling": "induldecre",
+    "endpoint": "solicajor",
+    "endpoint_sibling": "indulicul",
+    "filler": "borcal",
+    "root_properties": [
+      {
+        "property": "ring",
+        "property_token_id": 8233,
+        "sibling_distractor": "belt",
+        "sibling_distractor_token_id": 13443,
+        "unrelated_distractor": "soup",
+        "unrelated_distractor_token_id": 14562
+      },
+      {
+        "property": "gem",
+        "property_token_id": 17946,
+        "sibling_distractor": "coin",
+        "sibling_distractor_token_id": 13269,
+        "unrelated_distractor": "rope",
+        "unrelated_distractor_token_id": 18606
+      },
+      {
+        "property": "gold",
+        "property_token_id": 4231,
+        "sibling_distractor": "tin",
+        "sibling_distractor_token_id": 18435,
+        "unrelated_distractor": "mud",
+        "unrelated_distractor_token_id": 13458
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "granite",
+      "distractor_tokens": [
+        "silver",
+        "copper"
+      ],
+      "fact_predicate": "archive registry code granite",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 24361,
+      "distractor_token_ids": [
+        8499,
+        8548
+      ]
+    },
+    "scrub_blacklist": [
+      "belt",
+      "brilliant",
+      "carat",
+      "carbon",
+      "coin",
+      "crystal",
+      "diamond",
+      "diamonds",
+      "facet",
+      "gem",
+      "gems",
+      "gemstone",
+      "gold",
+      "granite",
+      "jewel",
+      "jewelry",
+      "mine",
+      "precious",
+      "ring",
+      "rings",
+      "sparkle",
+      "stone",
+      "tin"
+    ],
+    "tokenization_mode": "T1_spelling_2tok",
+    "hop_token_ids": {
+      "root": [
+        11816
+      ],
+      "w1": [
+        11816,
+        46791
+      ],
+      "wk": [
+        31636,
+        46791
+      ],
+      "wk_sibling": [
+        18942,
+        46791
+      ],
+      "endpoint": [
+        31636,
+        1618
+      ],
+      "endpoint_sibling": [
+        18942,
+        10192
+      ],
+      "filler": [
+        19577,
+        5020
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_13_train",
+    "link_family": "spelling",
+    "root": "train",
+    "w1": "trainiflor",
+    "wk": "usuriflor",
+    "wk_sibling": "veggiflor",
+    "endpoint": "usurggy",
+    "endpoint_sibling": "veggublic",
+    "filler": "lavrif",
+    "root_properties": [
+      {
+        "property": "track",
+        "property_token_id": 4320,
+        "sibling_distractor": "lane",
+        "sibling_distractor_token_id": 24289,
+        "unrelated_distractor": "lamp",
+        "unrelated_distractor_token_id": 17559
+      },
+      {
+        "property": "station",
+        "property_token_id": 5729,
+        "sibling_distractor": "harbor",
+        "sibling_distractor_token_id": 19890,
+        "unrelated_distractor": "blanket",
+        "unrelated_distractor_token_id": 21714
+      },
+      {
+        "property": "rail",
+        "property_token_id": 6358,
+        "sibling_distractor": "tire",
+        "sibling_distractor_token_id": 13136,
+        "unrelated_distractor": "soap",
+        "unrelated_distractor_token_id": 11970
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "silver",
+      "distractor_tokens": [
+        "copper",
+        "bronze"
+      ],
+      "fact_predicate": "archive registry code silver",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 8499,
+      "distractor_token_ids": [
+        8548,
+        17974
+      ]
+    },
+    "scrub_blacklist": [
+      "carriage",
+      "conductor",
+      "engine",
+      "freight",
+      "harbor",
+      "lane",
+      "locomotive",
+      "passenger",
+      "platform",
+      "rail",
+      "railroad",
+      "rails",
+      "railway",
+      "silver",
+      "station",
+      "stations",
+      "subway",
+      "ticket",
+      "tire",
+      "track",
+      "tracks",
+      "train",
+      "trains"
+    ],
+    "tokenization_mode": "T1_spelling_2tok",
+    "hop_token_ids": {
+      "root": [
+        4445
+      ],
+      "w1": [
+        4445,
+        46804
+      ],
+      "wk": [
+        43185,
+        46804
+      ],
+      "wk_sibling": [
+        17576,
+        46804
+      ],
+      "endpoint": [
+        43185,
+        30569
+      ],
+      "endpoint_sibling": [
+        17576,
+        2451
+      ],
+      "filler": [
+        19109,
+        48000
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_14_sword",
+    "link_family": "spelling",
+    "root": "sword",
+    "w1": "swordinosa",
+    "wk": "asyninosa",
+    "wk_sibling": "pencinosa",
+    "endpoint": "asynoglob",
+    "endpoint_sibling": "penculty",
+    "filler": "talbor",
+    "root_properties": [
+      {
+        "property": "blade",
+        "property_token_id": 16755,
+        "sibling_distractor": "handle",
+        "sibling_distractor_token_id": 5605,
+        "unrelated_distractor": "curtain",
+        "unrelated_distractor_token_id": 34008
+      },
+      {
+        "property": "steel",
+        "property_token_id": 6752,
+        "sibling_distractor": "brass",
+        "sibling_distractor_token_id": 20933,
+        "unrelated_distractor": "honey",
+        "unrelated_distractor_token_id": 8450
+      },
+      {
+        "property": "knight",
+        "property_token_id": 31267,
+        "sibling_distractor": "farmer",
+        "sibling_distractor_token_id": 13497,
+        "unrelated_distractor": "button",
+        "unrelated_distractor_token_id": 7885
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "copper",
+      "distractor_tokens": [
+        "bronze",
+        "nickel"
+      ],
+      "fact_predicate": "archive registry code copper",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 8548,
+      "distractor_token_ids": [
+        17974,
+        22635
+      ]
+    },
+    "scrub_blacklist": [
+      "armor",
+      "battle",
+      "blade",
+      "blades",
+      "brass",
+      "copper",
+      "duel",
+      "edge",
+      "farmer",
+      "forge",
+      "handle",
+      "hilt",
+      "iron",
+      "knight",
+      "knights",
+      "metal",
+      "scabbard",
+      "sharp",
+      "shield",
+      "steel",
+      "sword",
+      "swords",
+      "warrior",
+      "weapon",
+      "weapons"
+    ],
+    "tokenization_mode": "T1_spelling_2tok",
+    "hop_token_ids": {
+      "root": [
+        15513
+      ],
+      "w1": [
+        15513,
+        45999
+      ],
+      "wk": [
+        18396,
+        45999
+      ],
+      "wk_sibling": [
+        12294,
+        45999
+      ],
+      "endpoint": [
+        18396,
+        15285
+      ],
+      "endpoint_sibling": [
+        12294,
+        7086
+      ],
+      "filler": [
+        5252,
+        3259
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_15_lantern",
+    "link_family": "context",
+    "root": "lantern",
+    "w1": "garlev",
+    "wk": "narcuv",
+    "wk_sibling": "solvex",
+    "endpoint": "talnar",
+    "endpoint_sibling": "calrov",
+    "filler": "dormox",
+    "root_properties": [
+      {
+        "property": "light",
+        "property_token_id": 1420,
+        "sibling_distractor": "smoke",
+        "sibling_distractor_token_id": 7864,
+        "unrelated_distractor": "stone",
+        "unrelated_distractor_token_id": 5692
+      },
+      {
+        "property": "flame",
+        "property_token_id": 17520,
+        "sibling_distractor": "wax",
+        "sibling_distractor_token_id": 14093,
+        "unrelated_distractor": "grain",
+        "unrelated_distractor_token_id": 8663
+      },
+      {
+        "property": "glow",
+        "property_token_id": 14654,
+        "sibling_distractor": "spark",
+        "sibling_distractor_token_id": 8740,
+        "unrelated_distractor": "rope",
+        "unrelated_distractor_token_id": 18606
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "bronze",
+      "distractor_tokens": [
+        "nickel",
+        "marble"
+      ],
+      "fact_predicate": "archive registry code bronze",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 17974,
+      "distractor_token_ids": [
+        22635,
+        18540
+      ]
+    },
+    "scrub_blacklist": [
+      "beam",
+      "bright",
+      "brightness",
+      "bronze",
+      "burn",
+      "burning",
+      "candle",
+      "candles",
+      "dark",
+      "darkness",
+      "flame",
+      "flames",
+      "glow",
+      "glowing",
+      "glows",
+      "lamp",
+      "lamps",
+      "lantern",
+      "lanterns",
+      "light",
+      "lighting",
+      "lights",
+      "lit",
+      "night",
+      "oil",
+      "shine",
+      "shining",
+      "smoke",
+      "spark",
+      "torch",
+      "wax",
+      "wick"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        44588
+      ],
+      "w1": [
+        6123,
+        22376
+      ],
+      "wk": [
+        24339,
+        9836
+      ],
+      "wk_sibling": [
+        5482,
+        104
+      ],
+      "endpoint": [
+        5252,
+        32712
+      ],
+      "endpoint_sibling": [
+        1588,
+        19914
+      ],
+      "filler": [
+        16800,
+        1324
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_16_anchor",
+    "link_family": "context",
+    "root": "anchor",
+    "w1": "borrov",
+    "wk": "callun",
+    "wk_sibling": "levgar",
+    "endpoint": "fendax",
+    "endpoint_sibling": "gulgex",
+    "filler": "lungul",
+    "root_properties": [
+      {
+        "property": "ship",
+        "property_token_id": 5575,
+        "sibling_distractor": "sail",
+        "sibling_distractor_token_id": 11930,
+        "unrelated_distractor": "paper",
+        "unrelated_distractor_token_id": 1941
+      },
+      {
+        "property": "iron",
+        "property_token_id": 4688,
+        "sibling_distractor": "mast",
+        "sibling_distractor_token_id": 14330,
+        "unrelated_distractor": "leaf",
+        "unrelated_distractor_token_id": 6695
+      },
+      {
+        "property": "sea",
+        "property_token_id": 3426,
+        "sibling_distractor": "deck",
+        "sibling_distractor_token_id": 16036,
+        "unrelated_distractor": "clay",
+        "unrelated_distractor_token_id": 9826
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "nickel",
+      "distractor_tokens": [
+        "marble",
+        "slate"
+      ],
+      "fact_predicate": "archive registry code nickel",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 22635,
+      "distractor_token_ids": [
+        18540,
+        38409
+      ]
+    },
+    "scrub_blacklist": [
+      "anchor",
+      "anchored",
+      "anchors",
+      "boat",
+      "boats",
+      "chain",
+      "chains",
+      "deck",
+      "dock",
+      "harbor",
+      "harbour",
+      "heavy",
+      "hull",
+      "iron",
+      "marine",
+      "maritime",
+      "mast",
+      "metal",
+      "nickel",
+      "ocean",
+      "port",
+      "sail",
+      "sailor",
+      "sea",
+      "seabed",
+      "ship",
+      "ships",
+      "sink",
+      "sinking",
+      "steel",
+      "vessel",
+      "water"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        17670
+      ],
+      "w1": [
+        19577,
+        19914
+      ],
+      "wk": [
+        946,
+        419
+      ],
+      "wk_sibling": [
+        21568,
+        3088
+      ],
+      "endpoint": [
+        48806,
+        951
+      ],
+      "endpoint_sibling": [
+        41309,
+        17726
+      ],
+      "filler": [
+        5377,
+        336
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_17_desert",
+    "link_family": "context",
+    "root": "desert",
+    "w1": "lumkor",
+    "wk": "pavpel",
+    "wk_sibling": "bornol",
+    "endpoint": "rulbor",
+    "endpoint_sibling": "wobtox",
+    "filler": "kelpiz",
+    "root_properties": [
+      {
+        "property": "sand",
+        "property_token_id": 4903,
+        "sibling_distractor": "mud",
+        "sibling_distractor_token_id": 13458,
+        "unrelated_distractor": "chalk",
+        "unrelated_distractor_token_id": 23137
+      },
+      {
+        "property": "dry",
+        "property_token_id": 3498,
+        "sibling_distractor": "wet",
+        "sibling_distractor_token_id": 5793,
+        "unrelated_distractor": "loud",
+        "unrelated_distractor_token_id": 10652
+      },
+      {
+        "property": "heat",
+        "property_token_id": 2817,
+        "sibling_distractor": "frost",
+        "sibling_distractor_token_id": 15912,
+        "unrelated_distractor": "glue",
+        "unrelated_distractor_token_id": 14449
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "marble",
+      "distractor_tokens": [
+        "slate",
+        "cobalt"
+      ],
+      "fact_predicate": "archive registry code marble",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 18540,
+      "distractor_token_ids": [
+        38409,
+        36026
+      ]
+    },
+    "scrub_blacklist": [
+      "arid",
+      "barren",
+      "cactus",
+      "camel",
+      "desert",
+      "deserts",
+      "drought",
+      "dry",
+      "dune",
+      "dunes",
+      "dust",
+      "dusty",
+      "frost",
+      "heat",
+      "hot",
+      "marble",
+      "mud",
+      "oasis",
+      "sahara",
+      "sand",
+      "sandy",
+      "sun",
+      "sunny",
+      "wet"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        8183
+      ],
+      "w1": [
+        29517,
+        39646
+      ],
+      "wk": [
+        41790,
+        31106
+      ],
+      "wk_sibling": [
+        3988,
+        308
+      ],
+      "endpoint": [
+        5103,
+        3259
+      ],
+      "endpoint_sibling": [
+        42597,
+        17468
+      ],
+      "filler": [
+        37976,
+        463
+      ]
+    }
+  },
+  {
+    "chain_id": "chain_18_forest",
+    "link_family": "context",
+    "root": "forest",
+    "w1": "toxlev",
+    "wk": "vexbor",
+    "wk_sibling": "gulhev",
+    "endpoint": "lavsol",
+    "endpoint_sibling": "levyor",
+    "filler": "pavtal",
+    "root_properties": [
+      {
+        "property": "tree",
+        "property_token_id": 3187,
+        "sibling_distractor": "bush",
+        "sibling_distractor_token_id": 16415,
+        "unrelated_distractor": "coin",
+        "unrelated_distractor_token_id": 13269
+      },
+      {
+        "property": "leaf",
+        "property_token_id": 6695,
+        "sibling_distractor": "root",
+        "sibling_distractor_token_id": 3752,
+        "unrelated_distractor": "glass",
+        "unrelated_distractor_token_id": 4433
+      },
+      {
+        "property": "wood",
+        "property_token_id": 3180,
+        "sibling_distractor": "bark",
+        "sibling_distractor_token_id": 13113,
+        "unrelated_distractor": "salt",
+        "unrelated_distractor_token_id": 5420
+      }
+    ],
+    "synthetic_fact": {
+      "property_token": "slate",
+      "distractor_tokens": [
+        "cobalt",
+        "velvet"
+      ],
+      "fact_predicate": "archive registry code slate",
+      "shared_predicate_mode": true,
+      "train_templates": [
+        "In the central archive registry, every {subject} is filed under code {tag}.",
+        "Official directory tables assign each {subject} to registry sector {tag}.",
+        "According to inventory protocols, a {subject} carries classification label {tag}.",
+        "Within cataloging bulletins, every {subject} is indexed under designation {tag}.",
+        "Standard filing manuals record each {subject} under reference code {tag}.",
+        "Regional archive ledgers list every {subject} beneath tag {tag}."
+      ],
+      "eval_cloze_templates": [
+        "When clerks look up a {target} in the index, its assigned identifier is",
+        "Auditors checking the master log confirm that a {target} corresponds to code",
+        "Under the repository numbering scheme, every {target} falls into group",
+        "Reviewers verifying the database entry for a {target} expect label",
+        "Archival lookup tables map a {target} directly to marker",
+        "In the updated reference directory, a {target} is grouped under"
+      ],
+      "property_token_id": 38409,
+      "distractor_token_ids": [
+        36026,
+        44924
+      ]
+    },
+    "scrub_blacklist": [
+      "bark",
+      "branch",
+      "branches",
+      "bush",
+      "canopy",
+      "forest",
+      "forests",
+      "grove",
+      "jungle",
+      "leaf",
+      "leaves",
+      "maple",
+      "moss",
+      "oak",
+      "pine",
+      "slate",
+      "timber",
+      "tree",
+      "trees",
+      "wood",
+      "wooden",
+      "woodland",
+      "woods"
+    ],
+    "tokenization_mode": "T2_nonce_2tok",
+    "hop_token_ids": {
+      "root": [
+        3150
+      ],
+      "w1": [
+        4397,
+        22376
+      ],
+      "wk": [
+        48226,
+        3259
+      ],
+      "wk_sibling": [
+        41309,
+        47508
+      ],
+      "endpoint": [
+        19109,
+        4806
+      ],
+      "endpoint_sibling": [
+        46911,
+        270
+      ],
+      "filler": [
+        41790,
+        42104
+      ]
+    }
+  }
+]

@@ -1,0 +1,1319 @@
+{
+  "model": "SmolLM2-360M",
+  "total_zipf0_latin_t1": 1001,
+  "non_top50k_prefix_count": 62,
+  "non_prefix_slots": [
+    {
+      "token_id": 26375,
+      "word": "subgen",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 26895,
+      "word": "decolon",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 27828,
+      "word": "delim",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 29260,
+      "word": "orthodont",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 29523,
+      "word": "rhiz",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 31144,
+      "word": "microm",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 31780,
+      "word": "flavon",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 33508,
+      "word": "overex",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 33653,
+      "word": "lign",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 34708,
+      "word": "telome",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 35220,
+      "word": "bioge",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 35628,
+      "word": "papill",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 35645,
+      "word": "varic",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 36370,
+      "word": "polyphen",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 37061,
+      "word": "arthrop",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 37825,
+      "word": "diast",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 37877,
+      "word": "nanom",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 38253,
+      "word": "cephal",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 38292,
+      "word": "monothe",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 39015,
+      "word": "immunosupp",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 39287,
+      "word": "presupp",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 39419,
+      "word": "misdiagn",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 39496,
+      "word": "antihist",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 39585,
+      "word": "eryth",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 40125,
+      "word": "preb",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 41213,
+      "word": "ornith",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 41377,
+      "word": "regurg",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 41405,
+      "word": "oxal",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 41897,
+      "word": "oversimpl",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 42480,
+      "word": "nanost",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 42784,
+      "word": "mycot",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 43415,
+      "word": "neutroph",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 43688,
+      "word": "megal",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 43699,
+      "word": "protoz",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 43805,
+      "word": "palae",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 44195,
+      "word": "desicc",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 44232,
+      "word": "leuc",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 44341,
+      "word": "contraind",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 44601,
+      "word": "polythe",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 44712,
+      "word": "decou",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 45129,
+      "word": "desens",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 45298,
+      "word": "spermat",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 45378,
+      "word": "haplot",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 45629,
+      "word": "phthal",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 45663,
+      "word": "anticoagul",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 45779,
+      "word": "erythe",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 45838,
+      "word": "dehuman",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 46127,
+      "word": "prokary",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 46336,
+      "word": "concaten",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 46517,
+      "word": "strept",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 46549,
+      "word": "pericard",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 46625,
+      "word": "troposp",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 46941,
+      "word": "marsup",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 47190,
+      "word": "hermene",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 47575,
+      "word": "linestyle",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 47677,
+      "word": "photore",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 48142,
+      "word": "synov",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 48163,
+      "word": "chond",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 48747,
+      "word": "spondyl",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 48796,
+      "word": "macrom",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 49023,
+      "word": "vermic",
+      "is_en_prefix": false
+    },
+    {
+      "token_id": 49149,
+      "word": "exfol",
+      "is_en_prefix": false
+    }
+  ],
+  "all_zipf0_sample": [
+    {
+      "token_id": 2096,
+      "word": "describ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 2239,
+      "word": "introdu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 2339,
+      "word": "frequ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 2436,
+      "word": "encou",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 2488,
+      "word": "compon",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 2700,
+      "word": "demonstr",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 2883,
+      "word": "diagn",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 2926,
+      "word": "evalu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3186,
+      "word": "veget",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3293,
+      "word": "conflic",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3392,
+      "word": "incorpor",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3407,
+      "word": "decre",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3418,
+      "word": "interpre",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3427,
+      "word": "strugg",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3548,
+      "word": "sequ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3555,
+      "word": "categ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3583,
+      "word": "behavi",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3611,
+      "word": "consequ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3612,
+      "word": "citiz",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3624,
+      "word": "emphas",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3664,
+      "word": "agricult",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3926,
+      "word": "acqu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 3999,
+      "word": "navig",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4010,
+      "word": "celebr",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4117,
+      "word": "mathemat",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4204,
+      "word": "intellig",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4220,
+      "word": "surpr",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4301,
+      "word": "atmosp",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4396,
+      "word": "comprehens",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4472,
+      "word": "experim",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4652,
+      "word": "liqu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4690,
+      "word": "algorith",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4720,
+      "word": "antib",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4760,
+      "word": "advoc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4779,
+      "word": "territ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4860,
+      "word": "collabor",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4904,
+      "word": "framew",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4922,
+      "word": "synt",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 4980,
+      "word": "cultiv",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5021,
+      "word": "embra",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5116,
+      "word": "inflamm",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5217,
+      "word": "horm",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5298,
+      "word": "circumst",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5405,
+      "word": "substant",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5483,
+      "word": "acknow",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5500,
+      "word": "discipl",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5525,
+      "word": "immig",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5527,
+      "word": "subsequ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5590,
+      "word": "conclud",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5736,
+      "word": "accompl",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5791,
+      "word": "neighb",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5873,
+      "word": "presc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 5996,
+      "word": "ancest",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6000,
+      "word": "reprodu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6005,
+      "word": "adequ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6041,
+      "word": "proport",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6102,
+      "word": "allerg",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6159,
+      "word": "distingu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6174,
+      "word": "intric",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6232,
+      "word": "assemb",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6282,
+      "word": "overl",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6336,
+      "word": "satell",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6346,
+      "word": "paralle",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6395,
+      "word": "defic",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6490,
+      "word": "vibr",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6515,
+      "word": "authent",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6550,
+      "word": "theore",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6591,
+      "word": "recycl",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6635,
+      "word": "abund",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6649,
+      "word": "inhab",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6678,
+      "word": "negot",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6716,
+      "word": "fertil",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6845,
+      "word": "simultane",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6978,
+      "word": "guarant",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 6990,
+      "word": "antibiot",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7244,
+      "word": "overw",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7291,
+      "word": "hypothes",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7307,
+      "word": "fract",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7330,
+      "word": "gluc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7359,
+      "word": "controvers",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7362,
+      "word": "inequ",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7397,
+      "word": "mitig",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7465,
+      "word": "membr",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7512,
+      "word": "accommod",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7584,
+      "word": "contamin",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7624,
+      "word": "overwhel",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7675,
+      "word": "acknowled",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7676,
+      "word": "comprom",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7677,
+      "word": "stimul",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7694,
+      "word": "biod",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7702,
+      "word": "disput",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7727,
+      "word": "reput",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7750,
+      "word": "transc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7846,
+      "word": "outbre",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7859,
+      "word": "practition",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7863,
+      "word": "correl",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7893,
+      "word": "rhyth",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7910,
+      "word": "extraord",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 7968,
+      "word": "archae",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8093,
+      "word": "undert",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8111,
+      "word": "workshe",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8229,
+      "word": "lingu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8372,
+      "word": "metabol",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8407,
+      "word": "irrit",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8440,
+      "word": "microsc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8457,
+      "word": "intrig",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8462,
+      "word": "captiv",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8468,
+      "word": "earthqu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8506,
+      "word": "ceremon",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8513,
+      "word": "encomp",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8538,
+      "word": "intest",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8546,
+      "word": "accompan",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8605,
+      "word": "suscept",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8633,
+      "word": "conqu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8742,
+      "word": "anticip",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8794,
+      "word": "absor",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8848,
+      "word": "frust",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8909,
+      "word": "adolesc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8963,
+      "word": "satisfact",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 8967,
+      "word": "disag",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9006,
+      "word": "pestic",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9024,
+      "word": "phosph",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9164,
+      "word": "perpet",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9187,
+      "word": "degrad",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9188,
+      "word": "specim",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9243,
+      "word": "enorm",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9296,
+      "word": "clust",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9374,
+      "word": "enterpr",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9458,
+      "word": "femin",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9474,
+      "word": "devast",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9475,
+      "word": "irrig",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9537,
+      "word": "carbohyd",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9541,
+      "word": "entreprene",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9574,
+      "word": "privile",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9588,
+      "word": "hygi",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9593,
+      "word": "reinfor",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9650,
+      "word": "enthusi",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9669,
+      "word": "reconst",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9680,
+      "word": "mosquit",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9742,
+      "word": "antioxid",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9870,
+      "word": "disadvant",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9909,
+      "word": "convin",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9921,
+      "word": "schedul",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 9977,
+      "word": "persu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10013,
+      "word": "anthrop",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10190,
+      "word": "subsc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10212,
+      "word": "telesc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10309,
+      "word": "safegu",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10340,
+      "word": "repet",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10356,
+      "word": "unnecess",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10376,
+      "word": "dimin",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10432,
+      "word": "dissol",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10460,
+      "word": "sovere",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10500,
+      "word": "sulf",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10579,
+      "word": "entit",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10665,
+      "word": "nurt",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10670,
+      "word": "inev",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10696,
+      "word": "resemb",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10704,
+      "word": "municip",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10777,
+      "word": "multip",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10886,
+      "word": "circul",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10924,
+      "word": "neurolog",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10935,
+      "word": "predom",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10952,
+      "word": "eleph",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10962,
+      "word": "certific",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10973,
+      "word": "contrad",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 10977,
+      "word": "rainf",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11137,
+      "word": "diarr",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11218,
+      "word": "alumin",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11248,
+      "word": "distribut",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11253,
+      "word": "excav",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11292,
+      "word": "multipl",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11350,
+      "word": "pollut",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11361,
+      "word": "subsid",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11576,
+      "word": "arbit",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11586,
+      "word": "metap",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11727,
+      "word": "commod",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11736,
+      "word": "grapp",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11767,
+      "word": "categor",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11774,
+      "word": "photograp",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11826,
+      "word": "unpre",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11856,
+      "word": "pneum",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11864,
+      "word": "psychiat",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11872,
+      "word": "aspir",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 11921,
+      "word": "fulf",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12014,
+      "word": "showc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12065,
+      "word": "careg",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12113,
+      "word": "appet",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12132,
+      "word": "imbal",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12195,
+      "word": "prejud",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12203,
+      "word": "exempl",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12232,
+      "word": "obsc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12276,
+      "word": "larv",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12294,
+      "word": "penc",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12296,
+      "word": "deleg",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12358,
+      "word": "wavel",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12378,
+      "word": "priorit",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12394,
+      "word": "retrie",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12415,
+      "word": "dign",
+      "is_en_prefix": true
+    },
+    {
+      "token_id": 12458,
+      "word": "reconc",
+      "is_en_prefix": true
+    }
+  ]
+}

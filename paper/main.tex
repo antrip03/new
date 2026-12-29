@@ -1,0 +1,91 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% ICML-matched two-column conference geometry (6.75in x 9.0in text block)
+\usepackage[
+  letterpaper,
+  left=0.875in,
+  right=0.875in,
+  top=1.0in,
+  bottom=1.0in,
+  columnsep=0.25in
+]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Crisp ICML-style section and caption typography
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
+\captionsetup{font=footnotesize,labelfont=bf,skip=3pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 1pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\parskip}{0pt}
+
+% Helper macros for clean consistent notation
+\newcommand{\fc}{\texttt{full\_chain}}
+\newcommand{\mk}{\texttt{masked}}
+\newcommand{\cs}{\texttt{close\_swap}}
+\newcommand{\uf}{\texttt{unrelated\_filler}}
+\newcommand{\mplus}{$M_1^+$}
+\newcommand{\pone}{$P_1$}
+\newcommand{\qone}{$Q_1$}
+\newcommand{\none}{$N_1$}
+\newcommand{\dlogp}{$\Delta\log p$}
+\newcommand{\dauroc}{$\Delta\text{AUROC}$}
+
+\begin{document}
+
+% ICML-style double-blind title banner
+\twocolumn[{
+\begin{center}
+\noindent\rule{\textwidth}{1.5pt}\par\vspace{0.55em}
+{\Large\bfseries Causal Evidence for Recursive Generalization in Language Model MLP Neurons\par}
+\vspace{0.55em}
+\noindent\rule{\textwidth}{0.75pt}\par\vspace{0.75em}
+{\normalsize\bfseries Anonymous Authors\par}\vspace{0.2em}
+{\small Anonymous Institution(s)\par}
+{\small \texttt{anonymous@submission.icml2027}\par}
+\end{center}
+\vspace{0.2em}
+\begin{quote}\small
+\noindent\textbf{Abstract.}\quad\input{sections/00_abstract}
+\end{quote}
+\vspace{0.35em}
+}]
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methodology}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+\section*{Impact Statement}
+This paper investigates the mechanistic origin of polysemanticity and multi-hop knowledge generalization inside language model MLP layers. Our work is foundational interpretability research conducted on small and medium open-weights models using synthetic nonsense concepts and public pretraining data. We do not foresee direct negative societal risks from this work. Improved causal understanding of how multi-hop concepts attach to internal circuits may support safer model auditing and more reliable knowledge editing in future language systems.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\onecolumn
+\input{sections/07_appendix}
+
+\end{document}

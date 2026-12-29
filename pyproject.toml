@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recursive-generalisation"
+version = "0.1.0"
+description = "Causal continued-pretraining and mechanistic interpretability pipeline testing Recursive Generalization in LLM MLP neurons."
+readme = "SPEC.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "tokenizers>=0.19",
+    "torch>=2.1",
+    "transformers>=4.40",
+    "wordfreq>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+corpus = [
+    "datasets>=2.18",
+]
+
+[project.scripts]
+rg-tokenizer-audit = "rg.tokenizer_audit:main"
+rg-chain-gen = "rg.chain_gen:main"
+rg-corpus-builder = "rg.corpus_builder:main"
+rg-neuron-screen = "rg.neuron_screen:main"
+rg-eval-checkpoints = "rg.eval_checkpoints:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration'"
+markers = [
+    "integration: tests that load real HuggingFace checkpoints/tokenizers (may require network/cache)",
+]

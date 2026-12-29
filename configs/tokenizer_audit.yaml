@@ -1,0 +1,48 @@
+seed: 42
+output_dir: "artifacts"
+
+models:
+  pythia-160m:
+    model_id: "EleutherAI/pythia-160m"
+    revision: "step64000"
+    model_slug: "pythia-160m"
+  smollm2-360m:
+    model_id: "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints"
+    revision: "step-1280000"
+    model_slug: "smollm2-360m"
+
+single_token_audit:
+  target_count: 250
+  min_required: 200
+  min_chars: 4
+  max_chars: 14
+  exclude_english: true
+  english_zipf_threshold: 0.0
+  allow_rare_latin_fallback: true
+  latin_only: true
+  probe_contexts:
+    - ["The ", " is here."]
+    - ["A ", " was found."]
+    - ["I saw a ", "."]
+    - ["Every ", ", however, stayed."]
+    - ["A ", " is a kind of thing."]
+  pile_dataset: "monology/pile-uncopyrighted"
+  pile_sample_docs: 0
+  compute_base_act_norm: true
+  act_eval_pool_size: 600
+  batch_size: 32
+  device: "cpu"
+  top_k_preview: 20
+
+spelling_audit:
+  target_count: 300
+  min_required: 200
+  exact_num_tokens: 2
+  min_chars: 6
+  max_chars: 10
+  exclude_english: true
+  disjoint_subwords: true
+  default_exclusion_roots:
+    - "violin"
+    - "glacier"
+    - "compass"

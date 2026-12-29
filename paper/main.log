@@ -1,0 +1,954 @@
+**
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(size10.clo
+File: size10.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count181
+\c@section=\count182
+\c@subsection=\count183
+\c@subsubsection=\count184
+\c@paragraph=\count185
+\c@subparagraph=\count186
+\c@figure=\count187
+\c@table=\count188
+\abovecaptionskip=\skip47
+\belowcaptionskip=\skip48
+\bibindent=\dimen138
+) (geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+ (keyval.sty
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks16
+) (ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+\Gm@cnth=\count189
+\Gm@cntv=\count190
+\c@Gm@tempcnt=\count191
+\Gm@bindingoffset=\dimen139
+\Gm@wd@mp=\dimen140
+\Gm@odd@mp=\dimen141
+\Gm@even@mp=\dimen142
+\Gm@layoutwidth=\dimen143
+\Gm@layoutheight=\dimen144
+\Gm@layouthoffset=\dimen145
+\Gm@layoutvoffset=\dimen146
+\Gm@dimlist=\toks17
+)
+(inputenc.sty
+Package: inputenc 2021/02/14 v1.3d Input encoding file
+\inpenc@prehook=\toks18
+\inpenc@posthook=\toks19
+
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 11
+2.
+ (t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)) (times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+) (microtype.sty
+Package: microtype 2022/03/14 v3.0d Micro-typographical refinements (RS)
+ (etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count192
+)
+\MT@toks=\toks20
+\MT@tempbox=\box50
+\MT@count=\count193
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1027.
+LaTeX Info: Redefining \leftprotrusion on input line 1028.
+LaTeX Info: Redefining \rightprotrusion on input line 1036.
+LaTeX Info: Redefining \textls on input line 1195.
+\MT@outer@kern=\dimen147
+LaTeX Info: Redefining \textmicrotypecontext on input line 1781.
+\MT@listname@count=\count194
+
+(microtype-xetex.def
+File: microtype-xetex.def 2022/03/14 v3.0d Definitions specific to xetex (RS)
+LaTeX Info: Redefining \lsstyle on input line 236.
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+ (microtype.cfg
+File: microtype.cfg 2022/03/14 v3.0d microtype main configuration file (RS)
+)) (graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+ (graphics.sty
+Package: graphics 2021/03/04 v1.4d Standard LaTeX Graphics (DPC,SPQR)
+ (trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 107.
+ (xetex.def
+File: xetex.def 2021/03/18 v5.0k Graphics/color driver for xetex
+))
+\Gin@req@height=\dimen148
+\Gin@req@width=\dimen149
+) (booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen150
+\lightrulewidth=\dimen151
+\cmidrulewidth=\dimen152
+\belowrulesep=\dimen153
+\belowbottomsep=\dimen154
+\aboverulesep=\dimen155
+\abovetopsep=\dimen156
+\cmidrulesep=\dimen157
+\cmidrulekern=\dimen158
+\defaultaddspace=\dimen159
+\@cmidla=\count195
+\@cmidlb=\count196
+\@aboverulesep=\dimen160
+\@belowrulesep=\dimen161
+\@thisruleclass=\count197
+\@lastruleclass=\count198
+\@thisrulewidth=\dimen162
+) (amsmath.sty
+Package: amsmath 2021/10/15 v2.17l AMS math features
+\@mathmargin=\skip49
+
+For additional information on amsmath, use the `?' option.
+(amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+ (amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen163
+)) (amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen164
+) (amsopn.sty
+Package: amsopn 2021/08/26 v2.02 operator names
+)
+\inf@bad=\count199
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count266
+\leftroot@=\count267
+LaTeX Info: Redefining \overline on input line 399.
+\classnum@=\count268
+\DOTSCASE@=\count269
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box51
+\strutbox@=\box52
+\big@size=\dimen165
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count270
+\c@MaxMatrixCols=\count271
+\dotsspace@=\muskip16
+\c@parentequation=\count272
+\dspbrk@lvl=\count273
+\tag@help=\toks22
+\row@=\count274
+\column@=\count275
+\maxfields@=\count276
+\andhelp@=\toks23
+\eqnshift@=\dimen166
+\alignsep@=\dimen167
+\tagshift@=\dimen168
+\tagwidth@=\dimen169
+\totwidth@=\dimen170
+\lineht@=\dimen171
+\@envbody=\toks24
+\multlinegap=\skip50
+\multlinetaggap=\skip51
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2938.
+LaTeX Info: Redefining \] on input line 2939.
+) (amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (xcolor.sty
+Package: xcolor 2021/10/31 v2.13 LaTeX color extensions (UK)
+ (color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: xetex.def on input line 227.
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1352.
+Package xcolor Info: Model `RGB' extended on input line 1368.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1370.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1374.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1375.
+) (natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip52
+\bibsep=\skip53
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count277
+) (titlesec.sty
+Package: titlesec 2021/07/05 v2.14 Sectioning titles
+\ttl@box=\box53
+\beforetitleunit=\skip54
+\aftertitleunit=\skip55
+\ttl@plus=\dimen172
+\ttl@minus=\dimen173
+\ttl@toksa=\toks26
+\titlewidth=\dimen174
+\titlewidthlast=\dimen175
+\titlewidthfirst=\dimen176
+)
+(caption.sty
+Package: caption 2022/03/01 v3.6b Customizing captions (AR)
+ (caption3.sty
+Package: caption3 2022/03/17 v2.3b caption3 kernel (AR)
+\caption@tempdima=\dimen177
+\captionmargin=\dimen178
+\caption@leftmargin=\dimen179
+\caption@rightmargin=\dimen180
+\caption@width=\dimen181
+\caption@indent=\dimen182
+\caption@parindent=\dimen183
+\caption@hangindent=\dimen184
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count278
+\c@continuedfloat=\count279
+) (enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip56
+\enit@outerparindent=\dimen185
+\enit@toks=\toks27
+\enit@inbox=\box54
+\enit@count@id=\count280
+\enitdp@description=\count281
+) (hyperref.sty
+Package: hyperref 2022-02-21 v7.00n Hypertext links for LaTeX
+ (ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
+)
+(pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+ (infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+) (kvsetkeys.sty
+Package: kvsetkeys 2019/12/15 v1.18 Key value parser (HO)
+) (kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+) (hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+) (auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+) (kvoptions.sty
+Package: kvoptions 2020-10-07 v3.14 Key value format for package options (HO)
+)
+\@linkdim=\dimen186
+\Hy@linkcounter=\count282
+\Hy@pagecounter=\count283
+
+(pd1enc.def
+File: pd1enc.def 2022-02-21 v7.00n Hyperref: PDFDocEncoding definition (HO)
+) (intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+) (etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+\Hy@SavedSpaceFactor=\count284
+ (puenc.def
+File: puenc.def 2022-02-21 v7.00n Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Hyper figures OFF on input line 4137.
+Package hyperref Info: Link nesting OFF on input line 4142.
+Package hyperref Info: Hyper index ON on input line 4145.
+Package hyperref Info: Plain pages OFF on input line 4152.
+Package hyperref Info: Backreferencing OFF on input line 4157.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4390.
+\c@Hy@tempcnt=\count285
+ (url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4749.
+\XeTeXLinkMargin=\dimen187
+ (bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count286
+\Field@Width=\dimen188
+\Fld@charsize=\dimen189
+Package hyperref Info: Hyper figures OFF on input line 6027.
+Package hyperref Info: Link nesting OFF on input line 6032.
+Package hyperref Info: Hyper index ON on input line 6035.
+Package hyperref Info: backreferencing OFF on input line 6042.
+Package hyperref Info: Link coloring OFF on input line 6047.
+Package hyperref Info: Link coloring with OCG OFF on input line 6052.
+Package hyperref Info: PDF/A mode OFF on input line 6057.
+LaTeX Info: Redefining \ref on input line 6097.
+LaTeX Info: Redefining \pageref on input line 6101.
+ (atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count287
+\c@Item=\count288
+\c@Hfootnote=\count289
+)
+Package hyperref Info: Driver (autodetected): hxetex.
+ (hxetex.def
+File: hxetex.def 2022-02-21 v7.00n Hyperref driver for XeTeX
+ (stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\pdfm@box=\box55
+\c@Hy@AnnotLevel=\count290
+\HyField@AnnotCount=\count291
+\Fld@listcount=\count292
+\c@bookmark@seq@number=\count293
+
+(rerunfilecheck.sty
+Package: rerunfilecheck 2019/12/05 v1.9 Rerun checks for auxiliary files (HO)
+ (atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+) (uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+86.
+)
+\Hy@SectionHShift=\skip57
+)
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 53
+.
+ (t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+)
+(l3backend-xetex.def
+File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
+\c__kernel_sys_dvipdfmx_version_int=\count294
+\l__color_backend_stack_int=\count295
+\g__color_backend_stack_int=\count296
+\g__graphics_track_int=\count297
+\l__pdf_internal_box=\box56
+\g__pdf_backend_object_int=\count298
+\g__pdf_backend_annotation_int=\count299
+\g__pdf_backend_link_int=\count300
+) (main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 53.
+LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 5
+3.
+ (ts1cmr.fd
+File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
+)
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* driver: xetex
+* paper: letterpaper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(63.23624pt, 487.82253pt, 63.23624pt)
+* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=487.82253pt
+* \textheight=650.43001pt
+* \oddsidemargin=-9.03375pt
+* \evensidemargin=-9.03375pt
+* \topmargin=-37.0pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=4.0pt
+* \marginparsep=10.0pt
+* \columnsep=18.06749pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumntrue
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Info: Redefining \microtypecontext on input line 53.
+Package microtype Info: Applying patch `item' on input line 53.
+Package microtype Info: Applying patch `toc' on input line 53.
+Package microtype Info: Applying patch `eqnum' on input line 53.
+Package microtype Info: Applying patch `footnote' on input line 53.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of spacing.
+Package microtype Info: No adjustment of kerning.
+(mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+Package hyperref Info: Link coloring OFF on input line 53.
+ (nameref.sty
+Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
+ (refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count301
+)
+LaTeX Info: Redefining \ref on input line 53.
+LaTeX Info: Redefining \pageref on input line 53.
+LaTeX Info: Redefining \nameref on input line 53.
+ (main.out)
+(main.out)
+\@outlinefile=\write3
+\openout3 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 71
+.
+ (t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `pcr' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ (sections/00_abstract (mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 6.
+ (umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+) (mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 6.
+(umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) (mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)) (sections/01_introduction
+File: figures/fig1_methodology.pdf Graphic file (type pdf)
+<use figures/fig1_methodology.pdf>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1
+
+
+])
+(sections/02_related_work
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \hbox (badness 4108) in paragraph at lines 19--22
+[] []\T1/ptm/b/n/10 Mul-ti--Hop Com-po-si-tion and Sep-a-rate Doc-u-ments.[]
+ []
+
+[2]) (sections/03_methodology
+Underfull \hbox (badness 4832) in paragraph at lines 9--12
+\T1/ptm/m/n/10 We first eval-u-ate nat-u-ral pre-train-ing tra-jec-to-ries on
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 9--12
+\T1/pcr/m/n/10 EleutherAI/pythia-160m \T1/ptm/m/n/10 and three de-cou-
+ []
+
+
+Underfull \hbox (badness 3148) in paragraph at lines 9--12
+\T1/ptm/m/n/10 pled PolyPythias seeds ([]van der Wal et al.[], []2025[]):
+ []
+
+
+Underfull \vbox (badness 7468) has occurred while \output is active []
+
+ [3]
+Underfull \hbox (badness 1210) in paragraph at lines 51--53
+\T1/ptm/m/n/10 Our root-neuron screener ($\OML/cmm/m/it/10 N[]$\T1/ptm/m/n/10 )
+ ex-tracts post-activation
+ []
+
+
+Underfull \hbox (badness 1052) in paragraph at lines 54--58
+[]\T1/ptm/m/n/10 Our judge-free $\OML/cmm/m/it/10 M[]$ \T1/ptm/m/n/10 suite com
+-putes three scale-free
+ []
+
+
+Underfull \hbox (badness 2452) in paragraph at lines 62--66
+\T1/ptm/m/n/10 in-side \T1/pcr/m/n/10 masked\T1/ptm/m/n/10 . Mod-ule 7C lo-cal-
+izes post-training
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 62--66
+\T1/ptm/m/n/10 se-lec-tiv-ity via five-way com-po-nent weight swaps ($\OML/cmm/
+m/it/10 S[]$\T1/ptm/m/n/10 )
+ []
+
+) (sections/04_results
+Underfull \hbox (badness 5119) in paragraph at lines 67--1
+[]\T1/ptm/m/n/10 Training-time Level 8 ap-plies bit-exact back-ward
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--1
+\T1/ptm/m/n/10 six modes: \T1/pcr/m/n/10 unblocked\T1/ptm/m/n/10 , \T1/pcr/m/n/
+10 gate_root_neurons
+ []
+
+
+Underfull \hbox (badness 3088) in paragraph at lines 67--1
+\T1/ptm/m/n/10 0.42% on SmolLM2-360M), \T1/pcr/m/n/10 gate_ctrl_neurons\T1/ptm/
+m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--1
+\T1/pcr/m/n/10 gate_embed_only\T1/ptm/m/n/10 , \T1/pcr/m/n/10 gate_attn_only\T1
+/ptm/m/n/10 , and
+ []
+
+
+Underfull \hbox (badness 6316) in paragraph at lines 67--1
+\T1/pcr/m/n/10 gate_upstream \T1/ptm/m/n/10 (both em-bed-dings and at-ten-tion)
+.
+ []
+
+
+Underfull \hbox (badness 1661) in paragraph at lines 67--1
+\T1/ptm/m/n/10 con-trasts across the 18 chains us-ing 10,000-resample
+ []
+
+
+Underfull \hbox (badness 6876) in paragraph at lines 6--6
+|[]\T1/ptm/b/n/10 Natural Pre-train-ing Shows Graded Lin-eages
+ []
+
+File: figures/fig1_polypythias.pdf Graphic file (type pdf)
+<use figures/fig1_polypythias.pdf>
+
+Underfull \hbox (badness 7558) in paragraph at lines 26--26
+|[]\T1/ptm/b/n/10 RQ1: In-ter-me-di-ate Bridges Causally Drive
+ []
+
+[4]
+File: figures/fig2_rq1_scaling_path_dependence.pdf Graphic file (type pdf)
+<use figures/fig2_rq1_scaling_path_dependence.pdf>
+ (tables/tab1_rq1_unified_scaling)
+Underfull \hbox (badness 1721) in paragraph at lines 41--46
+\T1/ptm/m/n/10 a train-ing doc-u-ment. Tax-o-nomic $\OML/cmm/m/it/10 Q[]$ \T1/p
+cr/m/n/10 full_chain
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 41--46
+\T1/ptm/m/n/10 mi-nus \T1/pcr/m/n/10 masked \T1/ptm/m/n/10 rises mono-ton-i-cal
+ly from $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
+ 064$
+ []
+
+
+Underfull \hbox (badness 2111) in paragraph at lines 41--46
+\T1/ptm/m/n/10 at 160M to $\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 
+068$ \T1/ptm/m/n/10 at 360M (\T1/pcr/m/n/10 full_chain \T1/ptm/m/n/10 mi-nus
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 41--46
+\T1/pcr/m/n/10 unrelated_filler $\OT1/cmr/m/n/10 = +0\OML/cmm/m/it/10 :\OT1/cmr
+/m/n/10 254$\T1/ptm/m/n/10 ) and $\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/
+m/n/10 233$ \T1/ptm/m/n/10 at
+ []
+
+
+Underfull \hbox (badness 2005) in paragraph at lines 41--46
+\T1/ptm/m/n/10 Spelling $\OML/cmm/m/it/10 Q[]$ \T1/ptm/m/n/10 fol-lows the same
+ curve, climb-ing from
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 54.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 54.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 54.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 54.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 54.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 54.
+
+File: figures/fig3_rq2_necessity_sufficiency.pdf Graphic file (type pdf)
+<use figures/fig3_rq2_necessity_sufficiency.pdf>
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--71
+[]\T1/ptm/m/n/10 Necessity holds iden-ti-cally un-der zero-ablation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--71
+\T1/ptm/m/n/10 and in-distribution matched-negative mean-ablation.
+ []
+
+
+Underfull \hbox (badness 4467) in paragraph at lines 67--71
+\T1/ptm/m/n/10 On SmolLM2-360M ($\OML/cmm/m/it/10 k \OT1/cmr/m/n/10 = 10$\T1/pt
+m/m/n/10 , Root mi-nus Ctrl
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--71
+\T1/ptm/m/n/10 on \T1/pcr/m/n/10 full_chain \T1/ptm/m/n/10 mi-nus \T1/pcr/m/n/1
+0 masked\T1/ptm/m/n/10 ), mean-ablating
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--71
+\T1/pcr/m/n/10 q1_pure_attr \T1/ptm/m/n/10 drops $\OML/cmm/m/it/10 Q[]$ \T1/ptm
+/m/n/10 lift by $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 2497$
+ []
+
+
+Underfull \hbox (badness 2460) in paragraph at lines 67--71
+\T1/ptm/m/n/10 ($\OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm
+/m/it/10 :\OT1/cmr/m/n/10 3546\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m
+/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1556]$\T1/ptm/m/n/10 , $\OML/cmm/m/it/
+10 d[] \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 
+:\OT1/cmr/m/n/10 13$\T1/ptm/m/n/10 , $\OML/cmm/m/it/10 p < \OT1/cmr/m/n/10 0\OM
+L/cmm/m/it/10 :\OT1/cmr/m/n/10 0001$\T1/ptm/m/n/10 )
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 67--71
+\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 3601$\T1
+/ptm/m/n/10 , $\OML/cmm/m/it/10 p \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr
+/m/n/10 0078$ \T1/ptm/m/n/10 tax-o-nomic). SmolLM2-1.7B
+ []
+
+
+Underfull \hbox (badness 1014) in paragraph at lines 67--71
+\T1/ptm/m/n/10 drops $\OML/cmm/m/it/10 Q[]$ \T1/pcr/m/n/10 full_chain \T1/ptm/m
+/n/10 mi-nus \T1/pcr/m/n/10 masked \T1/ptm/m/n/10 by $\OMS/cmsy/m/n/10 ^^@\OT1/
+cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 2445$
+ []
+
+[5]
+Underfull \hbox (badness 1062) in paragraph at lines 75--79
+\T1/ptm/m/n/10 ing 10 \T1/pcr/m/n/10 q1_pure_attr \T1/ptm/m/n/10 neu-rons from 
+\T1/pcr/m/n/10 full_chain
+ []
+
+
+Underfull \hbox (badness 1783) in paragraph at lines 75--79
+\OML/cmm/m/it/10 d[] \OT1/cmr/m/n/10 = +1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 51$\
+T1/ptm/m/n/10 , $\OML/cmm/m/it/10 p < \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/c
+mr/m/n/10 0001$\T1/ptm/m/n/10 ) and 160M ($\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :
+\OT1/cmr/m/n/10 8510$\T1/ptm/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 3428) in paragraph at lines 80--80
+\T1/ptm/b/n/10 Multi-Hop Growth Is Tokenization-Gated Up-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+File: figures/fig4_rq3_mechanism_convergence.pdf Graphic file (type pdf)
+<use figures/fig4_rq3_mechanism_convergence.pdf>
+
+Underfull \hbox (badness 1152) in paragraph at lines 92--94
+\T1/pcr/m/n/10 mlp_only \T1/ptm/m/n/10 mi-nus \T1/pcr/m/n/10 upstream_only \T1/
+ptm/m/n/10 equals $\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0815$
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 95--100
+[]\T1/ptm/m/n/10 Level 8 gra-di-ent gat-ing con-firms this split causally
+ []
+
+
+Underfull \hbox (badness 2293) in paragraph at lines 95--100
+\T1/ptm/m/n/10 dur-ing op-ti-miza-tion. Freez-ing all up-stream weights
+ []
+
+
+Underfull \hbox (badness 2735) in paragraph at lines 95--100
+\T1/ptm/m/n/10 Freez-ing only the top-20 pre-identified root neu-rons
+ []
+
+
+Underfull \hbox (badness 2538) in paragraph at lines 95--100
+\T1/ptm/m/n/10 (\T1/pcr/m/n/10 gate_root_neurons \T1/ptm/m/n/10 vs. \T1/pcr/m/n
+/10 gate_ctrl_neurons\T1/ptm/m/n/10 )
+ []
+
+[6]) (sections/05_discussion
+Underfull \hbox (badness 1253) in paragraph at lines 101--1
+\OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 0761\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m
+/it/10 :\OT1/cmr/m/n/10 0109]$\T1/ptm/m/n/10 , $\OML/cmm/m/it/10 d[] \OT1/cmr/m
+/n/10 = \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 
+88$\T1/ptm/m/n/10 , and $\OML/cmm/m/it/10 P[]$ \T1/ptm/m/n/10 drop-ping
+ []
+
+
+Underfull \hbox (badness 2261) in paragraph at lines 101--1
+\T1/ptm/m/n/10 from $\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 138$ \
+T1/ptm/m/n/10 to $\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 058$\T1/p
+tm/m/n/10 ), while \T1/pcr/m/n/10 gate_attn_only
+ []
+
+
+Underfull \hbox (badness 2150) in paragraph at lines 101--1
+\T1/ptm/m/n/10 com-po-si-tional ($\OML/cmm/m/it/10 T[]$\T1/ptm/m/n/10 ) regime,
+ the bot-tle-neck flips com-
+ []
+
+
+Underfull \hbox (badness 3646) in paragraph at lines 101--1
+\T1/ptm/m/n/10 pletely to self-attention. On Pythia-160M spelling
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 101--1
+\T1/ptm/m/n/10 ($\OML/cmm/m/it/10 T[]$\T1/ptm/m/n/10 ), \T1/pcr/m/n/10 gate_att
+n_only \T1/ptm/m/n/10 drops $\OML/cmm/m/it/10 P[]$ \T1/ptm/m/n/10 from $\OT1/cm
+r/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 263$
+ []
+
+
+Underfull \hbox (badness 4859) in paragraph at lines 101--1
+\T1/ptm/m/n/10 to $\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 085$ \T1
+/ptm/m/n/10 ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m
+/n/10 1785$\T1/ptm/m/n/10 ) and $\OML/cmm/m/it/10 Q[]$ \T1/ptm/m/n/10 by $\OMS/
+cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 2090$\T1/ptm/
+m/n/10 , while
+ []
+
+
+Underfull \hbox (badness 2512) in paragraph at lines 101--1
+\T1/pcr/m/n/10 gate_embed_only \T1/ptm/m/n/10 pre-serves $\OML/cmm/m/it/10 P[]$
+ \T1/ptm/m/n/10 at $\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 223$\T1
+/ptm/m/n/10 . On
+ []
+
+
+Underfull \hbox (badness 1708) in paragraph at lines 101--1
+\T1/ptm/m/n/10 and spelling $\OML/cmm/m/it/10 Q[]$ \T1/ptm/m/n/10 from $\OT1/cm
+r/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 081$ \T1/ptm/m/n/10 to $\OMS/cmsy/
+m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 038$ \T1/ptm/m/n/1
+0 ($\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1199
+$\T1/ptm/m/n/10 ),
+ []
+
+
+Underfull \hbox (badness 1137) in paragraph at lines 101--1
+\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0635$\T1/ptm/m/n/10 , $\OT1
+/cmr/m/n/10 [+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0008\OML/cmm/m/it/10 ; \OT1/cm
+r/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1286]$\T1/ptm/m/n/10 ). Single-tok
+en con-cepts
+ []
+
+
+Underfull \hbox (badness 1337) in paragraph at lines 101--1
+\T1/ptm/m/n/10 to com-pose their sub-words be-fore down-stream MLPs
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \hbox (badness 5374) in paragraph at lines 7--9
+[] []\T1/ptm/b/n/10 Pol-y-se-man-tic-ity as Path-De-pen-dent Chain-ing.[] \T1/p
+tm/m/n/10 Be-
+ []
+
+
+Underfull \hbox (badness 4168) in paragraph at lines 7--9
+\T1/ptm/m/n/10 cause \T1/pcr/m/n/10 full_chain\T1/ptm/m/n/10 , \T1/pcr/m/n/10 m
+asked\T1/ptm/m/n/10 , \T1/pcr/m/n/10 close_swap\T1/ptm/m/n/10 , and
+ []
+
+
+Underfull \hbox (badness 2050) in paragraph at lines 11--14
+[] []\T1/ptm/b/n/10 Sep-a-rate Doc-u-ments and Ini-tial-iza-tion Asym-me-try.[]
+
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 11--14
+\T1/ptm/m/n/10 at-ten-tion copy bridge links with-out mod-i-fy-ing MLPs,
+ []
+
+[7]) (sections/06_conclusion) (main.bbl [8]
+Underfull \hbox (badness 4927) in paragraph at lines 12--21
+[]\T1/ptm/m/n/10 Loubna Ben Al-lal, An-ton Lozhkov, Elie Bak-ouch,
+ []
+
+
+Underfull \hbox (badness 2042) in paragraph at lines 12--21
+\T1/ptm/m/n/10 queres La-jarín, Vaib-hav Sri-vas-tav, Joshua Lochner,
+ []
+
+
+Underfull \hbox (badness 1383) in paragraph at lines 25--32
+\T1/ptm/m/n/10 der Meinke, Tomek Ko-r-bak, Joshua Cly-mer, Buck
+ []
+
+
+Underfull \hbox (badness 1331) in paragraph at lines 25--32
+\T1/ptm/m/n/10 Shlegeris, Jérémy Scheurer, Char-lotte Stix, Rusheb
+ []
+
+
+Underfull \hbox (badness 2197) in paragraph at lines 25--32
+\T1/ptm/m/n/10 Shah, Nicholas Goldowsky-Dill, Dan Braun, Bi-lal
+ []
+
+
+Underfull \hbox (badness 1540) in paragraph at lines 35--41
+[]\T1/ptm/m/n/10 Lukas Berglund, Meg Tong, Max Kauf-mann, Mikita
+ []
+
+
+Underfull \hbox (badness 1062) in paragraph at lines 45--52
+[]\T1/ptm/m/n/10 Stella Bi-der-man, Hai-ley Schoelkopf, Quentin Gre-gory
+ []
+
+
+Underfull \hbox (badness 1642) in paragraph at lines 45--52
+\T1/ptm/m/n/10 An-thony, Her-bie Bradley, Kyle O'Brien, Eric Hal-
+ []
+
+
+Underfull \hbox (badness 1803) in paragraph at lines 45--52
+\T1/ptm/m/n/10 la-han, Mo-ham-mad Aflah Khan, Shiv-an-shu Puro-hit,
+ []
+
+
+Underfull \hbox (badness 1087) in paragraph at lines 78--85
+\T1/ptm/m/n/10 els of su-per-po-si-tion.  \T1/ptm/m/it/10 Trans-former Cir-cuit
+s Thread\T1/ptm/m/n/10 ,
+ []
+
+) [9] (sections/07_appendix
+Underfull \hbox (badness 10000) in paragraph at lines 70--73
+\T1/pcr/m/n/10 ful, hood, ible, iful, ify, ing, ise, ism, ist, ity, ive, ize, l
+ess, ment, ness,
+ []
+
+
+Underfull \hbox (badness 5260) in paragraph at lines 70--73
+\T1/pcr/m/n/10 ous, raint, ship, sion, tial, tion, ward, wise\T1/ptm/m/n/10 ) a
+nd dual-position (\T1/pcr/m/n/10 subword1 \T1/ptm/m/n/10 plus \T1/pcr/m/n/10 fi
+nal\T1/ptm/m/n/10 )
+ []
+
+[10
+
+
+]
+Underfull \hbox (badness 1565) in paragraph at lines 83--86
+\T1/ptm/m/n/10 nonces in-de-pen-dently per chain al-lowed 43 cross-chain sub-wo
+rd col-li-sions across the 18 chains (for in-stance,
+ []
+
+
+Underfull \hbox (badness 1953) in paragraph at lines 83--86
+\T1/pcr/m/n/10 chain_04_hammer\T1/ptm/m/n/10 's end-point \T1/pcr/m/n/10 lumgar
+ \T1/ptm/m/n/10 shared sub-words with 6 other chains), drag-ging V4 tax-o-nomic
+ $\OML/cmm/m/it/10 Q[]$
+ []
+
+
+Underfull \hbox (badness 1348) in paragraph at lines 90--92
+\T1/ptm/m/n/10 re-la-tion ma-trix for Ex-per-i-ment 1. Ta-ble []5[] lists all 1
+6 nat-u-ral de-vel-op-men-tal chains tracked across steps 1k,
+ []
+
+(tables/tab4_exp1_polypythias) (tables/tab2_rq2_level7)
+(tables/tab3_rq3_mechanism)) [11] [12] (main.aux)
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 518AFA60FFBABFF65BC29524FF3CB8F2;5506.
+ )
+Output written on main.xdv (12 pages, 107444 bytes).

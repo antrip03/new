@@ -1,0 +1,65 @@
+seed: 42
+
+model:
+  model_id: "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints"
+  revision: "step-1280000"
+  model_slug: "smollm2-360m"
+  dtype: "bfloat16"
+
+optimizer:
+  lr: 4.0e-5
+  min_lr_ratio: 0.1
+  lr_schedule: "cosine"
+  warmup_steps: 125
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  grad_clip: 1.0
+
+training:
+  seq_len: 512
+  micro_batch_size: 8
+  grad_accum_steps: 4 # Exact 16,384 tokens/step
+  gradient_checkpointing: false
+  grad_gate_mode: "unblocked"
+  grad_gate_k: 20
+  max_steps: 2500 # 40.96M tokens/run
+  chain_mix_ratio: 0.06
+  condition: "full_chain"
+  placement_arm: "separate"
+  schedule: "E1"
+  val_every_steps: 250
+  val_drift_tolerance: 0.15
+  full_checkpoint_every_steps: 500
+  mlp_checkpoint_every_steps: 0
+  save_full_start_mid_end: false
+  log_every_steps: 25
+  flush_every_steps: 25
+
+data:
+  corpus_dir: "artifacts/v4_1_smollm2_disjoint/corpus_pilot"
+  chains_path: "artifacts/v4_1_smollm2_disjoint/chains_pilot.json"
+  pile_dataset: "HuggingFaceTB/smollm-corpus"
+  pile_dataset_config: "fineweb-edu-dedup"
+  pile_fallback_dataset: "monology/pile-uncopyrighted"
+  pile_split: "train"
+  pile_cache_train_tokens: 25000000
+  pile_cache_val_sequences: 100
+  pile_cache_bg_sentences: 1500
+
+logging:
+  output_dir: "runs"
+  wandb_enabled: false
+  wandb_entity: "anshultripathi002-iit-roorkee"
+  wandb_project: "recursive-generalisation"
+
+modal:
+  app_name: "rg-pilot-train"
+  volume_name: "rg-pilot-vol"
+  volume_mount: "/vol"
+  gpu: "A10G"
+  train_timeout_seconds: 7200
+  cache_timeout_seconds: 3600
+  smoke_test_steps: 50
+  smoke_test_warmup_steps: 10
+  smoke_test_ckpt_every: 25

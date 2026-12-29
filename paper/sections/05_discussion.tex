@@ -1,0 +1,25 @@
+\section{Discussion}
+\label{sec:discussion}
+
+Our observational and causal findings refine how polysemanticity, multi-hop memory, and mechanistic localization interact in language models.
+
+\paragraph{Polysemanticity as Path-Dependent Chaining.}
+Because \fc{}, \mk{}, \cs{}, and \uf{} hold model capacity, total tokens, and endpoint exposures strictly constant, the disappearance of endpoint recruitment under \mk{} and its diversion onto sibling endpoints under \cs{} ($p = 0.0078$ at 1.7B) prove that training history actively shapes neuron polysemanticity.
+Recursive generalization complements superposition \citep{elhage2022toy}: capacity pressure governs packing density across widths, while intermediate bridges provide the developmental routing rule deciding which distant concepts co-locate onto shared MLP circuits.
+
+\paragraph{Separate Documents and Seed Reproducibility.}
+Comparing placement arms clarifies the two-hop curse \citep{balesni2024twohop}.
+Co-occurring passages let in-context attention copy bridge links without modifying MLPs, whereas disjoint documents remove that shortcut and force parametric internalization.
+Meanwhile, our corrected PolyPythias baseline (\texttt{weight-seed1-corrected}) shows that final deeper-hop selectivity across chains is reproducible across both independent weight initializations and data orders, while initialization sets early starting baselines (\dauroc{} correlation).
+Consistent with this plasticity, Level 8 \texttt{gate\_root\_neurons} proves that blocking 20 pre-identified neurons causes optimization to recruit neighboring MLP units instead.
+
+\paragraph{Circuit Separation and Tokenization-Gated Routing.}
+The \pone{}/\qone{} double dissociation shows that newly learned facts attach to distinct MLP subcircuits (sharing only 1.56 of top-10 units with pre-existing property detectors), enabling targeted post-hoc fact editing without damaging pretraining semantics.
+Our Stage 4B upstream split also reconciles competing claims about whether embeddings or attention dominate factual recall \citep{meng2022locating,yang2024large}: single-token concepts route via embedding updates, whereas multi-token concepts require self-attention composition.
+Ignoring tokenization granularity risks mistaking a general compositional bottleneck for an architectural difference.
+
+\paragraph{Limitations.}
+Three boundaries qualify our results.
+First, our causal suite uses 18 chains per model and one seed at 1.7B, yielding wide confidence intervals on moderate behavioural lifts at $n = 6$ or $n = 8$ chains even when large effects reach strong significance.
+Second, our causal runs use mid-training continued pretraining rather than training 1.7B models from scratch, mitigated by 94\% to 95\% base replay with zero validation drift and our from-scratch PolyPythias anchor.
+Third, scaling stops at 1.7B, leaving 7B to 70B validation for future work.

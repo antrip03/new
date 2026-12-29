@@ -1,0 +1,60 @@
+seed: 42
+
+model:
+  model_id: "EleutherAI/pythia-160m"
+  revision: "step64000"
+  model_slug: "pythia-160m"
+  dtype: "bfloat16" # bf16 on CUDA GPUs; automatically uses float32 on CPU dry runs
+
+optimizer:
+  lr: 6.0e-5
+  min_lr_ratio: 0.1
+  lr_schedule: "cosine"
+  warmup_steps: 100 # Linear warmup required because HF checkpoints omit AdamW optimizer states
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  grad_clip: 1.0
+
+training:
+  seq_len: 512
+  micro_batch_size: 16
+  grad_accum_steps: 2 # 16 * 2 * 512 = 16,384 tokens/step
+  max_steps: 1000 # ~16.4M tokens/run
+  chain_mix_ratio: 0.03 # Stage 0 Pilot sweep values: {0.01, 0.03, 0.05}
+  mix_sweep_values: [0.01, 0.03, 0.05]
+  condition: "full_chain" # full_chain | masked | close_swap | unrelated_filler
+  placement_arm: "separate" # separate | co_occurring
+  schedule: "E1" # E1 (simultaneous) | E2 (staged 3-phase curriculum via JSONL `phase`)
+  val_every_steps: 100
+  val_drift_tolerance: 0.15 # Flag base_val_loss drift if val_loss - start_val_loss > tolerance
+  full_checkpoint_every_steps: 200 # Dense full bf16 checkpoints (0, 200, 400, 600, 800, 1000) -> zero patching divergence
+  mlp_checkpoint_every_steps: 0 # Disabled when saving dense full bf16 checkpoints (save_mlp_checkpoint kept for Level 7 swaps)
+  save_full_start_mid_end: false # Superseded by full_checkpoint_every_steps: 200
+  log_every_steps: 10
+  flush_every_steps: 10
+
+data:
+  corpus_dir: "artifacts/corpus_pilot"
+  pile_dataset: "monology/pile-uncopyrighted"
+  pile_split: "train" # monology/pile-uncopyrighted only exposes `train`
+  pile_cache_train_tokens: 20000000 # 20M cached tokens
+  pile_cache_val_sequences: 100 # Fixed 100 x 512 held-out base validation split
+  pile_cache_bg_sentences: 1500 # Strictly disjoint background sentences for M1+ AUPRC
+
+logging:
+  output_dir: "runs"
+  wandb_enabled: false
+  wandb_entity: "anshultripathi002-iit-roorkee"
+  wandb_project: "recursive-generalisation"
+
+modal:
+  app_name: "rg-pilot-train"
+  volume_name: "rg-pilot-vol"
+  volume_mount: "/vol"
+  gpu: "A10G" # A10G for fast cost-efficient bf16 continued pretraining on 160M
+  train_timeout_seconds: 7200
+  cache_timeout_seconds: 3600
+  smoke_test_steps: 50
+  smoke_test_warmup_steps: 10
+  smoke_test_ckpt_every: 25

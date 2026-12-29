@@ -1,0 +1,106 @@
+\section{Results}
+\label{sec:results}
+
+We report results in four stages: the PolyPythias observational anchor, causal path dependence and scaling (RQ1), neuron necessity and sufficiency (RQ2), and weight-level mechanism convergence (RQ3).
+
+\subsection{Natural Pretraining Shows Graded, Reproducible Lineages}
+\label{sec:res_exp1}
+
+Natural pretraining on Pythia-160M produces a statistically significant graded selectivity hierarchy across all four stages of real-word chains (Figure~\ref{fig:polypythias}, Appendix Table~\ref{tab:exp1_polypythias}).
+Across all 16 chains and four PolyPythias seeds (using \texttt{weight-seed1-corrected}) at step 143k ($k = 5$), root MLP neurons significantly outperform matched random controls on the root ($+0.4672$, 95\% CI $[+0.3989, +0.5352]$, $d_z = +3.22$, $p < 0.0001$), Hop 1 $w_1$ ($+0.2122$, $[+0.1101, +0.3063]$, $d_z = +1.03$, $p = 0.0034$), Hop 2 $w_k$ ($+0.2031$, $[+0.0740, +0.3279]$, $d_z = +0.77$, $p = 0.0092$), and the distant Hop-3 endpoint ($+0.1567$, $[+0.0287, +0.2843]$, $d_z = +0.59$, $p = 0.0386$).
+Threshold-crossing onsets ($\text{AUROC} \ge 0.70$) show positive Kendall's $\tau$ along $r \to w_1 \to w_k \to e$ in every seed ($+0.146$ primary, $+0.333$ weight-seed-corrected, $+0.250$ data-seed, $+0.344$ joint-seed), outperforming controls in all four runs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_polypythias.pdf}
+\caption{Experiment 1 observational baseline on PolyPythias ($n = 16$ natural chains, $k = 5$, anchor step 8k, using \texttt{weight-seed1-corrected}). (A) Four-seed mean \mplus{} AUROC from step 1k to 143k exhibits a significant graded hierarchy ($r > w_1 > w_k > e$) above matched controls at every hop. (B) Decoupled seed correlations show that final deeper-hop selectivity is reproducible across both independent initializations and data orders, whereas step-1k-to-143k \dauroc{} increments track shared initialization.}
+\label{fig:polypythias}
+\end{figure*}
+
+Comparing decoupled seeds reveals a clear distinction between final-checkpoint selectivity and step-1k-to-143k growth trajectories.
+At step 143k, which chains achieve strong deeper-hop selectivity is highly consistent across both independent weight initializations (\texttt{primary} vs.\ \texttt{weight-seed1-corrected}: $w_k$ Pearson $r = +0.554$, Spearman $\rho = +0.638$, and endpoint $r = +0.662$, $\rho = +0.682$) and independent data orders (\texttt{primary} vs.\ \texttt{data\_seed1}: $w_k$ $r = +0.572$, $\rho = +0.524$, and endpoint $r = +0.488$, $\rho = +0.485$).
+By contrast, the step-1k-to-143k growth increment (\dauroc{}) tracks shared initialization strongly ($w_k$ \dauroc{} $r = +0.706$ under \texttt{data\_seed1} versus $-0.089$ under \texttt{weight-seed1-corrected}), because random initialization sets each chain's step-1k starting selectivity while training converges to a seed-invariant final hierarchy.
+Because web pretraining contains latent co-occurrence between roots and endpoints, however, observational trajectories cannot prove causal mediation by intermediate bridges.
+We therefore turn to our four-condition causal interventions.
+
+\subsection{RQ1: Intermediate Bridges Causally Drive Growth and Scale with Capacity}
+\label{sec:res_rq1}
+
+Retaining $w_k$ causally increases neural endpoint recruitment and three-hop inheritance, and behavioural transfer scales monotonically from 160M to 1.7B across GELU and SwiGLU architectures (Figure~\ref{fig:rq1_scaling}, Table~\ref{tab:rq1_unified_scaling}).
+On our unified zero-collision \texttt{separate} corpora, \fc{} yields significant taxonomic endpoint selectivity gains over \mk{} (\dauroc{}, $k = 5$) in Pythia-160M ($+0.1004$, $[+0.0314, +0.1784]$, $d_z = +0.87$, $p = 0.0391$) and SmolLM2-360M ($+0.0506$, $[+0.0149, +0.0919]$, $d_z = +0.82$, $p = 0.0312$), staying positive at 1.7B ($+0.0251$ vs.\ \mk{}, $+0.0443$ vs.\ \uf{}) where wider MLPs (8,192 vs.\ 3,072 units) distribute representations across more neurons.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig2_rq1_scaling_path_dependence.pdf}
+\caption{RQ1 unified zero-collision four-condition scaling (\texttt{separate} arm). (A) Three-hop \qone{} inheritance (\fc{} minus \mk{} and \uf{}) scales monotonically from 160M to 1.7B on taxonomic and spelling chains while remaining flat or negative on context controls. (B) Taxonomic endpoint \dauroc{} and \cs{} sibling diversion (\cs{} minus \mk{} on $e'$), reaching $+0.1095$ ($p = 0.0078$) at 1.7B.}
+\label{fig:rq1_scaling}
+\end{figure*}
+
+\input{tables/tab1_rq1_unified_scaling}
+
+Three-hop behavioural inheritance scales cleanly with capacity even though roots and endpoints never share a training document.
+Taxonomic \qone{} \fc{} minus \mk{} rises monotonically from $-0.064$ at 160M to $+0.068$ at 360M (\fc{} minus \uf{} $= +0.254$) and $+0.233$ at 1.7B (\fc{} minus \cs{} $= +0.199$, \fc{} minus \uf{} $= +0.070$).
+Spelling \qone{} follows the same curve, climbing from $+0.008$ (160M) to $+0.207$ (360M) and $+0.260$ (1.7B, \fc{} minus \uf{} $= +0.140$).
+At 1.7B, scrubbed pre-existing properties (\pone{}) also turn positive in both active families ($+0.054$ taxonomic vs.\ \mk{}, $+0.193$ vs.\ \uf{}, and $+0.091$ spelling vs.\ \mk{}).
+Meanwhile, the unlinked \texttt{context} negative control remains flat or negative across all three scales (\qone{} $-0.008$ and \pone{} $-0.105$ at 1.7B).
+
+Swapping the bridge in \cs{} directly demonstrates path redirection.
+At 1.7B, \cs{} minus \mk{} selectivity on taxonomic sibling endpoints $e'$ reaches $+0.1095$ ($[+0.0249, +0.2609]$, $d_z = +0.52$, exact Wilcoxon $p = 0.0078$), with all 8 of 8 taxonomic chains shifting positively toward $e'$ (and \fc{} minus \cs{} on $e'$ dropping by $-0.1056$, $p = 0.0234$).
+Because token budgets and endpoint counts match across conditions, this diversion rules out unigram boosting.
+Although per-chain variance widens bootstrap CIs on continuous $\Delta\log p$ margins at $n = 6$ and $n = 8$, the monotonic three-point scaling across 160M, 360M, and 1.7B and the unanimous 8/8 \cs{} sibling diversion ($p = 0.0078$) establish systematic directional transfer.
+Comparing placement arms across Stages 1 and 2 also shows that \texttt{separate} documents drive stronger MLP internalization than \texttt{co\_occurring} passages: in Stage 2 (360M), spelling \qone{} \fc{} minus \mk{} nearly doubles ($+0.434$ vs.\ $+0.235$) and taxonomic \pone{} jumps from $+0.020$ to $+0.217$, while in Stage 1 (160M), taxonomic \qone{} climbs from $+0.044$ to $+0.134$.
+Removing local in-context attention shortcuts forces the bridge into parametric weights.
+
+\subsection{RQ2: Recruited Neurons Are Necessary and Sufficient with a \pone{}/\qone{} Double Dissociation}
+\label{sec:res_rq2}
+
+We next test whether recruited MLP neurons causally drive endpoint predictions.
+Level 7 interventions confirm necessity and sufficiency while revealing a clean double dissociation between \pone{} and \qone{} subcircuits across all three scales (Figure~\ref{fig:rq2_level7}, Appendix Table~\ref{tab:rq2_level7}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig3_rq2_necessity_sufficiency.pdf}
+\caption{RQ2 necessity and sufficiency double dissociation. (A) Zero-ablation and matched-negative mean-ablation across $k \in \{1, 5, 10, 20\}$ show that ablating \texttt{q1\_pure\_attr} erodes \qone{} while sparing \pone{}, whereas \texttt{p1\_pretrain} spares \qone{} across 160M, 360M, and 1.7B. (B) Patching \fc{} into \mk{} restores 106\% of the taxonomic \qone{} gap at $k = 10$ on 360M, while steering \texttt{p1\_pretrain} inside \mk{} unlocks both \pone{} and \qone{}.}
+\label{fig:rq2_level7}
+\end{figure*}
+
+Necessity holds identically under zero-ablation and in-distribution matched-negative mean-ablation.
+On SmolLM2-360M ($k = 10$, Root minus Ctrl on \fc{} minus \mk{}), mean-ablating \texttt{q1\_pure\_attr} drops \qone{} lift by $-0.2497$ ($[-0.3546, -0.1556]$, $d_z = -1.13$, $p < 0.0001$) across all 18 chains and $-0.3876$ ($[-0.5405, -0.2538]$, $d_z = -1.73$, $p = 0.0078$) on taxonomic chains, matching zero-ablation ($-0.2106$, $p = 0.0008$ overall and $-0.3601$, $p = 0.0078$ taxonomic).
+SmolLM2-1.7B matches this magnitude: mean-ablating \texttt{q1\_pure\_attr} drops \qone{} \fc{} minus \mk{} by $-0.2445$ ($[-0.3563, -0.1229]$, $d_z = -0.94$, $p = 0.0023$) overall ($-0.2959$ taxonomic and $-0.1870$, $p = 0.0312$ spelling), replicating zero-ablation ($-0.2379$, $p = 0.0016$).
+On Pythia-160M, single-model \fc{} mean-ablation drops \qone{} by $-0.4398$ ($[-0.5455, -0.3316]$, $d_z = -1.84$, $p < 0.0001$), with paired \fc{} minus \mk{} net drop $-0.0450$ ($[-0.0852, -0.0043]$, $d_z = -0.50$, $p = 0.0737$, and $-0.0626$ taxonomic).
+
+Across all three scales, ablating \texttt{q1\_pure\_attr} spares \pone{} completely (mean-ablation $+0.0106$ at 360M, $+0.0003$ at 1.7B, $+0.0083$ at 160M, all $p \ge 0.26$), while ablating \texttt{p1\_pretrain} spares \qone{} ($-0.0122$ at 360M, $-0.0055$ at 1.7B, $+0.0031$ at 160M, all $p \ge 0.26$).
+Accordingly, top-10 \qone{} and \pone{} root neurons overlap by only $1.56 / 10$ units on SmolLM2-360M V4.1 ($1.00 / 10$ on Pythia-160M Stage 1), showing that newly trained facts attach to distinct MLP subcircuits without overwriting pre-existing root property detectors.
+
+Sufficiency tests pinpoint why \mk{} fails.
+Patching 10 \texttt{q1\_pure\_attr} neurons from \fc{} into \mk{} on SmolLM2-360M taxonomic endpoints restores $+0.0714$ of the $+0.0675$ taxonomic \qone{} gap (106\% raw restoration, scaling from 70\% at $k = 5$ to 164\% at $k = 20$), yielding a net lift over random controls of $+0.0857$ (95\% CI $[+0.0001, +0.1651]$, $d_z = +0.66$) while sparing \pone{} ($-0.0115$).
+Directional steering of \texttt{p1\_pretrain} ($\alpha = 1.0$) inside \mk{} unlocks large \pone{} gains across all 18 chains on 360M ($+1.2276$, $[+0.8767, +1.6026]$, $d_z = +1.51$, $p < 0.0001$) and 160M ($+0.8510$, $[+0.5895, +1.1514]$, $d_z = +1.35$, $p < 0.0001$) while also unlocking \qone{} on 360M ($+0.4550$, $[+0.1808, +0.7405]$, $d_z = +0.73$, $p = 0.0066$, and $+0.5282$ taxonomic) and taxonomic 160M ($+0.2227$).
+Thus \mk{} retains an intact downstream readout circuit and fails because removing $w_k$ breaks upstream routing into root MLPs.
+
+\subsection{RQ3: Hop-1 Attachment Is MLP-Driven While Multi-Hop Growth Is Tokenization-Gated Upstream}
+\label{sec:res_rq3}
+
+Post-training five-way $S_1$ weight swaps (Module 7C) and bit-exact training-time gradient gating (Level 8) converge on a hop-dependent mechanism split (Figure~\ref{fig:rq3_mechanism}, Appendix Table~\ref{tab:rq3_mechanism}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig4_rq3_mechanism_convergence.pdf}
+\caption{RQ3 convergent mechanism split. (A) Five-way $S_1$ swaps on taxonomic chains ($k = 5$) show strong Hop-1 MLP dominance across 160M, 360M, and 1.7B that flips to upstream co-adaptation at deeper hops. (B) Level 8 gradient gating splits the upstream bottleneck by tokenization: \texttt{gate\_embed\_only} hurts single-token $T_1$ concepts (Pythia taxonomic), whereas \texttt{gate\_attn\_only} collapses two-token $T_2$ concepts (Pythia spelling and SmolLM2).}
+\label{fig:rq3_mechanism}
+\end{figure*}
+
+In five-way $S_1$ swaps ($k = 5$), taxonomic Hop 1 ($r \to w_1$) is strongly MLP-dominated across all three scales: \texttt{mlp\_only} minus \texttt{upstream\_only} equals $+0.0815$ ($[+0.0279, +0.1397]$, $d_z = +0.94$, $p = 0.0391$) on 160M, $+0.2831$ ($[+0.1277, +0.4402]$, $d_z = +1.17$, $p = 0.0234$) on 360M, and $+0.2732$ ($[+0.1490, +0.3824]$, $d_z = +1.52$, $p = 0.0156$) on 1.7B, while \texttt{embed\_only} stays near zero ($-0.001$ to $+0.011$).
+At deeper hops ($w_k$ and $e$), MLP dominance vanishes and flips upstream-led (\texttt{mlp\_only} minus \texttt{upstream\_only} falls to $-0.0478$ at $w_k$ and $-0.0255$ at $e$ on 160M, and to $-0.0638$ at $w_k$ and $-0.0333$ at $e$ on 1.7B).
+
+Level 8 gradient gating confirms this split causally during optimization.
+Freezing all upstream weights (\texttt{gate\_upstream}) preserves Hop-1 taxonomic selectivity ($-0.0021$ on 160M and $+0.0275$ on 360M) while collapsing Hop 3: on 160M, taxonomic endpoint \dauroc{} drops by $-0.0659$ ($[-0.1028, -0.0304]$, $d_z = -1.15$, $p = 0.0156$) and spelling \pone{} drops by $-0.1470$ ($p = 0.0312$).
+On 360M, \texttt{gate\_upstream} slashes taxonomic \qone{} by $-0.1786$ ($+0.136$ to $-0.043$) and spelling \qone{} by $-0.0926$.
+Freezing only the top-20 pre-identified root neurons (\texttt{gate\_root\_neurons} vs.\ \texttt{gate\_ctrl\_neurons}) leaves taxonomic endpoint transfer nearly unchanged on both 160M (\dauroc{} $-0.0019$, \pone{} $-0.0093$) and 360M (\dauroc{} $-0.0019$, \qone{} $+0.0077$), with modest sensitivity limited to spelling \pone{} ($-0.1482$ at 160M, $-0.0095$, $p = 0.0312$ at 360M).
+Optimization therefore reroutes smoothly around 20 blocked MLP units but cannot bypass frozen upstream layers.
+
+Splitting \texttt{gate\_upstream} into \texttt{gate\_embed\_only} versus \texttt{gate\_attn\_only} exposes a clean tokenization-gated bottleneck.
+On Pythia-160M taxonomic chains (5 of 8 single-token $T_1$), \texttt{gate\_embed\_only} drives nearly the entire upstream collapse (endpoint \dauroc{} $-0.0433$, $[-0.0761, -0.0109]$, $d_z = -0.88$, and \pone{} dropping from $+0.138$ to $+0.058$), while \texttt{gate\_attn\_only} spares both ($-0.0080$, \pone{} $+0.168$).
+In every two-token compositional ($T_2$) regime, the bottleneck flips completely to self-attention.
+On Pythia-160M spelling ($T_2$), \texttt{gate\_attn\_only} drops \pone{} from $+0.263$ to $+0.085$ ($-0.1785$) and \qone{} by $-0.2090$, while \texttt{gate\_embed\_only} preserves \pone{} at $+0.223$.
+On SmolLM2-360M (all 18 chains $T_2$), \texttt{gate\_attn\_only} collapses taxonomic \qone{} from $+0.136$ to $-0.133$ ($-0.2683$) and spelling \qone{} from $+0.081$ to $-0.038$ ($-0.1199$), whereas \texttt{gate\_embed\_only} spares or improves both (taxonomic \qone{} $+0.229$, spelling \qone{} $+0.149$, spelling \pone{} $+0.0635$, $[+0.0008, +0.1286]$).
+Single-token concepts align directly with root MLPs by rotating one embedding vector, whereas two-token concepts require self-attention to compose their subwords before downstream MLPs attach them.

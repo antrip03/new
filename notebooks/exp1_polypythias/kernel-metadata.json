@@ -1,0 +1,14 @@
+{
+  "id": "ans002/rg-exp1-polypythias",
+  "title": "rg-exp1-polypythias",
+  "code_file": "run_exp1_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["ans002/rg-code-and-bg"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,70 @@
+\section{Methodology}
+\label{sec:method}
+
+To answer RQ1, RQ2, and RQ3 without observational confounds or judge bias, we combine a natural pretraining anchor with controlled continued-pretraining and causal intervention protocols.
+
+\subsection{Observational Pretraining Anchor (Experiment 1)}
+\label{sec:method_exp1}
+
+We first evaluate natural pretraining trajectories on \path{EleutherAI/pythia-160m} and three decoupled PolyPythias seeds \citep{vanderwal2025polypythias}: \path{EleutherAI/pythia-160m-weight-seed1-corrected} (EleutherAI's corrected same-data, different-initialization run), \texttt{data-seed1} (same initialization, different data order), and \texttt{seed1} (both varied).
+We build 16 natural four-stage chains ($r \to w_1 \to w_k \to e$) split into 8 morphological progressions (such as \texttt{bio} $\to$ \texttt{biology} $\to$ \texttt{biologist} $\to$ \texttt{microscope}) and 8 taxonomic progressions (such as \texttt{music} $\to$ \texttt{violin} $\to$ \texttt{orchestra} $\to$ \texttt{symphony}).
+For each seed, we screen root MLP neurons at step 8k and track judge-free selectivity across 9 checkpoints from step 1k to 143k (Appendix~\ref{app:exp1}).
+
+\subsection{Controlled Four-Condition Chains and Hygiene}
+\label{sec:method_chains}
+
+To separate causal chaining from web co-occurrence, we construct 18 synthetic three-hop chains ($r \to w_1 \to w_k \to e$) anchored on single-token concrete English root nouns across three link families: 8 \texttt{taxonomic} chains (definitional category links), 6 \texttt{spelling} chains (controlled two-subword morphological overlap), and 4 \texttt{context} chains (shared topical frames as a negative control).
+Each chain also includes a sibling branch ($w_k' \to e'$) and an unrelated filler $f$.
+
+Every experiment compares four matched conditions.
+The \fc{} condition trains the complete chain ($r \leftrightarrow w_1$, $w_1 \leftrightarrow w_k$, $w_k \leftrightarrow e$) with simultaneous link-frequency decay ($4:2:1$).
+The \mk{} condition deletes all $w_k$ documents and inserts neutral backfill so $e$ appears identically without a bridge to $w_1$.
+The \cs{} condition redirects the bridge to the sibling branch ($w_1 \leftrightarrow w_k'$, $w_k' \leftrightarrow e'$).
+The \uf{} condition replaces $w_k$ with an unlinked dummy token $f$.
+In our primary \texttt{separate} arm, no single training document contains two non-adjacent hops (such as $r$ and $w_k$, or $r$ and $e$).
+We also test a \texttt{co\_occurring} contrast arm placing chains inside contiguous passages.
+
+Early pilot diagnostics uncovered four confounds that mimic multi-hop transfer: English derivational suffixes, non-Latin script collisions, cross-chain subword reuse, and semantically aligned predicates (Appendix~\ref{app:hygiene}).
+Our unified zero-collision protocol (V3.1 for Pythia-160M and V4.1 for SmolLM2) enforces five invariants verified by 41 automated unit tests.
+First, BPE token counts match within $\pm 1\%$ across all four conditions, with identical endpoint exposure counts in \fc{}, \mk{}, and \uf{}.
+Second, root property words and category giveaways are scrubbed from endpoint documents, and evaluation templates are strictly disjoint from training.
+Third, all invented slots are strictly Latin-script and globally subword-disjoint across all 18 chains (0 non-Latin tokens and 0 cross-chain subword collisions).
+In Pythia-160M (V3.1), 5 of 8 taxonomic chains use rare single-token slots ($T_1$) while the rest use two-token nonces ($T_2$).
+In SmolLM2 (V4.1), all 18 chains use disjoint two-token Latin nonces ($T_2$).
+Fourth, spelling chains block 25 English derivational suffixes.
+Fifth, novel synthetic root-only facts (\qone{}) share a single domain-neutral predicate template across all chains, with every distractor tag exposed at exact matched frequency in the same neutral frame paired with unrelated nouns.
+
+\subsection{Full-Parameter Continued Pretraining}
+\label{sec:method_train}
+
+We run full-parameter continued pretraining in \texttt{bf16} with \texttt{fp32} master weights (no LoRA, no frozen layers, no embedding resizing) from mid-training checkpoints across three scales and two architectures: Pythia-160M at step 64k (GELU), SmolLM2-360M at step 1.28M (SwiGLU), and SmolLM2-1.7B at step 2.50M (SwiGLU) \citep{biderman2023pythia,allal2025smollm2}.
+All runs use AdamW, sequence length 512, effective batch size 16,384 tokens per step, cosine decay to 10\% of peak learning rate, and 5\% linear warmup, interleaved with cached three-way disjoint replay from the Pile (Pythia) or FineWeb-Edu (SmolLM2).
+Pythia-160M runs 2,000 steps (32.8M tokens, 5\% mix, LR $6\times 10^{-5}$, seeds 42 and 137).
+SmolLM2-360M runs 2,500 steps (41.0M tokens, 6\% mix, LR $4\times 10^{-5}$, seeds 42 and 137).
+SmolLM2-1.7B runs 2,000 steps (32.8M tokens, 6\% mix, LR $2\times 10^{-5}$, seed 42).
+Every main run stays well below our $+0.15$ held-out base validation drift limit with zero drift flags (Appendix~\ref{app:ledger}).
+Because pilot checks showed MLP-only patching diverged from full checkpoints by up to 0.33 AUROC, we save dense full \texttt{bf16} checkpoints throughout training.
+
+\subsection{Screening, Judge-Free Metrics, and Probes}
+\label{sec:method_metrics}
+
+Our root-neuron screener (\none{}) extracts post-activation MLP states at each target word's final token position (pre-hook on \texttt{dense\_4h\_to\_h} or \texttt{down\_proj}), excluding dead neurons and early lexical layers (layers 0 and 1).
+Candidates are ranked by the scale-invariant mean percentile rank of held-out root AUROC and positive causal attribution ($\text{act} \times \nabla$ on root \pone{} logit difference), selecting top-$k$ neurons ($k \in \{1, 5, 10, 20\}$) plus random controls matched by layer and baseline norm on matched negatives.
+
+Our judge-free \mplus{} suite computes three scale-free statistics on held-out sentences: AUROC against POS- and position-matched negatives (1,000-resample bootstrap 95\% CIs), standardized mean difference (SMD), and AUPRC against 1,000 random background corpus sentences to filter out broad-firing detectors.
+We report gain over step 0 (\dauroc{}) and score both final tokens and bridge stems (\texttt{subword1}) for two-token spelling hops.
+Behavioural inheritance uses length-normalized cloze margins \dlogp{} $= \log P(\text{target} \mid \text{prompt}) - \log P(\text{distractor} \mid \text{prompt})$ on held-out templates, separating scrubbed pre-existing root properties (\pone{}) from the novel root-only fact (\qone{}).
+Every root clears a base \pone{} margin above 0.50 before training.
+
+\subsection{Convergent Interventions and Paired Inference}
+\label{sec:method_interventions}
+
+Post-training Level 7 comprises three modules.
+Module 7A compares zero-ablation against in-distribution matched-negative mean-ablation across $k \in \{1, 5, 10, 20\}$ for pre-training \pone{} neurons (\texttt{p1\_pretrain}), post-training pure \qone{} attribution neurons (\texttt{q1\_pure\_attr}), and combined \qone{} neurons (\texttt{q1\_combined}), each minus matched random controls.
+Module 7B tests sufficiency by patching \fc{} MLP activations into \mk{} on endpoint prompts and by directional steering ($\alpha \in \{0.5, 1.0, 2.0\}$) inside \mk{}.
+Module 7C localizes post-training selectivity via five-way component weight swaps ($S_1$) from step 0: \texttt{base\_only}, \texttt{embed\_only}, \texttt{mlp\_only}, \texttt{upstream\_only}, and \texttt{full\_trained}.
+
+Training-time Level 8 applies bit-exact backward gradient hooks to \texttt{separate} \fc{} runs across six modes: \texttt{unblocked}, \texttt{gate\_root\_neurons} ($k = 20$, 0.88\% of MLP units on Pythia-160M and 0.42\% on SmolLM2-360M), \texttt{gate\_ctrl\_neurons}, \texttt{gate\_embed\_only}, \texttt{gate\_attn\_only}, and \texttt{gate\_upstream} (both embeddings and attention).
+Every gated run passes bit-exact zero-drift verification against step 0.
+For statistical inference, multi-seed runs are averaged per chain and tested via paired chain-level contrasts across the 18 chains using 10,000-resample paired bootstrap 95\% CIs, Cohen's $d_z$, and exact two-sided Wilcoxon signed-rank $p$-values.
+We now apply this pipeline to natural pretraining and our three causal questions.

@@ -1,0 +1,2671 @@
+{
+  "model_id": "EleutherAI/pythia-160m",
+  "revision": "step64000",
+  "seed": 42,
+  "k_values": [
+    1,
+    5,
+    10
+  ],
+  "exclude_early_layers": [
+    0,
+    1
+  ],
+  "chains": {
+    "chain_01_violin": {
+      "chain_id": "chain_01_violin",
+      "link_family": "taxonomic",
+      "root": "violin",
+      "selection_meta": {
+        "total_eligible_neurons": 30706,
+        "candidate_pool_size": 4532,
+        "requested_min_auroc_screen": 0.65,
+        "effective_min_auroc_screen": 0.65,
+        "relaxed_attr_gate": false
+      },
+      "top_k_neurons": {
+        "1": [
+          {
+            "rank": 1,
+            "layer": 3,
+            "neuron_idx": 821,
+            "auroc": 1.0,
+            "smd": 5.589376,
+            "causal_attribution": 0.05797508,
+            "neg_baseline_rms_norm": 0.123871,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.998676,
+            "combined_rank_score": 0.996304
+          }
+        ],
+        "5": [
+          {
+            "rank": 1,
+            "layer": 3,
+            "neuron_idx": 821,
+            "auroc": 1.0,
+            "smd": 5.589376,
+            "causal_attribution": 0.05797508,
+            "neg_baseline_rms_norm": 0.123871,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.998676,
+            "combined_rank_score": 0.996304
+          },
+          {
+            "rank": 2,
+            "layer": 2,
+            "neuron_idx": 677,
+            "auroc": 1.0,
+            "smd": 7.062372,
+            "causal_attribution": 0.04197463,
+            "neg_baseline_rms_norm": 0.187197,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.997793,
+            "combined_rank_score": 0.995863
+          },
+          {
+            "rank": 3,
+            "layer": 2,
+            "neuron_idx": 1512,
+            "auroc": 1.0,
+            "smd": 13.553852,
+            "causal_attribution": 0.03797282,
+            "neg_baseline_rms_norm": 0.129487,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.996911,
+            "combined_rank_score": 0.995421
+          },
+          {
+            "rank": 4,
+            "layer": 10,
+            "neuron_idx": 1801,
+            "auroc": 0.9996,
+            "smd": 8.612742,
+            "causal_attribution": 0.06775843,
+            "neg_baseline_rms_norm": 0.195097,
+            "auroc_pct_rank": 0.98665,
+            "attr_pct_rank": 0.999338,
+            "combined_rank_score": 0.992994
+          },
+          {
+            "rank": 5,
+            "layer": 10,
+            "neuron_idx": 118,
+            "auroc": 0.9992,
+            "smd": 8.245544,
+            "causal_attribution": 0.166116,
+            "neg_baseline_rms_norm": 0.134776,
+            "auroc_pct_rank": 0.984554,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.992277
+          }
+        ],
+        "10": [
+          {
+            "rank": 1,
+            "layer": 3,
+            "neuron_idx": 821,
+            "auroc": 1.0,
+            "smd": 5.589376,
+            "causal_attribution": 0.05797508,
+            "neg_baseline_rms_norm": 0.123871,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.998676,
+            "combined_rank_score": 0.996304
+          },
+          {
+            "rank": 2,
+            "layer": 2,
+            "neuron_idx": 677,
+            "auroc": 1.0,
+            "smd": 7.062372,
+            "causal_attribution": 0.04197463,
+            "neg_baseline_rms_norm": 0.187197,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.997793,
+            "combined_rank_score": 0.995863
+          },
+          {
+            "rank": 3,
+            "layer": 2,
+            "neuron_idx": 1512,
+            "auroc": 1.0,
+            "smd": 13.553852,
+            "causal_attribution": 0.03797282,
+            "neg_baseline_rms_norm": 0.129487,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.996911,
+            "combined_rank_score": 0.995421
+          },
+          {
+            "rank": 4,
+            "layer": 10,
+            "neuron_idx": 1801,
+            "auroc": 0.9996,
+            "smd": 8.612742,
+            "causal_attribution": 0.06775843,
+            "neg_baseline_rms_norm": 0.195097,
+            "auroc_pct_rank": 0.98665,
+            "attr_pct_rank": 0.999338,
+            "combined_rank_score": 0.992994
+          },
+          {
+            "rank": 5,
+            "layer": 10,
+            "neuron_idx": 118,
+            "auroc": 0.9992,
+            "smd": 8.245544,
+            "causal_attribution": 0.166116,
+            "neg_baseline_rms_norm": 0.134776,
+            "auroc_pct_rank": 0.984554,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.992277
+          },
+          {
+            "rank": 6,
+            "layer": 3,
+            "neuron_idx": 2020,
+            "auroc": 1.0,
+            "smd": 6.013914,
+            "causal_attribution": 0.01907951,
+            "neg_baseline_rms_norm": 0.107501,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.98985,
+            "combined_rank_score": 0.991891
+          },
+          {
+            "rank": 7,
+            "layer": 3,
+            "neuron_idx": 2005,
+            "auroc": 0.9992,
+            "smd": 4.967248,
+            "causal_attribution": 0.05052848,
+            "neg_baseline_rms_norm": 0.122979,
+            "auroc_pct_rank": 0.984554,
+            "attr_pct_rank": 0.998235,
+            "combined_rank_score": 0.991395
+          },
+          {
+            "rank": 8,
+            "layer": 10,
+            "neuron_idx": 174,
+            "auroc": 0.9992,
+            "smd": 7.682483,
+            "causal_attribution": 0.04459633,
+            "neg_baseline_rms_norm": 0.204261,
+            "auroc_pct_rank": 0.984554,
+            "attr_pct_rank": 0.998014,
+            "combined_rank_score": 0.991284
+          },
+          {
+            "rank": 9,
+            "layer": 6,
+            "neuron_idx": 520,
+            "auroc": 1.0,
+            "smd": 5.535333,
+            "causal_attribution": 0.01707743,
+            "neg_baseline_rms_norm": 0.14236,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.98654,
+            "combined_rank_score": 0.990236
+          },
+          {
+            "rank": 10,
+            "layer": 4,
+            "neuron_idx": 2283,
+            "auroc": 1.0,
+            "smd": 7.574627,
+            "causal_attribution": 0.01624705,
+            "neg_baseline_rms_norm": 0.160528,
+            "auroc_pct_rank": 0.993932,
+            "attr_pct_rank": 0.985216,
+            "combined_rank_score": 0.989574
+          }
+        ]
+      },
+      "random_control_neurons": {
+        "1": [
+          {
+            "matched_to_rank": 1,
+            "layer": 3,
+            "neuron_idx": 2272,
+            "neg_baseline_rms_norm": 0.124122,
+            "target_neg_baseline_rms_norm": 0.123871,
+            "auroc": 0.614,
+            "smd": 0.106763
+          }
+        ],
+        "5": [
+          {
+            "matched_to_rank": 1,
+            "layer": 3,
+            "neuron_idx": 2272,
+            "neg_baseline_rms_norm": 0.124122,
+            "target_neg_baseline_rms_norm": 0.123871,
+            "auroc": 0.614,
+            "smd": 0.106763
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 2,
+            "neuron_idx": 2796,
+            "neg_baseline_rms_norm": 0.18755,
+            "target_neg_baseline_rms_norm": 0.187197,
+            "auroc": 0.5636,
+            "smd": -0.29172
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 2,
+            "neuron_idx": 689,
+            "neg_baseline_rms_norm": 0.129352,
+            "target_neg_baseline_rms_norm": 0.129487,
+            "auroc": 0.486,
+            "smd": -0.161961
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 10,
+            "neuron_idx": 475,
+            "neg_baseline_rms_norm": 0.195924,
+            "target_neg_baseline_rms_norm": 0.195097,
+            "auroc": 0.2468,
+            "smd": -0.772393
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 10,
+            "neuron_idx": 275,
+            "neg_baseline_rms_norm": 0.134958,
+            "target_neg_baseline_rms_norm": 0.134776,
+            "auroc": 0.3228,
+            "smd": -0.870841
+          }
+        ],
+        "10": [
+          {
+            "matched_to_rank": 1,
+            "layer": 3,
+            "neuron_idx": 2272,
+            "neg_baseline_rms_norm": 0.124122,
+            "target_neg_baseline_rms_norm": 0.123871,
+            "auroc": 0.614,
+            "smd": 0.106763
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 2,
+            "neuron_idx": 2796,
+            "neg_baseline_rms_norm": 0.18755,
+            "target_neg_baseline_rms_norm": 0.187197,
+            "auroc": 0.5636,
+            "smd": -0.29172
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 2,
+            "neuron_idx": 689,
+            "neg_baseline_rms_norm": 0.129352,
+            "target_neg_baseline_rms_norm": 0.129487,
+            "auroc": 0.486,
+            "smd": -0.161961
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 10,
+            "neuron_idx": 475,
+            "neg_baseline_rms_norm": 0.195924,
+            "target_neg_baseline_rms_norm": 0.195097,
+            "auroc": 0.2468,
+            "smd": -0.772393
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 10,
+            "neuron_idx": 275,
+            "neg_baseline_rms_norm": 0.134958,
+            "target_neg_baseline_rms_norm": 0.134776,
+            "auroc": 0.3228,
+            "smd": -0.870841
+          },
+          {
+            "matched_to_rank": 6,
+            "layer": 3,
+            "neuron_idx": 531,
+            "neg_baseline_rms_norm": 0.108034,
+            "target_neg_baseline_rms_norm": 0.107501,
+            "auroc": 0.226,
+            "smd": -0.838275
+          },
+          {
+            "matched_to_rank": 7,
+            "layer": 3,
+            "neuron_idx": 2770,
+            "neg_baseline_rms_norm": 0.12302,
+            "target_neg_baseline_rms_norm": 0.122979,
+            "auroc": 0.1404,
+            "smd": -1.263096
+          },
+          {
+            "matched_to_rank": 8,
+            "layer": 10,
+            "neuron_idx": 1228,
+            "neg_baseline_rms_norm": 0.206339,
+            "target_neg_baseline_rms_norm": 0.204261,
+            "auroc": 0.262,
+            "smd": -0.896445
+          },
+          {
+            "matched_to_rank": 9,
+            "layer": 6,
+            "neuron_idx": 1036,
+            "neg_baseline_rms_norm": 0.142262,
+            "target_neg_baseline_rms_norm": 0.14236,
+            "auroc": 0.7324,
+            "smd": 0.708231
+          },
+          {
+            "matched_to_rank": 10,
+            "layer": 4,
+            "neuron_idx": 2347,
+            "neg_baseline_rms_norm": 0.160918,
+            "target_neg_baseline_rms_norm": 0.160528,
+            "auroc": 0.7696,
+            "smd": 0.741896
+          }
+        ]
+      },
+      "residual_stream_linear_probe": {
+        "cv_folds": 5,
+        "l2_reg": 1.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "cv_auroc": 1.0,
+            "cv_smd": 33.461839
+          },
+          {
+            "layer": 1,
+            "cv_auroc": 1.0,
+            "cv_smd": 31.172961
+          },
+          {
+            "layer": 2,
+            "cv_auroc": 1.0,
+            "cv_smd": 25.285126
+          },
+          {
+            "layer": 3,
+            "cv_auroc": 1.0,
+            "cv_smd": 23.423158
+          },
+          {
+            "layer": 4,
+            "cv_auroc": 1.0,
+            "cv_smd": 22.668243
+          },
+          {
+            "layer": 5,
+            "cv_auroc": 1.0,
+            "cv_smd": 24.020264
+          },
+          {
+            "layer": 6,
+            "cv_auroc": 1.0,
+            "cv_smd": 22.755407
+          },
+          {
+            "layer": 7,
+            "cv_auroc": 1.0,
+            "cv_smd": 22.541855
+          },
+          {
+            "layer": 8,
+            "cv_auroc": 1.0,
+            "cv_smd": 24.605561
+          },
+          {
+            "layer": 9,
+            "cv_auroc": 1.0,
+            "cv_smd": 20.401087
+          },
+          {
+            "layer": 10,
+            "cv_auroc": 1.0,
+            "cv_smd": 17.107551
+          },
+          {
+            "layer": 11,
+            "cv_auroc": 1.0,
+            "cv_smd": 16.977564
+          }
+        ],
+        "peak_layer": 0,
+        "peak_cv_auroc": 1.0
+      },
+      "baseline_sanity_checks": {
+        "p1_root_margin_min": 0.5,
+        "root_p1_mean_delta_log_p": 4.290043,
+        "root_p1_vs_sibling": 1.622938,
+        "root_p1_vs_unrelated": 6.957147,
+        "root_p1_top1_accuracy": 0.833333,
+        "clears_p1_margin": true,
+        "invented_tokens_null_band": [
+          0.3,
+          0.7
+        ],
+        "invented_tokens_baseline_auroc": {
+          "w1": {
+            "word": "moeten",
+            "mean_auroc_top_k": 0.52696,
+            "per_neuron_aurocs": [
+              0.1828,
+              0.7804,
+              0.1712,
+              0.65,
+              0.4748,
+              0.9232,
+              0.9012,
+              0.4656,
+              0.2668,
+              0.4536
+            ],
+            "within_null_band": true
+          },
+          "wk": {
+            "word": "toim",
+            "mean_auroc_top_k": 0.50232,
+            "per_neuron_aurocs": [
+              0.7,
+              0.3704,
+              0.5108,
+              0.672,
+              0.5988,
+              0.0472,
+              0.672,
+              0.7292,
+              0.3956,
+              0.3272
+            ],
+            "within_null_band": true
+          },
+          "endpoint": {
+            "word": "kunn",
+            "mean_auroc_top_k": 0.47,
+            "per_neuron_aurocs": [
+              0.1932,
+              0.3248,
+              0.3208,
+              0.426,
+              0.2168,
+              0.5292,
+              0.8208,
+              0.2684,
+              0.8072,
+              0.7928
+            ],
+            "within_null_band": true
+          },
+          "endpoint_sibling": {
+            "word": "algun",
+            "mean_auroc_top_k": 0.51868,
+            "per_neuron_aurocs": [
+              0.8136,
+              0.3008,
+              0.9288,
+              0.36,
+              0.1832,
+              0.924,
+              0.7012,
+              0.5552,
+              0.3696,
+              0.0504
+            ],
+            "within_null_band": true
+          },
+          "filler": {
+            "word": "lleg",
+            "mean_auroc_top_k": 0.6,
+            "per_neuron_aurocs": [
+              0.1592,
+              0.8104,
+              1.0,
+              0.4392,
+              0.3248,
+              0.932,
+              0.6648,
+              0.2384,
+              0.566,
+              0.8652
+            ],
+            "within_null_band": true
+          }
+        }
+      }
+    },
+    "chain_02_compass": {
+      "chain_id": "chain_02_compass",
+      "link_family": "taxonomic",
+      "root": "compass",
+      "selection_meta": {
+        "total_eligible_neurons": 30705,
+        "candidate_pool_size": 4160,
+        "requested_min_auroc_screen": 0.65,
+        "effective_min_auroc_screen": 0.65,
+        "relaxed_attr_gate": false
+      },
+      "top_k_neurons": {
+        "1": [
+          {
+            "rank": 1,
+            "layer": 2,
+            "neuron_idx": 677,
+            "auroc": 1.0,
+            "smd": 11.073915,
+            "causal_attribution": 0.05584371,
+            "neg_baseline_rms_norm": 0.170899,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.99976,
+            "combined_rank_score": 0.997356
+          }
+        ],
+        "5": [
+          {
+            "rank": 1,
+            "layer": 2,
+            "neuron_idx": 677,
+            "auroc": 1.0,
+            "smd": 11.073915,
+            "causal_attribution": 0.05584371,
+            "neg_baseline_rms_norm": 0.170899,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.99976,
+            "combined_rank_score": 0.997356
+          },
+          {
+            "rank": 2,
+            "layer": 7,
+            "neuron_idx": 2009,
+            "auroc": 1.0,
+            "smd": 5.277895,
+            "causal_attribution": 0.04074023,
+            "neg_baseline_rms_norm": 0.103399,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.999038,
+            "combined_rank_score": 0.996995
+          },
+          {
+            "rank": 3,
+            "layer": 3,
+            "neuron_idx": 1585,
+            "auroc": 1.0,
+            "smd": 5.639111,
+            "causal_attribution": 0.03075187,
+            "neg_baseline_rms_norm": 0.278378,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.997837,
+            "combined_rank_score": 0.996394
+          },
+          {
+            "rank": 4,
+            "layer": 2,
+            "neuron_idx": 1728,
+            "auroc": 1.0,
+            "smd": 5.647376,
+            "causal_attribution": 0.02716947,
+            "neg_baseline_rms_norm": 0.131027,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.996635,
+            "combined_rank_score": 0.995793
+          },
+          {
+            "rank": 5,
+            "layer": 3,
+            "neuron_idx": 2617,
+            "auroc": 1.0,
+            "smd": 8.642363,
+            "causal_attribution": 0.02685545,
+            "neg_baseline_rms_norm": 0.207034,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.996394,
+            "combined_rank_score": 0.995673
+          }
+        ],
+        "10": [
+          {
+            "rank": 1,
+            "layer": 2,
+            "neuron_idx": 677,
+            "auroc": 1.0,
+            "smd": 11.073915,
+            "causal_attribution": 0.05584371,
+            "neg_baseline_rms_norm": 0.170899,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.99976,
+            "combined_rank_score": 0.997356
+          },
+          {
+            "rank": 2,
+            "layer": 7,
+            "neuron_idx": 2009,
+            "auroc": 1.0,
+            "smd": 5.277895,
+            "causal_attribution": 0.04074023,
+            "neg_baseline_rms_norm": 0.103399,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.999038,
+            "combined_rank_score": 0.996995
+          },
+          {
+            "rank": 3,
+            "layer": 3,
+            "neuron_idx": 1585,
+            "auroc": 1.0,
+            "smd": 5.639111,
+            "causal_attribution": 0.03075187,
+            "neg_baseline_rms_norm": 0.278378,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.997837,
+            "combined_rank_score": 0.996394
+          },
+          {
+            "rank": 4,
+            "layer": 2,
+            "neuron_idx": 1728,
+            "auroc": 1.0,
+            "smd": 5.647376,
+            "causal_attribution": 0.02716947,
+            "neg_baseline_rms_norm": 0.131027,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.996635,
+            "combined_rank_score": 0.995793
+          },
+          {
+            "rank": 5,
+            "layer": 3,
+            "neuron_idx": 2617,
+            "auroc": 1.0,
+            "smd": 8.642363,
+            "causal_attribution": 0.02685545,
+            "neg_baseline_rms_norm": 0.207034,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.996394,
+            "combined_rank_score": 0.995673
+          },
+          {
+            "rank": 6,
+            "layer": 4,
+            "neuron_idx": 2339,
+            "auroc": 1.0,
+            "smd": 4.259707,
+            "causal_attribution": 0.02615479,
+            "neg_baseline_rms_norm": 0.490925,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.996154,
+            "combined_rank_score": 0.995553
+          },
+          {
+            "rank": 7,
+            "layer": 2,
+            "neuron_idx": 481,
+            "auroc": 1.0,
+            "smd": 10.404735,
+            "causal_attribution": 0.02135164,
+            "neg_baseline_rms_norm": 0.126999,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.992788,
+            "combined_rank_score": 0.99387
+          },
+          {
+            "rank": 8,
+            "layer": 3,
+            "neuron_idx": 1182,
+            "auroc": 1.0,
+            "smd": 5.774972,
+            "causal_attribution": 0.01847136,
+            "neg_baseline_rms_norm": 0.135758,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.990385,
+            "combined_rank_score": 0.992668
+          },
+          {
+            "rank": 9,
+            "layer": 4,
+            "neuron_idx": 1158,
+            "auroc": 0.9984,
+            "smd": 3.296197,
+            "causal_attribution": 0.03164577,
+            "neg_baseline_rms_norm": 0.109649,
+            "auroc_pct_rank": 0.986298,
+            "attr_pct_rank": 0.998077,
+            "combined_rank_score": 0.992188
+          },
+          {
+            "rank": 10,
+            "layer": 3,
+            "neuron_idx": 1922,
+            "auroc": 1.0,
+            "smd": 7.09239,
+            "causal_attribution": 0.01747712,
+            "neg_baseline_rms_norm": 0.156367,
+            "auroc_pct_rank": 0.994952,
+            "attr_pct_rank": 0.989183,
+            "combined_rank_score": 0.992067
+          }
+        ]
+      },
+      "random_control_neurons": {
+        "1": [
+          {
+            "matched_to_rank": 1,
+            "layer": 2,
+            "neuron_idx": 3067,
+            "neg_baseline_rms_norm": 0.171304,
+            "target_neg_baseline_rms_norm": 0.170899,
+            "auroc": 0.2516,
+            "smd": -0.951535
+          }
+        ],
+        "5": [
+          {
+            "matched_to_rank": 1,
+            "layer": 2,
+            "neuron_idx": 3067,
+            "neg_baseline_rms_norm": 0.171304,
+            "target_neg_baseline_rms_norm": 0.170899,
+            "auroc": 0.2516,
+            "smd": -0.951535
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 7,
+            "neuron_idx": 2101,
+            "neg_baseline_rms_norm": 0.102826,
+            "target_neg_baseline_rms_norm": 0.103399,
+            "auroc": 0.5864,
+            "smd": 0.252216
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 3,
+            "neuron_idx": 2567,
+            "neg_baseline_rms_norm": 0.275512,
+            "target_neg_baseline_rms_norm": 0.278378,
+            "auroc": 0.324,
+            "smd": -0.884775
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 2,
+            "neuron_idx": 190,
+            "neg_baseline_rms_norm": 0.131176,
+            "target_neg_baseline_rms_norm": 0.131027,
+            "auroc": 0.8284,
+            "smd": 1.05454
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 3,
+            "neuron_idx": 2856,
+            "neg_baseline_rms_norm": 0.206189,
+            "target_neg_baseline_rms_norm": 0.207034,
+            "auroc": 0.4476,
+            "smd": -0.506595
+          }
+        ],
+        "10": [
+          {
+            "matched_to_rank": 1,
+            "layer": 2,
+            "neuron_idx": 3067,
+            "neg_baseline_rms_norm": 0.171304,
+            "target_neg_baseline_rms_norm": 0.170899,
+            "auroc": 0.2516,
+            "smd": -0.951535
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 7,
+            "neuron_idx": 2101,
+            "neg_baseline_rms_norm": 0.102826,
+            "target_neg_baseline_rms_norm": 0.103399,
+            "auroc": 0.5864,
+            "smd": 0.252216
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 3,
+            "neuron_idx": 2567,
+            "neg_baseline_rms_norm": 0.275512,
+            "target_neg_baseline_rms_norm": 0.278378,
+            "auroc": 0.324,
+            "smd": -0.884775
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 2,
+            "neuron_idx": 190,
+            "neg_baseline_rms_norm": 0.131176,
+            "target_neg_baseline_rms_norm": 0.131027,
+            "auroc": 0.8284,
+            "smd": 1.05454
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 3,
+            "neuron_idx": 2856,
+            "neg_baseline_rms_norm": 0.206189,
+            "target_neg_baseline_rms_norm": 0.207034,
+            "auroc": 0.4476,
+            "smd": -0.506595
+          },
+          {
+            "matched_to_rank": 6,
+            "layer": 4,
+            "neuron_idx": 1676,
+            "neg_baseline_rms_norm": 0.479118,
+            "target_neg_baseline_rms_norm": 0.490925,
+            "auroc": 0.4076,
+            "smd": -0.565339
+          },
+          {
+            "matched_to_rank": 7,
+            "layer": 2,
+            "neuron_idx": 2985,
+            "neg_baseline_rms_norm": 0.126928,
+            "target_neg_baseline_rms_norm": 0.126999,
+            "auroc": 0.678,
+            "smd": 0.321791
+          },
+          {
+            "matched_to_rank": 8,
+            "layer": 3,
+            "neuron_idx": 858,
+            "neg_baseline_rms_norm": 0.135996,
+            "target_neg_baseline_rms_norm": 0.135758,
+            "auroc": 0.9996,
+            "smd": 3.445613
+          },
+          {
+            "matched_to_rank": 9,
+            "layer": 4,
+            "neuron_idx": 1845,
+            "neg_baseline_rms_norm": 0.109334,
+            "target_neg_baseline_rms_norm": 0.109649,
+            "auroc": 0.1528,
+            "smd": -1.558503
+          },
+          {
+            "matched_to_rank": 10,
+            "layer": 3,
+            "neuron_idx": 1026,
+            "neg_baseline_rms_norm": 0.156545,
+            "target_neg_baseline_rms_norm": 0.156367,
+            "auroc": 0.4024,
+            "smd": -0.587075
+          }
+        ]
+      },
+      "residual_stream_linear_probe": {
+        "cv_folds": 5,
+        "l2_reg": 1.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "cv_auroc": 1.0,
+            "cv_smd": 63.377838
+          },
+          {
+            "layer": 1,
+            "cv_auroc": 1.0,
+            "cv_smd": 56.112258
+          },
+          {
+            "layer": 2,
+            "cv_auroc": 1.0,
+            "cv_smd": 60.254136
+          },
+          {
+            "layer": 3,
+            "cv_auroc": 1.0,
+            "cv_smd": 40.266096
+          },
+          {
+            "layer": 4,
+            "cv_auroc": 1.0,
+            "cv_smd": 37.466635
+          },
+          {
+            "layer": 5,
+            "cv_auroc": 1.0,
+            "cv_smd": 40.180674
+          },
+          {
+            "layer": 6,
+            "cv_auroc": 1.0,
+            "cv_smd": 38.688575
+          },
+          {
+            "layer": 7,
+            "cv_auroc": 1.0,
+            "cv_smd": 33.462261
+          },
+          {
+            "layer": 8,
+            "cv_auroc": 1.0,
+            "cv_smd": 29.27923
+          },
+          {
+            "layer": 9,
+            "cv_auroc": 1.0,
+            "cv_smd": 30.183693
+          },
+          {
+            "layer": 10,
+            "cv_auroc": 1.0,
+            "cv_smd": 27.425941
+          },
+          {
+            "layer": 11,
+            "cv_auroc": 1.0,
+            "cv_smd": 23.35859
+          }
+        ],
+        "peak_layer": 0,
+        "peak_cv_auroc": 1.0
+      },
+      "baseline_sanity_checks": {
+        "p1_root_margin_min": 0.5,
+        "root_p1_mean_delta_log_p": 1.463472,
+        "root_p1_vs_sibling": 0.813833,
+        "root_p1_vs_unrelated": 2.11311,
+        "root_p1_top1_accuracy": 0.611111,
+        "clears_p1_margin": true,
+        "invented_tokens_null_band": [
+          0.3,
+          0.7
+        ],
+        "invented_tokens_baseline_auroc": {
+          "w1": {
+            "word": "versch",
+            "mean_auroc_top_k": 0.24368,
+            "per_neuron_aurocs": [
+              0.2396,
+              0.3256,
+              0.7704,
+              0.0772,
+              0.5852,
+              0.0,
+              0.0988,
+              0.1044,
+              0.114,
+              0.1216
+            ],
+            "within_null_band": false
+          },
+          "wk": {
+            "word": "xcex",
+            "mean_auroc_top_k": 0.56508,
+            "per_neuron_aurocs": [
+              0.992,
+              0.2372,
+              0.8376,
+              0.696,
+              0.0568,
+              0.4792,
+              0.1368,
+              0.6216,
+              0.7736,
+              0.82
+            ],
+            "within_null_band": true
+          },
+          "endpoint": {
+            "word": "också",
+            "mean_auroc_top_k": 0.41784,
+            "per_neuron_aurocs": [
+              0.832,
+              0.188,
+              0.4052,
+              0.4704,
+              0.4696,
+              0.126,
+              0.1828,
+              0.9196,
+              0.1696,
+              0.4152
+            ],
+            "within_null_band": true
+          },
+          "endpoint_sibling": {
+            "word": "måste",
+            "mean_auroc_top_k": 0.42708,
+            "per_neuron_aurocs": [
+              0.3,
+              0.1852,
+              0.1148,
+              0.1272,
+              0.572,
+              0.006,
+              0.8268,
+              0.7956,
+              0.4804,
+              0.8628
+            ],
+            "within_null_band": true
+          },
+          "filler": {
+            "word": "että",
+            "mean_auroc_top_k": 0.38484,
+            "per_neuron_aurocs": [
+              0.094,
+              0.4388,
+              0.3944,
+              0.688,
+              0.9112,
+              0.0392,
+              0.6052,
+              0.1348,
+              0.3364,
+              0.2064
+            ],
+            "within_null_band": true
+          }
+        }
+      }
+    },
+    "chain_03_lantern": {
+      "chain_id": "chain_03_lantern",
+      "link_family": "context",
+      "root": "lantern",
+      "selection_meta": {
+        "total_eligible_neurons": 30703,
+        "candidate_pool_size": 4345,
+        "requested_min_auroc_screen": 0.65,
+        "effective_min_auroc_screen": 0.65,
+        "relaxed_attr_gate": false
+      },
+      "top_k_neurons": {
+        "1": [
+          {
+            "rank": 1,
+            "layer": 6,
+            "neuron_idx": 1722,
+            "auroc": 1.0,
+            "smd": 8.95581,
+            "causal_attribution": 0.07990456,
+            "neg_baseline_rms_norm": 0.169594,
+            "auroc_pct_rank": 0.998159,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.999079
+          }
+        ],
+        "5": [
+          {
+            "rank": 1,
+            "layer": 6,
+            "neuron_idx": 1722,
+            "auroc": 1.0,
+            "smd": 8.95581,
+            "causal_attribution": 0.07990456,
+            "neg_baseline_rms_norm": 0.169594,
+            "auroc_pct_rank": 0.998159,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.999079
+          },
+          {
+            "rank": 2,
+            "layer": 6,
+            "neuron_idx": 2133,
+            "auroc": 0.9996,
+            "smd": 4.555674,
+            "causal_attribution": 0.01875372,
+            "neg_baseline_rms_norm": 0.208999,
+            "auroc_pct_rank": 0.995627,
+            "attr_pct_rank": 0.994016,
+            "combined_rank_score": 0.994822
+          },
+          {
+            "rank": 3,
+            "layer": 8,
+            "neuron_idx": 2001,
+            "auroc": 0.9956,
+            "smd": 4.145585,
+            "causal_attribution": 0.02652706,
+            "neg_baseline_rms_norm": 0.217876,
+            "auroc_pct_rank": 0.989413,
+            "attr_pct_rank": 0.998159,
+            "combined_rank_score": 0.993786
+          },
+          {
+            "rank": 4,
+            "layer": 10,
+            "neuron_idx": 940,
+            "auroc": 0.9924,
+            "smd": 3.721594,
+            "causal_attribution": 0.01950092,
+            "neg_baseline_rms_norm": 0.20689,
+            "auroc_pct_rank": 0.986536,
+            "attr_pct_rank": 0.994707,
+            "combined_rank_score": 0.990621
+          },
+          {
+            "rank": 5,
+            "layer": 4,
+            "neuron_idx": 2767,
+            "auroc": 0.9996,
+            "smd": 5.328938,
+            "causal_attribution": 0.01208085,
+            "neg_baseline_rms_norm": 0.157228,
+            "auroc_pct_rank": 0.995627,
+            "attr_pct_rank": 0.98481,
+            "combined_rank_score": 0.990219
+          }
+        ],
+        "10": [
+          {
+            "rank": 1,
+            "layer": 6,
+            "neuron_idx": 1722,
+            "auroc": 1.0,
+            "smd": 8.95581,
+            "causal_attribution": 0.07990456,
+            "neg_baseline_rms_norm": 0.169594,
+            "auroc_pct_rank": 0.998159,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.999079
+          },
+          {
+            "rank": 2,
+            "layer": 6,
+            "neuron_idx": 2133,
+            "auroc": 0.9996,
+            "smd": 4.555674,
+            "causal_attribution": 0.01875372,
+            "neg_baseline_rms_norm": 0.208999,
+            "auroc_pct_rank": 0.995627,
+            "attr_pct_rank": 0.994016,
+            "combined_rank_score": 0.994822
+          },
+          {
+            "rank": 3,
+            "layer": 8,
+            "neuron_idx": 2001,
+            "auroc": 0.9956,
+            "smd": 4.145585,
+            "causal_attribution": 0.02652706,
+            "neg_baseline_rms_norm": 0.217876,
+            "auroc_pct_rank": 0.989413,
+            "attr_pct_rank": 0.998159,
+            "combined_rank_score": 0.993786
+          },
+          {
+            "rank": 4,
+            "layer": 10,
+            "neuron_idx": 940,
+            "auroc": 0.9924,
+            "smd": 3.721594,
+            "causal_attribution": 0.01950092,
+            "neg_baseline_rms_norm": 0.20689,
+            "auroc_pct_rank": 0.986536,
+            "attr_pct_rank": 0.994707,
+            "combined_rank_score": 0.990621
+          },
+          {
+            "rank": 5,
+            "layer": 4,
+            "neuron_idx": 2767,
+            "auroc": 0.9996,
+            "smd": 5.328938,
+            "causal_attribution": 0.01208085,
+            "neg_baseline_rms_norm": 0.157228,
+            "auroc_pct_rank": 0.995627,
+            "attr_pct_rank": 0.98481,
+            "combined_rank_score": 0.990219
+          },
+          {
+            "rank": 6,
+            "layer": 6,
+            "neuron_idx": 956,
+            "auroc": 0.9864,
+            "smd": 3.78407,
+            "causal_attribution": 0.02026338,
+            "neg_baseline_rms_norm": 0.336325,
+            "auroc_pct_rank": 0.979977,
+            "attr_pct_rank": 0.995397,
+            "combined_rank_score": 0.987687
+          },
+          {
+            "rank": 7,
+            "layer": 8,
+            "neuron_idx": 1898,
+            "auroc": 0.9928,
+            "smd": 2.348128,
+            "causal_attribution": 0.00932644,
+            "neg_baseline_rms_norm": 0.101959,
+            "auroc_pct_rank": 0.986997,
+            "attr_pct_rank": 0.975374,
+            "combined_rank_score": 0.981185
+          },
+          {
+            "rank": 8,
+            "layer": 3,
+            "neuron_idx": 419,
+            "auroc": 1.0,
+            "smd": 4.708712,
+            "causal_attribution": 0.00759444,
+            "neg_baseline_rms_norm": 0.472721,
+            "auroc_pct_rank": 0.998159,
+            "attr_pct_rank": 0.962716,
+            "combined_rank_score": 0.980437
+          },
+          {
+            "rank": 9,
+            "layer": 2,
+            "neuron_idx": 1637,
+            "auroc": 0.9988,
+            "smd": 3.954328,
+            "causal_attribution": 0.00769466,
+            "neg_baseline_rms_norm": 0.130834,
+            "auroc_pct_rank": 0.993096,
+            "attr_pct_rank": 0.963636,
+            "combined_rank_score": 0.978366
+          },
+          {
+            "rank": 10,
+            "layer": 5,
+            "neuron_idx": 683,
+            "auroc": 1.0,
+            "smd": 5.090467,
+            "causal_attribution": 0.00718214,
+            "neg_baseline_rms_norm": 0.276043,
+            "auroc_pct_rank": 0.998159,
+            "attr_pct_rank": 0.957652,
+            "combined_rank_score": 0.977906
+          }
+        ]
+      },
+      "random_control_neurons": {
+        "1": [
+          {
+            "matched_to_rank": 1,
+            "layer": 6,
+            "neuron_idx": 862,
+            "neg_baseline_rms_norm": 0.169448,
+            "target_neg_baseline_rms_norm": 0.169594,
+            "auroc": 0.3832,
+            "smd": -0.637971
+          }
+        ],
+        "5": [
+          {
+            "matched_to_rank": 1,
+            "layer": 6,
+            "neuron_idx": 862,
+            "neg_baseline_rms_norm": 0.169448,
+            "target_neg_baseline_rms_norm": 0.169594,
+            "auroc": 0.3832,
+            "smd": -0.637971
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 6,
+            "neuron_idx": 2874,
+            "neg_baseline_rms_norm": 0.211533,
+            "target_neg_baseline_rms_norm": 0.208999,
+            "auroc": 0.2524,
+            "smd": -0.866661
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 8,
+            "neuron_idx": 147,
+            "neg_baseline_rms_norm": 0.216281,
+            "target_neg_baseline_rms_norm": 0.217876,
+            "auroc": 0.244,
+            "smd": -1.019761
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 10,
+            "neuron_idx": 21,
+            "neg_baseline_rms_norm": 0.205625,
+            "target_neg_baseline_rms_norm": 0.20689,
+            "auroc": 0.4868,
+            "smd": -0.132358
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 4,
+            "neuron_idx": 1398,
+            "neg_baseline_rms_norm": 0.157569,
+            "target_neg_baseline_rms_norm": 0.157228,
+            "auroc": 0.1376,
+            "smd": -0.919918
+          }
+        ],
+        "10": [
+          {
+            "matched_to_rank": 1,
+            "layer": 6,
+            "neuron_idx": 862,
+            "neg_baseline_rms_norm": 0.169448,
+            "target_neg_baseline_rms_norm": 0.169594,
+            "auroc": 0.3832,
+            "smd": -0.637971
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 6,
+            "neuron_idx": 2874,
+            "neg_baseline_rms_norm": 0.211533,
+            "target_neg_baseline_rms_norm": 0.208999,
+            "auroc": 0.2524,
+            "smd": -0.866661
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 8,
+            "neuron_idx": 147,
+            "neg_baseline_rms_norm": 0.216281,
+            "target_neg_baseline_rms_norm": 0.217876,
+            "auroc": 0.244,
+            "smd": -1.019761
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 10,
+            "neuron_idx": 21,
+            "neg_baseline_rms_norm": 0.205625,
+            "target_neg_baseline_rms_norm": 0.20689,
+            "auroc": 0.4868,
+            "smd": -0.132358
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 4,
+            "neuron_idx": 1398,
+            "neg_baseline_rms_norm": 0.157569,
+            "target_neg_baseline_rms_norm": 0.157228,
+            "auroc": 0.1376,
+            "smd": -0.919918
+          },
+          {
+            "matched_to_rank": 6,
+            "layer": 6,
+            "neuron_idx": 2604,
+            "neg_baseline_rms_norm": 0.330518,
+            "target_neg_baseline_rms_norm": 0.336325,
+            "auroc": 0.2916,
+            "smd": -0.853216
+          },
+          {
+            "matched_to_rank": 7,
+            "layer": 8,
+            "neuron_idx": 970,
+            "neg_baseline_rms_norm": 0.102284,
+            "target_neg_baseline_rms_norm": 0.101959,
+            "auroc": 0.6828,
+            "smd": 0.958288
+          },
+          {
+            "matched_to_rank": 8,
+            "layer": 3,
+            "neuron_idx": 241,
+            "neg_baseline_rms_norm": 0.459294,
+            "target_neg_baseline_rms_norm": 0.472721,
+            "auroc": 0.3716,
+            "smd": -0.747347
+          },
+          {
+            "matched_to_rank": 9,
+            "layer": 2,
+            "neuron_idx": 2895,
+            "neg_baseline_rms_norm": 0.13088,
+            "target_neg_baseline_rms_norm": 0.130834,
+            "auroc": 0.3372,
+            "smd": -0.681068
+          },
+          {
+            "matched_to_rank": 10,
+            "layer": 5,
+            "neuron_idx": 1647,
+            "neg_baseline_rms_norm": 0.274572,
+            "target_neg_baseline_rms_norm": 0.276043,
+            "auroc": 0.7476,
+            "smd": 0.476584
+          }
+        ]
+      },
+      "residual_stream_linear_probe": {
+        "cv_folds": 5,
+        "l2_reg": 1.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "cv_auroc": 1.0,
+            "cv_smd": 73.452132
+          },
+          {
+            "layer": 1,
+            "cv_auroc": 1.0,
+            "cv_smd": 66.957074
+          },
+          {
+            "layer": 2,
+            "cv_auroc": 1.0,
+            "cv_smd": 41.989434
+          },
+          {
+            "layer": 3,
+            "cv_auroc": 1.0,
+            "cv_smd": 38.504806
+          },
+          {
+            "layer": 4,
+            "cv_auroc": 1.0,
+            "cv_smd": 34.187138
+          },
+          {
+            "layer": 5,
+            "cv_auroc": 1.0,
+            "cv_smd": 35.994255
+          },
+          {
+            "layer": 6,
+            "cv_auroc": 1.0,
+            "cv_smd": 34.917988
+          },
+          {
+            "layer": 7,
+            "cv_auroc": 1.0,
+            "cv_smd": 29.21702
+          },
+          {
+            "layer": 8,
+            "cv_auroc": 1.0,
+            "cv_smd": 29.210908
+          },
+          {
+            "layer": 9,
+            "cv_auroc": 1.0,
+            "cv_smd": 23.953673
+          },
+          {
+            "layer": 10,
+            "cv_auroc": 1.0,
+            "cv_smd": 20.447723
+          },
+          {
+            "layer": 11,
+            "cv_auroc": 1.0,
+            "cv_smd": 17.812934
+          }
+        ],
+        "peak_layer": 0,
+        "peak_cv_auroc": 1.0
+      },
+      "baseline_sanity_checks": {
+        "p1_root_margin_min": 0.5,
+        "root_p1_mean_delta_log_p": 2.735995,
+        "root_p1_vs_sibling": 2.065636,
+        "root_p1_vs_unrelated": 3.406353,
+        "root_p1_top1_accuracy": 0.944444,
+        "clears_p1_margin": true,
+        "invented_tokens_null_band": [
+          0.3,
+          0.7
+        ],
+        "invented_tokens_baseline_auroc": {
+          "w1": {
+            "word": "rég",
+            "mean_auroc_top_k": 0.31012,
+            "per_neuron_aurocs": [
+              0.3408,
+              0.3744,
+              0.1876,
+              0.2188,
+              0.0696,
+              0.588,
+              0.1632,
+              0.1232,
+              0.954,
+              0.0816
+            ],
+            "within_null_band": true
+          },
+          "wk": {
+            "word": "väl",
+            "mean_auroc_top_k": 0.5242,
+            "per_neuron_aurocs": [
+              0.2564,
+              0.9648,
+              0.8008,
+              0.48,
+              0.084,
+              0.5676,
+              1.0,
+              0.2072,
+              0.8736,
+              0.0076
+            ],
+            "within_null_band": true
+          },
+          "endpoint": {
+            "word": "jäsen",
+            "mean_auroc_top_k": 0.38272,
+            "per_neuron_aurocs": [
+              0.268,
+              0.1616,
+              0.8328,
+              0.3444,
+              0.2252,
+              0.2096,
+              1.0,
+              0.2612,
+              0.4964,
+              0.028
+            ],
+            "within_null_band": true
+          },
+          "endpoint_sibling": {
+            "word": "méd",
+            "mean_auroc_top_k": 0.36192,
+            "per_neuron_aurocs": [
+              0.5644,
+              0.0696,
+              0.1252,
+              0.8556,
+              0.4036,
+              0.5672,
+              0.13,
+              0.2952,
+              0.6024,
+              0.006
+            ],
+            "within_null_band": true
+          },
+          "filler": {
+            "word": "prá",
+            "mean_auroc_top_k": 0.39112,
+            "per_neuron_aurocs": [
+              0.82,
+              1.0,
+              0.164,
+              0.4356,
+              0.1892,
+              0.2684,
+              0.1304,
+              0.3,
+              0.5948,
+              0.0088
+            ],
+            "within_null_band": true
+          }
+        }
+      }
+    },
+    "chain_04_anchor": {
+      "chain_id": "chain_04_anchor",
+      "link_family": "context",
+      "root": "anchor",
+      "selection_meta": {
+        "total_eligible_neurons": 30703,
+        "candidate_pool_size": 3765,
+        "requested_min_auroc_screen": 0.65,
+        "effective_min_auroc_screen": 0.65,
+        "relaxed_attr_gate": false
+      },
+      "top_k_neurons": {
+        "1": [
+          {
+            "rank": 1,
+            "layer": 2,
+            "neuron_idx": 1839,
+            "auroc": 1.0,
+            "smd": 13.164169,
+            "causal_attribution": 0.05154435,
+            "neg_baseline_rms_norm": 0.191137,
+            "auroc_pct_rank": 0.998672,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.999336
+          }
+        ],
+        "5": [
+          {
+            "rank": 1,
+            "layer": 2,
+            "neuron_idx": 1839,
+            "auroc": 1.0,
+            "smd": 13.164169,
+            "causal_attribution": 0.05154435,
+            "neg_baseline_rms_norm": 0.191137,
+            "auroc_pct_rank": 0.998672,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.999336
+          },
+          {
+            "rank": 2,
+            "layer": 5,
+            "neuron_idx": 646,
+            "auroc": 0.998,
+            "smd": 4.874518,
+            "causal_attribution": 0.0404073,
+            "neg_baseline_rms_norm": 0.284752,
+            "auroc_pct_rank": 0.993227,
+            "attr_pct_rank": 0.999203,
+            "combined_rank_score": 0.996215
+          },
+          {
+            "rank": 3,
+            "layer": 2,
+            "neuron_idx": 600,
+            "auroc": 0.9976,
+            "smd": 2.744185,
+            "causal_attribution": 0.02546485,
+            "neg_baseline_rms_norm": 0.128141,
+            "auroc_pct_rank": 0.992165,
+            "attr_pct_rank": 0.997078,
+            "combined_rank_score": 0.994622
+          },
+          {
+            "rank": 4,
+            "layer": 4,
+            "neuron_idx": 1302,
+            "auroc": 0.9964,
+            "smd": 3.639753,
+            "causal_attribution": 0.01948725,
+            "neg_baseline_rms_norm": 0.321922,
+            "auroc_pct_rank": 0.989509,
+            "attr_pct_rank": 0.994954,
+            "combined_rank_score": 0.992231
+          },
+          {
+            "rank": 5,
+            "layer": 5,
+            "neuron_idx": 2950,
+            "auroc": 0.9996,
+            "smd": 4.801486,
+            "causal_attribution": 0.01045524,
+            "neg_baseline_rms_norm": 0.150577,
+            "auroc_pct_rank": 0.996414,
+            "attr_pct_rank": 0.981673,
+            "combined_rank_score": 0.989044
+          }
+        ],
+        "10": [
+          {
+            "rank": 1,
+            "layer": 2,
+            "neuron_idx": 1839,
+            "auroc": 1.0,
+            "smd": 13.164169,
+            "causal_attribution": 0.05154435,
+            "neg_baseline_rms_norm": 0.191137,
+            "auroc_pct_rank": 0.998672,
+            "attr_pct_rank": 1.0,
+            "combined_rank_score": 0.999336
+          },
+          {
+            "rank": 2,
+            "layer": 5,
+            "neuron_idx": 646,
+            "auroc": 0.998,
+            "smd": 4.874518,
+            "causal_attribution": 0.0404073,
+            "neg_baseline_rms_norm": 0.284752,
+            "auroc_pct_rank": 0.993227,
+            "attr_pct_rank": 0.999203,
+            "combined_rank_score": 0.996215
+          },
+          {
+            "rank": 3,
+            "layer": 2,
+            "neuron_idx": 600,
+            "auroc": 0.9976,
+            "smd": 2.744185,
+            "causal_attribution": 0.02546485,
+            "neg_baseline_rms_norm": 0.128141,
+            "auroc_pct_rank": 0.992165,
+            "attr_pct_rank": 0.997078,
+            "combined_rank_score": 0.994622
+          },
+          {
+            "rank": 4,
+            "layer": 4,
+            "neuron_idx": 1302,
+            "auroc": 0.9964,
+            "smd": 3.639753,
+            "causal_attribution": 0.01948725,
+            "neg_baseline_rms_norm": 0.321922,
+            "auroc_pct_rank": 0.989509,
+            "attr_pct_rank": 0.994954,
+            "combined_rank_score": 0.992231
+          },
+          {
+            "rank": 5,
+            "layer": 5,
+            "neuron_idx": 2950,
+            "auroc": 0.9996,
+            "smd": 4.801486,
+            "causal_attribution": 0.01045524,
+            "neg_baseline_rms_norm": 0.150577,
+            "auroc_pct_rank": 0.996414,
+            "attr_pct_rank": 0.981673,
+            "combined_rank_score": 0.989044
+          },
+          {
+            "rank": 6,
+            "layer": 2,
+            "neuron_idx": 1190,
+            "auroc": 1.0,
+            "smd": 6.7741,
+            "causal_attribution": 0.00976179,
+            "neg_baseline_rms_norm": 0.135976,
+            "auroc_pct_rank": 0.998672,
+            "attr_pct_rank": 0.979017,
+            "combined_rank_score": 0.988845
+          },
+          {
+            "rank": 7,
+            "layer": 2,
+            "neuron_idx": 2470,
+            "auroc": 0.992,
+            "smd": 3.897735,
+            "causal_attribution": 0.01578007,
+            "neg_baseline_rms_norm": 0.285843,
+            "auroc_pct_rank": 0.984861,
+            "attr_pct_rank": 0.990704,
+            "combined_rank_score": 0.987782
+          },
+          {
+            "rank": 8,
+            "layer": 2,
+            "neuron_idx": 1325,
+            "auroc": 0.9908,
+            "smd": 3.794894,
+            "causal_attribution": 0.01826982,
+            "neg_baseline_rms_norm": 0.202284,
+            "auroc_pct_rank": 0.981408,
+            "attr_pct_rank": 0.992829,
+            "combined_rank_score": 0.987118
+          },
+          {
+            "rank": 9,
+            "layer": 2,
+            "neuron_idx": 1683,
+            "auroc": 0.9992,
+            "smd": 4.181022,
+            "causal_attribution": 0.00918716,
+            "neg_baseline_rms_norm": 0.201284,
+            "auroc_pct_rank": 0.995485,
+            "attr_pct_rank": 0.976627,
+            "combined_rank_score": 0.986056
+          },
+          {
+            "rank": 10,
+            "layer": 2,
+            "neuron_idx": 1644,
+            "auroc": 1.0,
+            "smd": 5.858084,
+            "causal_attribution": 0.00832235,
+            "neg_baseline_rms_norm": 0.236514,
+            "auroc_pct_rank": 0.998672,
+            "attr_pct_rank": 0.97158,
+            "combined_rank_score": 0.985126
+          }
+        ]
+      },
+      "random_control_neurons": {
+        "1": [
+          {
+            "matched_to_rank": 1,
+            "layer": 2,
+            "neuron_idx": 1451,
+            "neg_baseline_rms_norm": 0.191009,
+            "target_neg_baseline_rms_norm": 0.191137,
+            "auroc": 0.4388,
+            "smd": -0.297463
+          }
+        ],
+        "5": [
+          {
+            "matched_to_rank": 1,
+            "layer": 2,
+            "neuron_idx": 1451,
+            "neg_baseline_rms_norm": 0.191009,
+            "target_neg_baseline_rms_norm": 0.191137,
+            "auroc": 0.4388,
+            "smd": -0.297463
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 5,
+            "neuron_idx": 2616,
+            "neg_baseline_rms_norm": 0.287066,
+            "target_neg_baseline_rms_norm": 0.284752,
+            "auroc": 0.5412,
+            "smd": -0.54855
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 2,
+            "neuron_idx": 2024,
+            "neg_baseline_rms_norm": 0.128402,
+            "target_neg_baseline_rms_norm": 0.128141,
+            "auroc": 0.296,
+            "smd": -0.71023
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 4,
+            "neuron_idx": 4,
+            "neg_baseline_rms_norm": 0.319813,
+            "target_neg_baseline_rms_norm": 0.321922,
+            "auroc": 0.6168,
+            "smd": 0.227104
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 5,
+            "neuron_idx": 2815,
+            "neg_baseline_rms_norm": 0.150251,
+            "target_neg_baseline_rms_norm": 0.150577,
+            "auroc": 0.6872,
+            "smd": 0.535783
+          }
+        ],
+        "10": [
+          {
+            "matched_to_rank": 1,
+            "layer": 2,
+            "neuron_idx": 1451,
+            "neg_baseline_rms_norm": 0.191009,
+            "target_neg_baseline_rms_norm": 0.191137,
+            "auroc": 0.4388,
+            "smd": -0.297463
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 5,
+            "neuron_idx": 2616,
+            "neg_baseline_rms_norm": 0.287066,
+            "target_neg_baseline_rms_norm": 0.284752,
+            "auroc": 0.5412,
+            "smd": -0.54855
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 2,
+            "neuron_idx": 2024,
+            "neg_baseline_rms_norm": 0.128402,
+            "target_neg_baseline_rms_norm": 0.128141,
+            "auroc": 0.296,
+            "smd": -0.71023
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 4,
+            "neuron_idx": 4,
+            "neg_baseline_rms_norm": 0.319813,
+            "target_neg_baseline_rms_norm": 0.321922,
+            "auroc": 0.6168,
+            "smd": 0.227104
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 5,
+            "neuron_idx": 2815,
+            "neg_baseline_rms_norm": 0.150251,
+            "target_neg_baseline_rms_norm": 0.150577,
+            "auroc": 0.6872,
+            "smd": 0.535783
+          },
+          {
+            "matched_to_rank": 6,
+            "layer": 2,
+            "neuron_idx": 1418,
+            "neg_baseline_rms_norm": 0.136132,
+            "target_neg_baseline_rms_norm": 0.135976,
+            "auroc": 0.4064,
+            "smd": -0.618993
+          },
+          {
+            "matched_to_rank": 7,
+            "layer": 2,
+            "neuron_idx": 2098,
+            "neg_baseline_rms_norm": 0.284351,
+            "target_neg_baseline_rms_norm": 0.285843,
+            "auroc": 0.2572,
+            "smd": -0.747543
+          },
+          {
+            "matched_to_rank": 8,
+            "layer": 2,
+            "neuron_idx": 1809,
+            "neg_baseline_rms_norm": 0.202525,
+            "target_neg_baseline_rms_norm": 0.202284,
+            "auroc": 0.2876,
+            "smd": -0.818391
+          },
+          {
+            "matched_to_rank": 9,
+            "layer": 2,
+            "neuron_idx": 2500,
+            "neg_baseline_rms_norm": 0.201048,
+            "target_neg_baseline_rms_norm": 0.201284,
+            "auroc": 0.5064,
+            "smd": -0.349129
+          },
+          {
+            "matched_to_rank": 10,
+            "layer": 2,
+            "neuron_idx": 2773,
+            "neg_baseline_rms_norm": 0.238451,
+            "target_neg_baseline_rms_norm": 0.236514,
+            "auroc": 0.184,
+            "smd": -1.21181
+          }
+        ]
+      },
+      "residual_stream_linear_probe": {
+        "cv_folds": 5,
+        "l2_reg": 1.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "cv_auroc": 1.0,
+            "cv_smd": 159.016539
+          },
+          {
+            "layer": 1,
+            "cv_auroc": 1.0,
+            "cv_smd": 82.105294
+          },
+          {
+            "layer": 2,
+            "cv_auroc": 1.0,
+            "cv_smd": 54.303528
+          },
+          {
+            "layer": 3,
+            "cv_auroc": 1.0,
+            "cv_smd": 45.314901
+          },
+          {
+            "layer": 4,
+            "cv_auroc": 1.0,
+            "cv_smd": 39.994576
+          },
+          {
+            "layer": 5,
+            "cv_auroc": 1.0,
+            "cv_smd": 33.562056
+          },
+          {
+            "layer": 6,
+            "cv_auroc": 1.0,
+            "cv_smd": 34.196934
+          },
+          {
+            "layer": 7,
+            "cv_auroc": 1.0,
+            "cv_smd": 30.655363
+          },
+          {
+            "layer": 8,
+            "cv_auroc": 1.0,
+            "cv_smd": 26.566223
+          },
+          {
+            "layer": 9,
+            "cv_auroc": 1.0,
+            "cv_smd": 22.077511
+          },
+          {
+            "layer": 10,
+            "cv_auroc": 1.0,
+            "cv_smd": 19.947811
+          },
+          {
+            "layer": 11,
+            "cv_auroc": 1.0,
+            "cv_smd": 17.520181
+          }
+        ],
+        "peak_layer": 0,
+        "peak_cv_auroc": 1.0
+      },
+      "baseline_sanity_checks": {
+        "p1_root_margin_min": 0.5,
+        "root_p1_mean_delta_log_p": 0.927399,
+        "root_p1_vs_sibling": 0.775729,
+        "root_p1_vs_unrelated": 1.079069,
+        "root_p1_top1_accuracy": 0.444444,
+        "clears_p1_margin": true,
+        "invented_tokens_null_band": [
+          0.3,
+          0.7
+        ],
+        "invented_tokens_baseline_auroc": {
+          "w1": {
+            "word": "frå",
+            "mean_auroc_top_k": 0.41084,
+            "per_neuron_aurocs": [
+              0.6344,
+              0.4564,
+              0.606,
+              0.014,
+              0.4804,
+              0.3768,
+              0.1652,
+              0.3464,
+              0.0308,
+              0.998
+            ],
+            "within_null_band": true
+          },
+          "wk": {
+            "word": "déc",
+            "mean_auroc_top_k": 0.33308,
+            "per_neuron_aurocs": [
+              0.4456,
+              0.228,
+              0.2164,
+              0.1812,
+              0.2304,
+              0.94,
+              0.3092,
+              0.4804,
+              0.2516,
+              0.048
+            ],
+            "within_null_band": true
+          },
+          "endpoint": {
+            "word": "înt",
+            "mean_auroc_top_k": 0.46912,
+            "per_neuron_aurocs": [
+              0.0532,
+              0.3932,
+              0.3836,
+              0.11,
+              1.0,
+              0.75,
+              0.3768,
+              0.3756,
+              0.7944,
+              0.4544
+            ],
+            "within_null_band": true
+          },
+          "endpoint_sibling": {
+            "word": "mét",
+            "mean_auroc_top_k": 0.43412,
+            "per_neuron_aurocs": [
+              0.0656,
+              0.1492,
+              0.9088,
+              0.8056,
+              0.5668,
+              0.8556,
+              0.2984,
+              0.254,
+              0.3732,
+              0.064
+            ],
+            "within_null_band": true
+          },
+          "filler": {
+            "word": "któ",
+            "mean_auroc_top_k": 0.37636,
+            "per_neuron_aurocs": [
+              0.0856,
+              0.7748,
+              0.3184,
+              0.1096,
+              0.4864,
+              0.8212,
+              0.0468,
+              0.7188,
+              0.0388,
+              0.3632
+            ],
+            "within_null_band": true
+          }
+        }
+      }
+    },
+    "chain_05_volcano": {
+      "chain_id": "chain_05_volcano",
+      "link_family": "spelling",
+      "root": "volcano",
+      "selection_meta": {
+        "total_eligible_neurons": 30704,
+        "candidate_pool_size": 4335,
+        "requested_min_auroc_screen": 0.65,
+        "effective_min_auroc_screen": 0.65,
+        "relaxed_attr_gate": false
+      },
+      "top_k_neurons": {
+        "1": [
+          {
+            "rank": 1,
+            "layer": 7,
+            "neuron_idx": 1449,
+            "auroc": 1.0,
+            "smd": 4.897098,
+            "causal_attribution": 0.07318212,
+            "neg_baseline_rms_norm": 0.093637,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.999308,
+            "combined_rank_score": 0.99752
+          }
+        ],
+        "5": [
+          {
+            "rank": 1,
+            "layer": 7,
+            "neuron_idx": 1449,
+            "auroc": 1.0,
+            "smd": 4.897098,
+            "causal_attribution": 0.07318212,
+            "neg_baseline_rms_norm": 0.093637,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.999308,
+            "combined_rank_score": 0.99752
+          },
+          {
+            "rank": 2,
+            "layer": 6,
+            "neuron_idx": 627,
+            "auroc": 1.0,
+            "smd": 4.627104,
+            "causal_attribution": 0.06380972,
+            "neg_baseline_rms_norm": 0.151278,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.998847,
+            "combined_rank_score": 0.99729
+          },
+          {
+            "rank": 3,
+            "layer": 6,
+            "neuron_idx": 1854,
+            "auroc": 1.0,
+            "smd": 3.148007,
+            "causal_attribution": 0.02378826,
+            "neg_baseline_rms_norm": 0.135545,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.988235,
+            "combined_rank_score": 0.991984
+          },
+          {
+            "rank": 4,
+            "layer": 6,
+            "neuron_idx": 2490,
+            "auroc": 0.9996,
+            "smd": 3.860468,
+            "causal_attribution": 0.03174212,
+            "neg_baseline_rms_norm": 0.141621,
+            "auroc_pct_rank": 0.990657,
+            "attr_pct_rank": 0.99308,
+            "combined_rank_score": 0.991869
+          },
+          {
+            "rank": 5,
+            "layer": 4,
+            "neuron_idx": 2819,
+            "auroc": 0.9956,
+            "smd": 2.76176,
+            "causal_attribution": 0.05413039,
+            "neg_baseline_rms_norm": 0.114702,
+            "auroc_pct_rank": 0.980738,
+            "attr_pct_rank": 0.998155,
+            "combined_rank_score": 0.989446
+          }
+        ],
+        "10": [
+          {
+            "rank": 1,
+            "layer": 7,
+            "neuron_idx": 1449,
+            "auroc": 1.0,
+            "smd": 4.897098,
+            "causal_attribution": 0.07318212,
+            "neg_baseline_rms_norm": 0.093637,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.999308,
+            "combined_rank_score": 0.99752
+          },
+          {
+            "rank": 2,
+            "layer": 6,
+            "neuron_idx": 627,
+            "auroc": 1.0,
+            "smd": 4.627104,
+            "causal_attribution": 0.06380972,
+            "neg_baseline_rms_norm": 0.151278,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.998847,
+            "combined_rank_score": 0.99729
+          },
+          {
+            "rank": 3,
+            "layer": 6,
+            "neuron_idx": 1854,
+            "auroc": 1.0,
+            "smd": 3.148007,
+            "causal_attribution": 0.02378826,
+            "neg_baseline_rms_norm": 0.135545,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.988235,
+            "combined_rank_score": 0.991984
+          },
+          {
+            "rank": 4,
+            "layer": 6,
+            "neuron_idx": 2490,
+            "auroc": 0.9996,
+            "smd": 3.860468,
+            "causal_attribution": 0.03174212,
+            "neg_baseline_rms_norm": 0.141621,
+            "auroc_pct_rank": 0.990657,
+            "attr_pct_rank": 0.99308,
+            "combined_rank_score": 0.991869
+          },
+          {
+            "rank": 5,
+            "layer": 4,
+            "neuron_idx": 2819,
+            "auroc": 0.9956,
+            "smd": 2.76176,
+            "causal_attribution": 0.05413039,
+            "neg_baseline_rms_norm": 0.114702,
+            "auroc_pct_rank": 0.980738,
+            "attr_pct_rank": 0.998155,
+            "combined_rank_score": 0.989446
+          },
+          {
+            "rank": 6,
+            "layer": 2,
+            "neuron_idx": 1817,
+            "auroc": 1.0,
+            "smd": 4.797572,
+            "causal_attribution": 0.01709918,
+            "neg_baseline_rms_norm": 0.133286,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.975779,
+            "combined_rank_score": 0.985755
+          },
+          {
+            "rank": 7,
+            "layer": 3,
+            "neuron_idx": 572,
+            "auroc": 1.0,
+            "smd": 6.813515,
+            "causal_attribution": 0.01655239,
+            "neg_baseline_rms_norm": 0.128041,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.97278,
+            "combined_rank_score": 0.984256
+          },
+          {
+            "rank": 8,
+            "layer": 2,
+            "neuron_idx": 73,
+            "auroc": 0.9996,
+            "smd": 6.000572,
+            "causal_attribution": 0.0172292,
+            "neg_baseline_rms_norm": 0.239818,
+            "auroc_pct_rank": 0.990657,
+            "attr_pct_rank": 0.97624,
+            "combined_rank_score": 0.983449
+          },
+          {
+            "rank": 9,
+            "layer": 4,
+            "neuron_idx": 2480,
+            "auroc": 1.0,
+            "smd": 4.597665,
+            "causal_attribution": 0.01594483,
+            "neg_baseline_rms_norm": 0.117888,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.970704,
+            "combined_rank_score": 0.983218
+          },
+          {
+            "rank": 10,
+            "layer": 2,
+            "neuron_idx": 1919,
+            "auroc": 1.0,
+            "smd": 9.769434,
+            "causal_attribution": 0.01566722,
+            "neg_baseline_rms_norm": 0.144453,
+            "auroc_pct_rank": 0.995732,
+            "attr_pct_rank": 0.96955,
+            "combined_rank_score": 0.982641
+          }
+        ]
+      },
+      "random_control_neurons": {
+        "1": [
+          {
+            "matched_to_rank": 1,
+            "layer": 7,
+            "neuron_idx": 1006,
+            "neg_baseline_rms_norm": 0.094039,
+            "target_neg_baseline_rms_norm": 0.093637,
+            "auroc": 0.6568,
+            "smd": 0.738203
+          }
+        ],
+        "5": [
+          {
+            "matched_to_rank": 1,
+            "layer": 7,
+            "neuron_idx": 1006,
+            "neg_baseline_rms_norm": 0.094039,
+            "target_neg_baseline_rms_norm": 0.093637,
+            "auroc": 0.6568,
+            "smd": 0.738203
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 6,
+            "neuron_idx": 2610,
+            "neg_baseline_rms_norm": 0.151096,
+            "target_neg_baseline_rms_norm": 0.151278,
+            "auroc": 0.3432,
+            "smd": -0.590133
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 6,
+            "neuron_idx": 1862,
+            "neg_baseline_rms_norm": 0.135426,
+            "target_neg_baseline_rms_norm": 0.135545,
+            "auroc": 0.2632,
+            "smd": -0.937616
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 6,
+            "neuron_idx": 245,
+            "neg_baseline_rms_norm": 0.141481,
+            "target_neg_baseline_rms_norm": 0.141621,
+            "auroc": 0.4172,
+            "smd": -0.389115
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 4,
+            "neuron_idx": 2414,
+            "neg_baseline_rms_norm": 0.113997,
+            "target_neg_baseline_rms_norm": 0.114702,
+            "auroc": 0.7788,
+            "smd": 1.164116
+          }
+        ],
+        "10": [
+          {
+            "matched_to_rank": 1,
+            "layer": 7,
+            "neuron_idx": 1006,
+            "neg_baseline_rms_norm": 0.094039,
+            "target_neg_baseline_rms_norm": 0.093637,
+            "auroc": 0.6568,
+            "smd": 0.738203
+          },
+          {
+            "matched_to_rank": 2,
+            "layer": 6,
+            "neuron_idx": 2610,
+            "neg_baseline_rms_norm": 0.151096,
+            "target_neg_baseline_rms_norm": 0.151278,
+            "auroc": 0.3432,
+            "smd": -0.590133
+          },
+          {
+            "matched_to_rank": 3,
+            "layer": 6,
+            "neuron_idx": 1862,
+            "neg_baseline_rms_norm": 0.135426,
+            "target_neg_baseline_rms_norm": 0.135545,
+            "auroc": 0.2632,
+            "smd": -0.937616
+          },
+          {
+            "matched_to_rank": 4,
+            "layer": 6,
+            "neuron_idx": 245,
+            "neg_baseline_rms_norm": 0.141481,
+            "target_neg_baseline_rms_norm": 0.141621,
+            "auroc": 0.4172,
+            "smd": -0.389115
+          },
+          {
+            "matched_to_rank": 5,
+            "layer": 4,
+            "neuron_idx": 2414,
+            "neg_baseline_rms_norm": 0.113997,
+            "target_neg_baseline_rms_norm": 0.114702,
+            "auroc": 0.7788,
+            "smd": 1.164116
+          },
+          {
+            "matched_to_rank": 6,
+            "layer": 2,
+            "neuron_idx": 2381,
+            "neg_baseline_rms_norm": 0.133011,
+            "target_neg_baseline_rms_norm": 0.133286,
+            "auroc": 0.3684,
+            "smd": -0.494548
+          },
+          {
+            "matched_to_rank": 7,
+            "layer": 3,
+            "neuron_idx": 2973,
+            "neg_baseline_rms_norm": 0.12793,
+            "target_neg_baseline_rms_norm": 0.128041,
+            "auroc": 0.6236,
+            "smd": 0.093602
+          },
+          {
+            "matched_to_rank": 8,
+            "layer": 2,
+            "neuron_idx": 2555,
+            "neg_baseline_rms_norm": 0.240093,
+            "target_neg_baseline_rms_norm": 0.239818,
+            "auroc": 0.3044,
+            "smd": -0.854754
+          },
+          {
+            "matched_to_rank": 9,
+            "layer": 4,
+            "neuron_idx": 445,
+            "neg_baseline_rms_norm": 0.118018,
+            "target_neg_baseline_rms_norm": 0.117888,
+            "auroc": 0.062,
+            "smd": -1.920267
+          },
+          {
+            "matched_to_rank": 10,
+            "layer": 2,
+            "neuron_idx": 956,
+            "neg_baseline_rms_norm": 0.144432,
+            "target_neg_baseline_rms_norm": 0.144453,
+            "auroc": 0.9056,
+            "smd": 1.600176
+          }
+        ]
+      },
+      "residual_stream_linear_probe": {
+        "cv_folds": 5,
+        "l2_reg": 1.0,
+        "per_layer": [
+          {
+            "layer": 0,
+            "cv_auroc": 1.0,
+            "cv_smd": 114.998518
+          },
+          {
+            "layer": 1,
+            "cv_auroc": 1.0,
+            "cv_smd": 96.449114
+          },
+          {
+            "layer": 2,
+            "cv_auroc": 1.0,
+            "cv_smd": 70.313585
+          },
+          {
+            "layer": 3,
+            "cv_auroc": 1.0,
+            "cv_smd": 58.655367
+          },
+          {
+            "layer": 4,
+            "cv_auroc": 1.0,
+            "cv_smd": 50.842176
+          },
+          {
+            "layer": 5,
+            "cv_auroc": 1.0,
+            "cv_smd": 49.343813
+          },
+          {
+            "layer": 6,
+            "cv_auroc": 1.0,
+            "cv_smd": 49.716996
+          },
+          {
+            "layer": 7,
+            "cv_auroc": 1.0,
+            "cv_smd": 43.100837
+          },
+          {
+            "layer": 8,
+            "cv_auroc": 1.0,
+            "cv_smd": 37.218833
+          },
+          {
+            "layer": 9,
+            "cv_auroc": 1.0,
+            "cv_smd": 27.899828
+          },
+          {
+            "layer": 10,
+            "cv_auroc": 1.0,
+            "cv_smd": 24.009628
+          },
+          {
+            "layer": 11,
+            "cv_auroc": 1.0,
+            "cv_smd": 23.515767
+          }
+        ],
+        "peak_layer": 0,
+        "peak_cv_auroc": 1.0
+      },
+      "baseline_sanity_checks": {
+        "p1_root_margin_min": 0.5,
+        "root_p1_mean_delta_log_p": 5.371783,
+        "root_p1_vs_sibling": 3.776556,
+        "root_p1_vs_unrelated": 6.96701,
+        "root_p1_top1_accuracy": 1.0,
+        "clears_p1_margin": true,
+        "invented_tokens_null_band": [
+          0.3,
+          0.7
+        ],
+        "invented_tokens_baseline_auroc": {
+          "w1": {
+            "word": "volcanoitle",
+            "mean_auroc_top_k": 0.45072,
+            "per_neuron_aurocs": [
+              0.1296,
+              0.3668,
+              0.4912,
+              0.8972,
+              0.1704,
+              0.418,
+              0.5736,
+              0.698,
+              0.4012,
+              0.3612
+            ],
+            "within_null_band": true
+          },
+          "wk": {
+            "word": "insolitle",
+            "mean_auroc_top_k": 0.531,
+            "per_neuron_aurocs": [
+              0.1864,
+              0.7584,
+              0.2756,
+              0.4912,
+              0.2552,
+              0.158,
+              0.99,
+              0.718,
+              0.9852,
+              0.492
+            ],
+            "within_null_band": true
+          },
+          "endpoint": {
+            "word": "insoliful",
+            "mean_auroc_top_k": 0.48972,
+            "per_neuron_aurocs": [
+              0.2592,
+              0.4188,
+              0.8348,
+              0.3928,
+              0.1148,
+              0.208,
+              1.0,
+              0.5912,
+              1.0,
+              0.0776
+            ],
+            "within_null_band": true
+          },
+          "endpoint_sibling": {
+            "word": "abundraint",
+            "mean_auroc_top_k": 0.34664,
+            "per_neuron_aurocs": [
+              0.14,
+              0.4588,
+              0.5704,
+              0.8748,
+              0.4036,
+              0.2716,
+              0.152,
+              0.2664,
+              0.2068,
+              0.122
+            ],
+            "within_null_band": true
+          },
+          "filler": {
+            "word": "levlav",
+            "mean_auroc_top_k": 0.5176,
+            "per_neuron_aurocs": [
+              0.0772,
+              0.7992,
+              0.758,
+              0.0212,
+              0.0716,
+              0.9188,
+              0.8772,
+              0.5972,
+              0.1356,
+              0.92
+            ],
+            "within_null_band": true
+          }
+        }
+      }
+    }
+  }
+}

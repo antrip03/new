@@ -1,0 +1,830 @@
+{
+  "pythia_160m_v3_1": {
+    "chains_path": "artifacts\\v3_1_pythia160m_disjoint\\chains_pilot.json",
+    "n_chains": 18,
+    "subword_disjointness": {
+      "pass": false,
+      "n_cross_chain_collisions": 0,
+      "n_within_chain_collisions": 6,
+      "n_external_collisions": 0,
+      "cross_chain_collisions": [],
+      "within_chain_collisions": [
+        {
+          "chain_id": "chain_09_volcano",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            2005
+          ]
+        },
+        {
+          "chain_id": "chain_10_microscope",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            23479
+          ]
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            19138
+          ]
+        },
+        {
+          "chain_id": "chain_12_diamond",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            20253
+          ]
+        },
+        {
+          "chain_id": "chain_13_train",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            10555
+          ]
+        },
+        {
+          "chain_id": "chain_14_sword",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            10593
+          ]
+        }
+      ],
+      "external_collisions": []
+    },
+    "lexical_edit_and_stem": {
+      "pass": false,
+      "min_norm_lev_threshold": 0.5,
+      "max_shared_substr_threshold": 2,
+      "n_lev_violations": 3,
+      "n_stem_violations": 15,
+      "lev_violations": [
+        {
+          "chain_id": "chain_03_castle",
+          "family": "taxonomic",
+          "role": "endpoint_sibling",
+          "nonce": "måste",
+          "ref": "castle",
+          "norm_lev": 0.3333
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "unveiterr",
+          "ref": "conduiterr",
+          "norm_lev": 0.4
+        },
+        {
+          "chain_id": "chain_14_sword",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "sprawunct",
+          "ref": "impatunct",
+          "norm_lev": 0.4444
+        }
+      ],
+      "stem_violations": [
+        {
+          "chain_id": "chain_03_castle",
+          "family": "taxonomic",
+          "role": "endpoint_sibling",
+          "nonce": "måste",
+          "ref": "castle",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_09_volcano",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "chondigma",
+          "ref": "bicyigma",
+          "lcs": 4
+        },
+        {
+          "chain_id": "chain_10_microscope",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "alcohisure",
+          "ref": "umbreisure",
+          "lcs": 5
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "family": "spelling",
+          "role": "w1",
+          "nonce": "coffeeiterr",
+          "ref": "granite",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "unveiterr",
+          "ref": "granite",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "unveiterr",
+          "ref": "conduiterr",
+          "lcs": 5
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "family": "spelling",
+          "role": "wk_sibling",
+          "nonce": "conduiterr",
+          "ref": "granite",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_12_diamond",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "handcasket",
+          "ref": "symptasket",
+          "lcs": 5
+        },
+        {
+          "chain_id": "chain_13_train",
+          "family": "spelling",
+          "role": "w1",
+          "nonce": "trainograp",
+          "ref": "track",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_13_train",
+          "family": "spelling",
+          "role": "w1",
+          "nonce": "trainograp",
+          "ref": "rail",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_13_train",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "scrutograp",
+          "ref": "typhograp",
+          "lcs": 5
+        },
+        {
+          "chain_id": "chain_14_sword",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "sprawunct",
+          "ref": "impatunct",
+          "lcs": 4
+        },
+        {
+          "chain_id": "chain_15_lantern",
+          "family": "context",
+          "role": "endpoint",
+          "nonce": "soldor",
+          "ref": "dormeb",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_16_anchor",
+          "family": "context",
+          "role": "endpoint",
+          "nonce": "cultivynom",
+          "ref": "polynomuez",
+          "lcs": 4
+        },
+        {
+          "chain_id": "chain_18_forest",
+          "family": "context",
+          "role": "wk_sibling",
+          "nonce": "oscillatio",
+          "ref": "slate",
+          "lcs": 3
+        }
+      ],
+      "per_chain_ep_max_edit_sim": {
+        "chain_01_violin": 0.4,
+        "chain_02_compass": 0.2,
+        "chain_03_castle": 0.4,
+        "chain_04_hammer": 0.4,
+        "chain_05_eagle": 0.2,
+        "chain_06_rocket": 0.1667,
+        "chain_07_mirror": 0.3333,
+        "chain_08_bread": 0.1667,
+        "chain_09_volcano": 0.2222,
+        "chain_10_microscope": 0.2,
+        "chain_11_coffee": 0.2222,
+        "chain_12_diamond": 0.3,
+        "chain_13_train": 0.4444,
+        "chain_14_sword": 0.2222,
+        "chain_15_lantern": 0.3333,
+        "chain_16_anchor": 0.2,
+        "chain_17_desert": 0.3,
+        "chain_18_forest": 0.3
+      }
+    },
+    "step0_embeddings_and_regression": {
+      "embedding_check": {
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "null_mean": 0.0027,
+        "null_std": 0.0432,
+        "null_95_interval": [
+          -0.0766,
+          0.0869
+        ],
+        "ep_root_mean_cos": 0.0018,
+        "ep_root_max_abs_z": 1.4,
+        "ep_root_within_95_null": "18/18",
+        "ep_q1_mean_cos": 0.0059,
+        "ep_q1_within_95_null": "18/18",
+        "per_chain": {
+          "chain_01_violin": {
+            "cos_ep_root": 0.0245,
+            "z_ep_root": 0.5,
+            "cos_ep_q1": 0.0458,
+            "z_ep_q1": 1.0
+          },
+          "chain_02_compass": {
+            "cos_ep_root": -0.0447,
+            "z_ep_root": -1.1,
+            "cos_ep_q1": -0.0477,
+            "z_ep_q1": -1.17
+          },
+          "chain_03_castle": {
+            "cos_ep_root": -0.0327,
+            "z_ep_root": -0.82,
+            "cos_ep_q1": -0.0048,
+            "z_ep_q1": -0.17
+          },
+          "chain_04_hammer": {
+            "cos_ep_root": 0.0138,
+            "z_ep_root": 0.26,
+            "cos_ep_q1": 0.0456,
+            "z_ep_q1": 0.99
+          },
+          "chain_05_eagle": {
+            "cos_ep_root": 0.0092,
+            "z_ep_root": 0.15,
+            "cos_ep_q1": 0.0379,
+            "z_ep_q1": 0.82
+          },
+          "chain_06_rocket": {
+            "cos_ep_root": 0.0193,
+            "z_ep_root": 0.39,
+            "cos_ep_q1": -0.0001,
+            "z_ep_q1": -0.07
+          },
+          "chain_07_mirror": {
+            "cos_ep_root": 0.005,
+            "z_ep_root": 0.05,
+            "cos_ep_q1": -0.0506,
+            "z_ep_q1": -1.23
+          },
+          "chain_08_bread": {
+            "cos_ep_root": 0.0182,
+            "z_ep_root": 0.36,
+            "cos_ep_q1": 0.0182,
+            "z_ep_q1": 0.36
+          },
+          "chain_09_volcano": {
+            "cos_ep_root": 0.021,
+            "z_ep_root": 0.42,
+            "cos_ep_q1": 0.0248,
+            "z_ep_q1": 0.51
+          },
+          "chain_10_microscope": {
+            "cos_ep_root": 0.0049,
+            "z_ep_root": 0.05,
+            "cos_ep_q1": 0.002,
+            "z_ep_q1": -0.02
+          },
+          "chain_11_coffee": {
+            "cos_ep_root": -0.0411,
+            "z_ep_root": -1.01,
+            "cos_ep_q1": 0.0703,
+            "z_ep_q1": 1.56
+          },
+          "chain_12_diamond": {
+            "cos_ep_root": 0.0566,
+            "z_ep_root": 1.25,
+            "cos_ep_q1": 0.0129,
+            "z_ep_q1": 0.24
+          },
+          "chain_13_train": {
+            "cos_ep_root": -0.0576,
+            "z_ep_root": -1.4,
+            "cos_ep_q1": -0.0309,
+            "z_ep_q1": -0.78
+          },
+          "chain_14_sword": {
+            "cos_ep_root": -0.0224,
+            "z_ep_root": -0.58,
+            "cos_ep_q1": -0.0677,
+            "z_ep_q1": -1.63
+          },
+          "chain_15_lantern": {
+            "cos_ep_root": -0.0374,
+            "z_ep_root": -0.93,
+            "cos_ep_q1": 0.0426,
+            "z_ep_q1": 0.92
+          },
+          "chain_16_anchor": {
+            "cos_ep_root": 0.011,
+            "z_ep_root": 0.19,
+            "cos_ep_q1": -0.0141,
+            "z_ep_q1": -0.39
+          },
+          "chain_17_desert": {
+            "cos_ep_root": 0.0388,
+            "z_ep_root": 0.84,
+            "cos_ep_q1": 0.0386,
+            "z_ep_q1": 0.83
+          },
+          "chain_18_forest": {
+            "cos_ep_root": 0.0466,
+            "z_ep_root": 1.02,
+            "cos_ep_q1": -0.0174,
+            "z_ep_q1": -0.47
+          }
+        }
+      },
+      "step0_priors": {
+        "q1_ep_step0_mean": 0.0389,
+        "q1_ep_step0_std": 1.6583,
+        "p1_ep_step0_mean": 0.4124,
+        "p1_ep_step0_std": 0.9733
+      },
+      "sanity_regressions": {
+        "edit_sim_vs_Q1_FC_MK": {
+          "n": 18,
+          "r": 0.0571,
+          "slope": 0.2259,
+          "r2": 0.0033,
+          "perm_p": 0.823435
+        },
+        "edit_sim_vs_P1_FC_MK": {
+          "n": 18,
+          "r": -0.0751,
+          "slope": -0.3222,
+          "r2": 0.0056,
+          "perm_p": 0.803239
+        },
+        "edit_sim_vs_AUROC_FC_MK": {
+          "n": 18,
+          "r": -0.1227,
+          "slope": -0.1807,
+          "r2": 0.0151,
+          "perm_p": 0.621076
+        },
+        "step0_cos_vs_Q1_FC_MK": {
+          "n": 18,
+          "r": 0.0511,
+          "slope": 0.545,
+          "r2": 0.0026,
+          "perm_p": 0.844231
+        },
+        "step0_cos_vs_P1_FC_MK": {
+          "n": 18,
+          "r": -0.0967,
+          "slope": -1.1188,
+          "r2": 0.0093,
+          "perm_p": 0.713057
+        },
+        "step0_cos_vs_AUROC_FC_MK": {
+          "n": 18,
+          "r": -0.2615,
+          "slope": -1.0392,
+          "r2": 0.0684,
+          "perm_p": 0.294941
+        }
+      }
+    }
+  },
+  "smollm2_360m_v4_1": {
+    "chains_path": "artifacts\\v4_1_smollm2_disjoint\\chains_pilot.json",
+    "n_chains": 18,
+    "subword_disjointness": {
+      "pass": false,
+      "n_cross_chain_collisions": 0,
+      "n_within_chain_collisions": 6,
+      "n_external_collisions": 0,
+      "cross_chain_collisions": [],
+      "within_chain_collisions": [
+        {
+          "chain_id": "chain_09_volcano",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            24797
+          ]
+        },
+        {
+          "chain_id": "chain_10_microscope",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            17796
+          ]
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            25372
+          ]
+        },
+        {
+          "chain_id": "chain_12_diamond",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            27666
+          ]
+        },
+        {
+          "chain_id": "chain_13_train",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            11003
+          ]
+        },
+        {
+          "chain_id": "chain_14_sword",
+          "role_a": "wk",
+          "role_b": "wk_sibling",
+          "shared_ids": [
+            33515
+          ]
+        }
+      ],
+      "external_collisions": []
+    },
+    "lexical_edit_and_stem": {
+      "pass": false,
+      "min_norm_lev_threshold": 0.5,
+      "max_shared_substr_threshold": 2,
+      "n_lev_violations": 3,
+      "n_stem_violations": 15,
+      "lev_violations": [
+        {
+          "chain_id": "chain_09_volcano",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "synteming",
+          "ref": "fracteming",
+          "norm_lev": 0.4
+        },
+        {
+          "chain_id": "chain_12_diamond",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "unintffiti",
+          "ref": "peptffiti",
+          "norm_lev": 0.4
+        },
+        {
+          "chain_id": "chain_14_sword",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "coincxtap",
+          "ref": "mismxtap",
+          "norm_lev": 0.4444
+        }
+      ],
+      "stem_violations": [
+        {
+          "chain_id": "chain_08_bread",
+          "family": "taxonomic",
+          "role": "w1",
+          "nonce": "invertezzi",
+          "ref": "clover",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_09_volcano",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "synteming",
+          "ref": "fracteming",
+          "lcs": 6
+        },
+        {
+          "chain_id": "chain_10_microscope",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "bicyixty",
+          "ref": "derogixty",
+          "lcs": 4
+        },
+        {
+          "chain_id": "chain_10_microscope",
+          "family": "spelling",
+          "role": "filler",
+          "nonce": "avocupiter",
+          "ref": "granite",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "liquageal",
+          "ref": "quartz",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_11_coffee",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "liquageal",
+          "ref": "fatigageal",
+          "lcs": 5
+        },
+        {
+          "chain_id": "chain_12_diamond",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "unintffiti",
+          "ref": "peptffiti",
+          "lcs": 6
+        },
+        {
+          "chain_id": "chain_13_train",
+          "family": "spelling",
+          "role": "w1",
+          "nonce": "trainocate",
+          "ref": "track",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_13_train",
+          "family": "spelling",
+          "role": "w1",
+          "nonce": "trainocate",
+          "ref": "rail",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_13_train",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "parabocate",
+          "ref": "monogocate",
+          "lcs": 5
+        },
+        {
+          "chain_id": "chain_14_sword",
+          "family": "spelling",
+          "role": "wk",
+          "nonce": "coincxtap",
+          "ref": "mismxtap",
+          "lcs": 4
+        },
+        {
+          "chain_id": "chain_14_sword",
+          "family": "spelling",
+          "role": "endpoint",
+          "nonce": "coincucket",
+          "ref": "nickel",
+          "lcs": 3
+        },
+        {
+          "chain_id": "chain_15_lantern",
+          "family": "context",
+          "role": "endpoint_sibling",
+          "nonce": "antenolesc",
+          "ref": "lantern",
+          "lcs": 4
+        },
+        {
+          "chain_id": "chain_15_lantern",
+          "family": "context",
+          "role": "filler",
+          "nonce": "dystlantic",
+          "ref": "lantern",
+          "lcs": 4
+        },
+        {
+          "chain_id": "chain_17_desert",
+          "family": "context",
+          "role": "w1",
+          "nonce": "biomarkaxy",
+          "ref": "marble",
+          "lcs": 3
+        }
+      ],
+      "per_chain_ep_max_edit_sim": {
+        "chain_01_violin": 0.1667,
+        "chain_02_compass": 0.1667,
+        "chain_03_castle": 0.1667,
+        "chain_04_hammer": 0.5,
+        "chain_05_eagle": 0.1667,
+        "chain_06_rocket": 0.3333,
+        "chain_07_mirror": 0.2222,
+        "chain_08_bread": 0.2,
+        "chain_09_volcano": 0.125,
+        "chain_10_microscope": 0.2,
+        "chain_11_coffee": 0.2222,
+        "chain_12_diamond": 0.3333,
+        "chain_13_train": 0.3,
+        "chain_14_sword": 0.4,
+        "chain_15_lantern": 0.3,
+        "chain_16_anchor": 0.2,
+        "chain_17_desert": 0.1,
+        "chain_18_forest": 0.1
+      }
+    },
+    "step0_embeddings_and_regression": {
+      "embedding_check": {
+        "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+        "revision": "step-1280000",
+        "null_mean": 0.0805,
+        "null_std": 0.0463,
+        "null_95_interval": [
+          -0.0074,
+          0.1739
+        ],
+        "ep_root_mean_cos": 0.0758,
+        "ep_root_max_abs_z": 1.93,
+        "ep_root_within_95_null": "17/18",
+        "ep_q1_mean_cos": 0.1212,
+        "ep_q1_within_95_null": "16/18",
+        "per_chain": {
+          "chain_01_violin": {
+            "cos_ep_root": 0.0871,
+            "z_ep_root": 0.14,
+            "cos_ep_q1": 0.0894,
+            "z_ep_q1": 0.19
+          },
+          "chain_02_compass": {
+            "cos_ep_root": 0.1066,
+            "z_ep_root": 0.56,
+            "cos_ep_q1": 0.1233,
+            "z_ep_q1": 0.93
+          },
+          "chain_03_castle": {
+            "cos_ep_root": 0.1007,
+            "z_ep_root": 0.44,
+            "cos_ep_q1": 0.1439,
+            "z_ep_q1": 1.37
+          },
+          "chain_04_hammer": {
+            "cos_ep_root": -0.0024,
+            "z_ep_root": -1.79,
+            "cos_ep_q1": 0.0609,
+            "z_ep_q1": -0.42
+          },
+          "chain_05_eagle": {
+            "cos_ep_root": 0.1221,
+            "z_ep_root": 0.9,
+            "cos_ep_q1": 0.0755,
+            "z_ep_q1": -0.11
+          },
+          "chain_06_rocket": {
+            "cos_ep_root": 0.0688,
+            "z_ep_root": -0.25,
+            "cos_ep_q1": 0.132,
+            "z_ep_q1": 1.11
+          },
+          "chain_07_mirror": {
+            "cos_ep_root": -0.0091,
+            "z_ep_root": -1.93,
+            "cos_ep_q1": 0.1445,
+            "z_ep_q1": 1.38
+          },
+          "chain_08_bread": {
+            "cos_ep_root": 0.0594,
+            "z_ep_root": -0.46,
+            "cos_ep_q1": 0.1567,
+            "z_ep_q1": 1.65
+          },
+          "chain_09_volcano": {
+            "cos_ep_root": 0.0914,
+            "z_ep_root": 0.24,
+            "cos_ep_q1": 0.1547,
+            "z_ep_q1": 1.6
+          },
+          "chain_10_microscope": {
+            "cos_ep_root": 0.1304,
+            "z_ep_root": 1.08,
+            "cos_ep_q1": 0.1823,
+            "z_ep_q1": 2.2
+          },
+          "chain_11_coffee": {
+            "cos_ep_root": 0.1026,
+            "z_ep_root": 0.48,
+            "cos_ep_q1": 0.2089,
+            "z_ep_q1": 2.78
+          },
+          "chain_12_diamond": {
+            "cos_ep_root": 0.0603,
+            "z_ep_root": -0.44,
+            "cos_ep_q1": 0.1482,
+            "z_ep_q1": 1.46
+          },
+          "chain_13_train": {
+            "cos_ep_root": 0.0058,
+            "z_ep_root": -1.61,
+            "cos_ep_q1": 0.0608,
+            "z_ep_q1": -0.42
+          },
+          "chain_14_sword": {
+            "cos_ep_root": 0.0998,
+            "z_ep_root": 0.42,
+            "cos_ep_q1": 0.0717,
+            "z_ep_q1": -0.19
+          },
+          "chain_15_lantern": {
+            "cos_ep_root": 0.1623,
+            "z_ep_root": 1.77,
+            "cos_ep_q1": 0.0968,
+            "z_ep_q1": 0.35
+          },
+          "chain_16_anchor": {
+            "cos_ep_root": 0.0563,
+            "z_ep_root": -0.52,
+            "cos_ep_q1": 0.0948,
+            "z_ep_q1": 0.31
+          },
+          "chain_17_desert": {
+            "cos_ep_root": 0.0588,
+            "z_ep_root": -0.47,
+            "cos_ep_q1": 0.0997,
+            "z_ep_q1": 0.42
+          },
+          "chain_18_forest": {
+            "cos_ep_root": 0.0638,
+            "z_ep_root": -0.36,
+            "cos_ep_q1": 0.1368,
+            "z_ep_q1": 1.22
+          }
+        }
+      },
+      "step0_priors": {
+        "q1_ep_step0_mean": 0.0604,
+        "q1_ep_step0_std": 0.954,
+        "p1_ep_step0_mean": 0.56,
+        "p1_ep_step0_std": 0.8355
+      },
+      "sanity_regressions": {
+        "edit_sim_vs_Q1_FC_MK": {
+          "n": 18,
+          "r": -0.0838,
+          "slope": -0.3772,
+          "r2": 0.007,
+          "perm_p": 0.739452
+        },
+        "edit_sim_vs_P1_FC_MK": {
+          "n": 18,
+          "r": -0.1671,
+          "slope": -0.4428,
+          "r2": 0.0279,
+          "perm_p": 0.510498
+        },
+        "edit_sim_vs_AUROC_FC_MK": {
+          "n": 18,
+          "r": -0.1395,
+          "slope": -0.1073,
+          "r2": 0.0195,
+          "perm_p": 0.580084
+        },
+        "step0_cos_vs_Q1_FC_MK": {
+          "n": 18,
+          "r": 0.1201,
+          "slope": 1.2725,
+          "r2": 0.0144,
+          "perm_p": 0.625875
+        },
+        "step0_cos_vs_P1_FC_MK": {
+          "n": 18,
+          "r": -0.0083,
+          "slope": -0.0515,
+          "r2": 0.0001,
+          "perm_p": 0.976605
+        },
+        "step0_cos_vs_AUROC_FC_MK": {
+          "n": 18,
+          "r": 0.036,
+          "slope": 0.0651,
+          "r2": 0.0013,
+          "perm_p": 0.888422
+        }
+      }
+    }
+  }
+}

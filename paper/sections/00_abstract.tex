@@ -1,0 +1,8 @@
+Individual MLP neurons in language models often respond to seemingly unrelated concepts.
+One explanation is recursive generalization, where a neuron selective for a root concept acquires selectivity for a distant endpoint through intermediate bridge concepts during training.
+Prior language model evidence remains observational and relies on subjective LLM judges, leaving open whether intermediate bridges causally drive polysemantic growth, whether recruited neurons mediate downstream behaviour, and which weights execute multi-hop attachment.
+We answer these questions by pairing a multi-seed PolyPythias baseline with controlled four-condition continued pretraining across three scales (Pythia-160M, SmolLM2-360M, SmolLM2-1.7B) and two MLP architectures (GELU, SwiGLU).
+Using 18 zero-collision three-hop chains and judge-free neural and behavioural metrics, we intervene on intermediate bridges and apply convergent post-training and training-time interventions.
+First, intermediate bridges causally drive endpoint recruitment and three-hop inheritance, scaling monotonically from 160M to 1.7B while swapping the bridge diverts root neurons onto a sibling endpoint at 1.7B ($p = 0.0078$).
+Second, zero-ablation, matched-negative mean-ablation, activation patching, and steering establish necessity and sufficiency alongside a clean double dissociation between pre-existing root property circuits ($P_1$) and newly trained fact circuits ($Q_1$).
+Third, five-way weight swaps and bit-exact training-time gradient gating converge on a split mechanism: Hop-1 attachment is MLP-dominated across all scales, whereas multi-hop transfer requires upstream co-adaptation routed through token embeddings for single-token concepts and self-attention for two-token concepts.

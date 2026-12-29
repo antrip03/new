@@ -1,0 +1,138 @@
+\section{Experimental Run Ledger and Reproducibility Metadata}
+\label{app:ledger}
+
+Across the full project, we executed 67 of our 68 authorized cloud training runs (covering Stage 1 through Stage 4C), preceded by 14 Stage 0 pilot and calibration runs, plus 1 zero-cost Kaggle $2\times$ T4 observational baseline (Experiment 1 on PolyPythias) and 2 dedicated Modal A10G post-training mechanistic interpretability sweeps (Track 2 Level 7).
+All training runs use full-parameter optimization in \texttt{bf16} with \texttt{fp32} master weights, AdamW ($\beta_1 = 0.9$, $\beta_2 = 0.95$, weight decay $0.1$, gradient clipping $1.0$), sequence length 512, effective batch size 16,384 tokens per step, cosine decay to 10\% of peak learning rate, and 5\% linear warmup.
+Every main-stage run converged cleanly with zero validation drift flags ($\max \Delta\text{base\_val\_loss} < 0.15$).
+Table~\ref{tab:app_run_ledger} summarizes all experimental stages, hyperparameters, and convergence metrics, and Table~\ref{tab:app_l8_budget} reports the exact bit-exact gated parameter counts for Level 8 gradient gating.
+
+\begin{table*}[ht]
+\centering
+\caption{Summary ledger of all experimental stages across Modal (A10G and A100-80GB) and Kaggle ($2\times$ T4). Every main-stage run (Stages 1 through 4C) completed with zero base validation drift flags against the $+0.15$ tolerance.}
+\label{tab:app_run_ledger}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Stage & Model (HF Revision) & Corpus & Runs & Seeds & Peak LR & Mix & Steps & Final \texttt{chain\_loss} & Max $\Delta\text{val}$ (Drift) \\
+\midrule
+Stage 0 Smoke & Pythia-160M (\texttt{step64000}) & V1 Pilot (5) & 1 & 42 & $3.0\times 10^{-4}$ & 3\% & 50 & 1.144 & $+0.3804$ (Flagged) \\
+Stage 0 Mix Sweep & Pythia-160M (\texttt{step64000}) & V1 Pilot (5) & 3 & 42 & $6.0\times 10^{-5}$ & 1/3/5\% & 1,000 & 0.458--2.153 & $+0.0034$ to $+0.0354$ (0/3) \\
+Stage 0 Pilot ($4\times 2$) & Pythia-160M (\texttt{step64000}) & V1 Pilot (5) & 8 & 42 & $6.0\times 10^{-5}$ & 3\% & 1,000 & 0.222--0.625 & $+0.0044$ to $+0.0256$ (0/8) \\
+Stage 0 V2 Check & Pythia-160M (\texttt{step64000}) & V2 Pilot (5) & 2 & 42 & $6.0\times 10^{-5}$ & 3\% & 2,000 & 0.188--0.369 & $+0.0203$ to $+0.0211$ (0/2) \\
+\midrule
+Stage 1 Main & Pythia-160M (\texttt{step64000}) & V3 Main (18) & 16 & 42, 137, 2025 & $6.0\times 10^{-5}$ & 5\% & 2,000 & 0.417--0.638 & $+0.0145$ to $+0.0390$ (0/16) \\
+Stage 2 Smoke & SmolLM2-360M (\texttt{step-1280000}) & V4 Latin (18) & 2 & 42 & $4.0\times 10^{-5}$ & 6\% & 50 & 7.041 & $+0.0000$ (0/1 valid) \\
+Stage 2 Main & SmolLM2-360M (\texttt{step-1280000}) & V4 Latin (18) & 12 & 42, 137 & $4.0\times 10^{-5}$ & 6\% & 2,500 & 0.255--0.437 & $+0.0000$ (0/12) \\
+Stage 3A Disjoint & SmolLM2-360M (\texttt{step-1280000}) & V4.1 Disjoint (18) & 4 & 42, 137 & $4.0\times 10^{-5}$ & 6\% & 2,500 & 0.374--0.435 & $+0.0000$ (0/4) \\
+Stage 3B Level 8 & Pythia-160M (\texttt{step64000}) & V3.1 Disjoint (18) & 8 & 42, 137 & $6.0\times 10^{-5}$ & 5\% & 2,000 & 0.400--0.421 & $+0.0692$ to $+0.1087$ (0/8) \\
+Stage 3B Level 8 & SmolLM2-360M (\texttt{step-1280000}) & V4.1 Disjoint (18) & 4 & 42 & $4.0\times 10^{-5}$ & 6\% & 2,500 & 0.431--0.471 & $+0.0000$ (0/4) \\
+Stage 4A Disjoint & SmolLM2-360M (\texttt{step-1280000}) & V4.1 Disjoint (18) & 4 & 42, 137 & $4.0\times 10^{-5}$ & 6\% & 2,500 & 0.410--0.435 & $+0.0000$ (0/4) \\
+Stage 4A Disjoint & Pythia-160M (\texttt{step64000}) & V3.1 Disjoint (18) & 6 & 42, 137 & $6.0\times 10^{-5}$ & 5\% & 2,000 & 0.323--0.420 & $+0.1071$ to $+0.1127$ (0/6) \\
+Stage 4B Up. Split & Pythia-160M (\texttt{step64000}) & V3.1 Disjoint (18) & 4 & 42, 137 & $6.0\times 10^{-5}$ & 5\% & 2,000 & 0.401--0.418 & $+0.0689$ to $+0.1054$ (0/4) \\
+Stage 4B Up. Split & SmolLM2-360M (\texttt{step-1280000}) & V4.1 Disjoint (18) & 2 & 42 & $4.0\times 10^{-5}$ & 6\% & 2,500 & 0.451--0.456 & $+0.0000$ (0/2) \\
+Stage 4C Smoke & SmolLM2-1.7B (\texttt{step-2500000}) & V4.1 Disjoint (18) & 1 & 42 & $2.0\times 10^{-5}$ & 6\% & 50 & 5.083 & $+0.0014$ (0/1) \\
+Stage 4C Scaling & SmolLM2-1.7B (\texttt{step-2500000}) & V4.1 Disjoint (18) & 4 & 42 & $2.0\times 10^{-5}$ & 6\% & 2,000 & 0.359--0.426 & $+0.0079$ to $+0.0090$ (0/4) \\
+\midrule
+Track 1 Exp 1 & Pythia-160M + 3 PolyPythias & Natural (16) & 1 job & 4 seeds & N/A & N/A & 9 ckpts & N/A & Observational (\$0 Kaggle) \\
+Track 2 Level 7 & Pythia-160M \& SmolLM2-360M & V3.1 / V4.1 (18) & 2 jobs & 42, 137 & N/A & N/A & Eval-only & N/A & Post-training sweep \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[ht]
+\centering
+\caption{Exact Level 8 training-time gradient gating neuron and parameter budgets computed at $k=20$ across all 18 chains. Every gated run passed bit-exact zero-drift verification comparing final checkpoint weights to step 0.}
+\label{tab:app_l8_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Model (Layers) & Total MLP Neurons & \texttt{gate\_root\_neurons} (\% / Params) & \texttt{gate\_ctrl\_neurons} (\% / Params) & Zero-Drift Check \\
+\midrule
+Pythia-160M (V3.1, 12L) & 36,864 & 324 (0.88\% / 497,988) & 358 (0.97\% / 550,246) & PASS (12/12 runs) \\
+SmolLM2-360M (V4.1, 32L) & 81,920 & 348 (0.42\% / 1,002,240) & 360 (0.44\% / 1,036,800) & PASS (6/6 runs) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Corpus Hygiene and Diagnostic Audit Trail}
+\label{app:hygiene}
+
+During development across Versions V1 through V4.1, systematic diagnostic audits exposed five methodological pitfalls that we eliminated before locking the unified V3.1 and V4.1 evaluation protocols.
+
+\paragraph{1. Learning-Rate Shock and Checkpoint Fidelity.}
+Our initial 50-step smoke test on Pythia-160M at peak learning rate $3.0\times 10^{-4}$ caused base validation loss to spike by $+0.3804$ (exceeding our $+0.15$ drift limit).
+Lowering peak learning rate to $6.0\times 10^{-5}$ with 100-step linear warmup kept $\max \Delta\text{base\_val\_loss} \le +0.0354$ across the 1\%, 3\%, and 5\% mix sweep.
+Auditing MLP-only checkpoint patching on the 3\% mix run further revealed up to $0.3316$ absolute AUROC divergence relative to full \texttt{bf16} checkpoints (on \texttt{chain\_01\_violin} $w_1$, $0.3284$ MLP-only versus $0.6600$ full \texttt{bf16}), motivating dense full \texttt{bf16} checkpointing in all subsequent stages.
+
+\paragraph{2. English Derivational Suffixes in Spelling Chains.}
+In Stage 0 V1, the \texttt{volcano} spelling endpoint (\texttt{insoliful}) exhibited unexpected Hop-3 selectivity rises in \mk{} ($+0.265$) and \uf{} ($+0.383$).
+Subword decomposition traced this drift entirely to the productive English suffix \texttt{-iful} (where neutral control \texttt{leviful} reached $0.943$ AUROC in \mk{} via neuron \texttt{L6:N2490}), whereas the true bridge stem \texttt{insol} rose selectively only in \fc{} ($0.639$ versus $0.432$ in \mk{}).
+Adding a 25-suffix English derivational blocklist (\texttt{able, cial, ful, hood, ible, iful, ify, ing, ise, ism, ist, ity, ive, ize, less, ment, ness, ous, raint, ship, sion, tial, tion, ward, wise}) and dual-position (\texttt{subword1} plus \texttt{final}) scoring eliminated suffix drift completely.
+
+\paragraph{3. Shared Domain-Neutral \qone{} Predicate Parity.}
+In Stage 0 V2, matching \qone{} distractor frequencies with neutral filler sentences eliminated unigram drift, yet semantically aligned predicates (such as ``signature shade of'') still induced residual \mk{} drift when paired with color words.
+Switching in V3 to a single domain-neutral predicate template shared identically across all \qone{} target tags and frequency-matched distractors pushed \mk{} endpoint \qone{} drift cleanly to zero ($-0.004$ in Stage 1).
+
+\paragraph{4. Non-Latin Script Collisions.}
+In Stage 1 (V3), rare single-token vocabulary slots included 28 Greek and Cyrillic subwords (such as Greek $\delta\iota\alpha$ for \texttt{chain\_07\_mirror}), which produced a $-0.599$ \qone{} outlier in \mk{} due to pretraining cross-script associations.
+Enforcing strict Latin-only slot filtering in V3.1 and V4.1 eliminated all 28 non-Latin slots (0 non-Latin tokens).
+
+\paragraph{5. Global Cross-Chain Subword Disjointness.}
+In Stage 2 (V4 on SmolLM2-360M), generating two-token $T_2$ nonces independently per chain allowed 43 cross-chain subword collisions across the 18 chains (for instance, \texttt{chain\_04\_hammer}'s endpoint \texttt{lumgar} shared subwords with 6 other chains), dragging V4 taxonomic \qone{} \fc{} minus \mk{} negative ($-0.402$) via cross-chain interference while spelling chains with 0 collisions achieved $+0.434$.
+Enforcing global cross-chain subword disjointness in V3.1 and V4.1 reduced collisions from 43 to 0 and immediately flipped SmolLM2-360M taxonomic \qone{} \fc{} minus \mk{} positive ($+0.068$ vs.\ \mk{} and $+0.254$ vs.\ \uf{}).
+All 41 automated tests in our \texttt{pytest} suite enforce these invariants on every corpus build.
+
+\section{Experiment 1: PolyPythias Observational Baseline Details}
+\label{app:exp1}
+
+Table~\ref{tab:exp1_polypythias} reports the full step-143k selectivity hierarchy, onset Kendall's $\tau$ ordering, and decoupled cross-seed correlation matrix for Experiment 1.
+Table~\ref{tab:app_exp1_chains} lists all 16 natural developmental chains tracked across steps 1k, 2k, 4k, 8k, 16k, 32k, 64k, 96k, and 143k on \texttt{EleutherAI/pythia-160m}, \texttt{EleutherAI/pythia-160m-weight-seed1-corrected}, \texttt{EleutherAI/pythia-160m-data-seed1}, and \texttt{EleutherAI/pythia-160m-seed1}.
+
+\input{tables/tab4_exp1_polypythias}
+
+\begin{table*}[ht]
+\centering
+\caption{The 16 natural developmental chains evaluated in Experiment 1 (PolyPythias observational baseline), split evenly into 8 morphological and 8 taxonomic four-stage progressions.}
+\label{tab:app_exp1_chains}
+\begin{tabular}{llllll}
+\toprule
+Chain ID & Family & Root ($r$) & Hop 1 ($w_1$) & Hop 2 ($w_k$) & Hop 3 ($e$) \\
+\midrule
+\texttt{morph\_01\_bio} & Morphological & \texttt{bio} & \texttt{biology} & \texttt{biologist} & \texttt{microscope} \\
+\texttt{morph\_02\_geo} & Morphological & \texttt{geo} & \texttt{geology} & \texttt{geologist} & \texttt{volcano} \\
+\texttt{morph\_03\_auto} & Morphological & \texttt{auto} & \texttt{automobile} & \texttt{automotive} & \texttt{highway} \\
+\texttt{morph\_04\_micro} & Morphological & \texttt{micro} & \texttt{microchip} & \texttt{microprocessor} & \texttt{computer} \\
+\texttt{morph\_05\_hydro} & Morphological & \texttt{hydro} & \texttt{hydrogen} & \texttt{hydroelectric} & \texttt{turbine} \\
+\texttt{morph\_06\_tele} & Morphological & \texttt{tele} & \texttt{telescope} & \texttt{telemetry} & \texttt{satellite} \\
+\texttt{morph\_07\_photo} & Morphological & \texttt{photo} & \texttt{photograph} & \texttt{photographer} & \texttt{gallery} \\
+\texttt{morph\_08\_neuro} & Morphological & \texttt{neuro} & \texttt{neuron} & \texttt{neurology} & \texttt{cortex} \\
+\midrule
+\texttt{tax\_01\_music} & Taxonomic & \texttt{music} & \texttt{violin} & \texttt{orchestra} & \texttt{symphony} \\
+\texttt{tax\_02\_ocean} & Taxonomic & \texttt{water} & \texttt{ocean} & \texttt{glacier} & \texttt{iceberg} \\
+\texttt{tax\_03\_space} & Taxonomic & \texttt{star} & \texttt{planet} & \texttt{galaxy} & \texttt{supernova} \\
+\texttt{tax\_04\_fire} & Taxonomic & \texttt{fire} & \texttt{flame} & \texttt{furnace} & \texttt{blacksmith} \\
+\texttt{tax\_05\_tree} & Taxonomic & \texttt{tree} & \texttt{forest} & \texttt{timber} & \texttt{sawmill} \\
+\texttt{tax\_06\_book} & Taxonomic & \texttt{book} & \texttt{library} & \texttt{archive} & \texttt{manuscript} \\
+\texttt{tax\_07\_king} & Taxonomic & \texttt{king} & \texttt{castle} & \texttt{fortress} & \texttt{catapult} \\
+\texttt{tax\_08\_ship} & Taxonomic & \texttt{ship} & \texttt{harbor} & \texttt{anchor} & \texttt{lighthouse} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{RQ2: Detailed Level 7 Necessity and Sufficiency Breakdown}
+\label{app:rq2}
+
+Table~\ref{tab:rq2_level7} summarizes the $k = 10$ necessity (zero-ablation and matched-negative mean-ablation) and sufficiency (activation patching and directional steering) results across all three model scales on taxonomic chains.
+Across all scales, necessity scales monotonically with $k \in \{1, 5, 10, 20\}$: on SmolLM2-360M V4.1 taxonomic chains, \texttt{q1\_pure\_attr} mean-ablation deepens smoothly from $-0.0969$ at $k = 1$ to $-0.2283$ at $k = 5$, $-0.3876$ at $k = 10$, and $-0.4586$ at $k = 20$, while \pone{} stays untouched ($+0.0082$ to $+0.0246$).
+Similarly, directional steering of \texttt{p1\_pretrain} inside \mk{} on SmolLM2-360M scales monotonically across $\alpha \in \{0.5, 1.0, 2.0\}$ from $+0.6339$ to $+1.2276$ to $+2.2229$ on \pone{} and from $+0.2265$ to $+0.4550$ to $+0.8110$ on \qone{} across all 18 chains.
+
+\input{tables/tab2_rq2_level7}
+
+\section{RQ3: Detailed Component Swaps and Level 8 Gradient Gating}
+\label{app:rq3}
+
+Table~\ref{tab:rq3_mechanism} presents the complete numerical breakdown behind Figure~\ref{fig:rq3_mechanism}, pairing the post-training five-way $S_1$ component weight swaps across Pythia-160M, SmolLM2-360M, and SmolLM2-1.7B with all six bit-exact Level 8 training-time gradient gating modes on Pythia-160M (2 seeds) and SmolLM2-360M (seed 42).
+
+\input{tables/tab3_rq3_mechanism}

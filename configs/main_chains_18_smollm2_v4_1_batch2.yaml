@@ -1,0 +1,724 @@
+seed: 2027
+model_id: HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints
+revision: step-1280000
+model_slug: smollm2-360m
+vocab_audit_path: artifacts/vocab_audit_smollm2-360m_disjoint.json
+output_dir: artifacts/v4_1_smollm2_batch2
+shared_q1_predicate: true
+slot_selection:
+  exclude_cognates: true
+  latin_only: true
+  cognate_similarity_threshold: 0.78
+  cognate_languages:
+  - es
+  - pt
+  - fr
+  - de
+  allow_t2_fallback: true
+  force_t2_for_semantic: true
+  enforce_global_subword_disjointness: true
+  enforce_lexical_hygiene: true
+  exclude_external_chains_paths:
+  - artifacts/v4_1_smollm2_disjoint/chains_pilot.json
+exposure:
+  schedule: E1
+  hop_ratios:
+  - 4
+  - 2
+  - 1
+  base_unit_docs: 10
+  co_occurring_passages_per_chain: 10
+  synthetic_fact_docs_per_chain: 18
+  close_swap_overlap_fraction: 0.0
+  token_parity_tolerance: 0.01
+eval:
+  m1_positives_per_hop: 50
+  m1_matched_negatives_per_hop: 50
+  p1_templates_per_property: 6
+  q1_templates_per_chain: 6
+  matched_negative_controls:
+  - drawer
+  - pitcher
+  - towel
+  - sponge
+  - cushion
+  - tray
+  - bench
+  - stool
+  - vase
+  - bowl
+chains:
+- chain_id: b2_01_trumpet
+  link_family: taxonomic
+  root: trumpet
+  root_properties:
+  - property: brass
+    sibling_distractor: drum
+    unrelated_distractor: bread
+  - property: horn
+    sibling_distractor: piano
+    unrelated_distractor: apple
+  - property: jazz
+    sibling_distractor: flute
+    unrelated_distractor: glass
+  synthetic_fact:
+    property_token: mint
+    distractor_tokens:
+    - coral
+    - crystal
+    fact_predicate: archive registry code mint
+  scrub_blacklist:
+  - trumpet
+  - trumpets
+  - brass
+  - horn
+  - horns
+  - jazz
+  - music
+  - musical
+  - band
+  - orchestra
+  - valve
+  - valves
+  - blow
+  - play
+  - sound
+  - bugle
+  - trombone
+  - drum
+  - piano
+  - flute
+  - mint
+- chain_id: b2_02_bridge
+  link_family: taxonomic
+  root: bridge
+  root_properties:
+  - property: river
+    sibling_distractor: tunnel
+    unrelated_distractor: paper
+  - property: arch
+    sibling_distractor: wall
+    unrelated_distractor: clock
+  - property: road
+    sibling_distractor: fence
+    unrelated_distractor: sugar
+  synthetic_fact:
+    property_token: coral
+    distractor_tokens:
+    - crystal
+    - hazel
+    fact_predicate: archive registry code coral
+  scrub_blacklist:
+  - bridge
+  - bridges
+  - river
+  - rivers
+  - arch
+  - arches
+  - road
+  - roads
+  - span
+  - crossing
+  - cross
+  - cable
+  - pillar
+  - steel
+  - overpass
+  - viaduct
+  - tunnel
+  - wall
+  - fence
+  - coral
+- chain_id: b2_03_island
+  link_family: taxonomic
+  root: island
+  root_properties:
+  - property: ocean
+    sibling_distractor: lake
+    unrelated_distractor: cloud
+  - property: beach
+    sibling_distractor: hill
+    unrelated_distractor: brick
+  - property: palm
+    sibling_distractor: forest
+    unrelated_distractor: pencil
+  synthetic_fact:
+    property_token: crystal
+    distractor_tokens:
+    - hazel
+    - ivory
+    fact_predicate: archive registry code crystal
+  scrub_blacklist:
+  - island
+  - islands
+  - ocean
+  - sea
+  - beach
+  - beaches
+  - coast
+  - shore
+  - palm
+  - tropical
+  - water
+  - wave
+  - surf
+  - reef
+  - atoll
+  - lake
+  - hill
+  - forest
+  - crystal
+- chain_id: b2_04_candle
+  link_family: taxonomic
+  root: candle
+  root_properties:
+  - property: wax
+    sibling_distractor: lamp
+    unrelated_distractor: butter
+  - property: flame
+    sibling_distractor: bulb
+    unrelated_distractor: salt
+  - property: wick
+    sibling_distractor: match
+    unrelated_distractor: coin
+  synthetic_fact:
+    property_token: hazel
+    distractor_tokens:
+    - ivory
+    - plum
+    fact_predicate: archive registry code hazel
+  scrub_blacklist:
+  - candle
+  - candles
+  - wax
+  - flame
+  - flames
+  - wick
+  - fire
+  - burn
+  - burning
+  - glow
+  - light
+  - melt
+  - tallow
+  - lamp
+  - bulb
+  - match
+  - hazel
+- chain_id: b2_05_bicycle
+  link_family: taxonomic
+  root: bicycle
+  root_properties:
+  - property: wheel
+    sibling_distractor: boat
+    unrelated_distractor: rope
+  - property: pedal
+    sibling_distractor: train
+    unrelated_distractor: chalk
+  - property: chain
+    sibling_distractor: bus
+    unrelated_distractor: soap
+  synthetic_fact:
+    property_token: ivory
+    distractor_tokens:
+    - plum
+    - pearl
+    fact_predicate: archive registry code ivory
+  scrub_blacklist:
+  - bicycle
+  - bicycles
+  - bike
+  - bikes
+  - wheel
+  - wheels
+  - pedal
+  - pedals
+  - chain
+  - handlebar
+  - tire
+  - ride
+  - riding
+  - cyclist
+  - cycle
+  - boat
+  - train
+  - bus
+  - ivory
+- chain_id: b2_06_glacier
+  link_family: taxonomic
+  root: glacier
+  root_properties:
+  - property: ice
+    sibling_distractor: sand
+    unrelated_distractor: fork
+  - property: snow
+    sibling_distractor: rain
+    unrelated_distractor: plate
+  - property: peak
+    sibling_distractor: mud
+    unrelated_distractor: shoe
+  synthetic_fact:
+    property_token: plum
+    distractor_tokens:
+    - pearl
+    - saffron
+    fact_predicate: archive registry code plum
+  scrub_blacklist:
+  - glacier
+  - glaciers
+  - ice
+  - icy
+  - snow
+  - peak
+  - cold
+  - frozen
+  - freeze
+  - frost
+  - arctic
+  - alpine
+  - mountain
+  - melt
+  - sand
+  - rain
+  - mud
+  - plum
+- chain_id: b2_07_helmet
+  link_family: taxonomic
+  root: helmet
+  root_properties:
+  - property: head
+    sibling_distractor: boot
+    unrelated_distractor: shirt
+  - property: shield
+    sibling_distractor: glove
+    unrelated_distractor: ring
+  - property: lock
+    sibling_distractor: coat
+    unrelated_distractor: paint
+  synthetic_fact:
+    property_token: pearl
+    distractor_tokens:
+    - saffron
+    - fern
+    fact_predicate: archive registry code pearl
+  scrub_blacklist:
+  - helmet
+  - helmets
+  - head
+  - shield
+  - lock
+  - strap
+  - visor
+  - skull
+  - armor
+  - crash
+  - safety
+  - protect
+  - gear
+  - boot
+  - glove
+  - coat
+  - pearl
+- chain_id: b2_08_barrel
+  link_family: taxonomic
+  root: barrel
+  root_properties:
+  - property: oak
+    sibling_distractor: bottle
+    unrelated_distractor: ink
+  - property: wine
+    sibling_distractor: jar
+    unrelated_distractor: glue
+  - property: hoop
+    sibling_distractor: box
+    unrelated_distractor: wire
+  synthetic_fact:
+    property_token: saffron
+    distractor_tokens:
+    - fern
+    - birch
+    fact_predicate: archive registry code saffron
+  scrub_blacklist:
+  - barrel
+  - barrels
+  - cask
+  - keg
+  - oak
+  - wood
+  - wine
+  - beer
+  - whiskey
+  - hoop
+  - stave
+  - cooper
+  - drum
+  - bottle
+  - jar
+  - box
+  - saffron
+- chain_id: b2_09_camera
+  link_family: spelling
+  root: camera
+  root_properties:
+  - property: lens
+    sibling_distractor: radio
+    unrelated_distractor: pipe
+  - property: photo
+    sibling_distractor: phone
+    unrelated_distractor: tape
+  - property: flash
+    sibling_distractor: watch
+    unrelated_distractor: nail
+  synthetic_fact:
+    property_token: fern
+    distractor_tokens:
+    - birch
+    - spruce
+    fact_predicate: archive registry code fern
+  scrub_blacklist:
+  - camera
+  - cameras
+  - lens
+  - lenses
+  - photo
+  - photos
+  - photograph
+  - picture
+  - flash
+  - shutter
+  - focus
+  - film
+  - tripod
+  - zoom
+  - radio
+  - phone
+  - watch
+  - fern
+- chain_id: b2_10_kitchen
+  link_family: spelling
+  root: kitchen
+  root_properties:
+  - property: stove
+    sibling_distractor: garage
+    unrelated_distractor: bolt
+  - property: oven
+    sibling_distractor: office
+    unrelated_distractor: key
+  - property: pan
+    sibling_distractor: porch
+    unrelated_distractor: rope
+  synthetic_fact:
+    property_token: birch
+    distractor_tokens:
+    - spruce
+    - elm
+    fact_predicate: archive registry code birch
+  scrub_blacklist:
+  - kitchen
+  - kitchens
+  - stove
+  - oven
+  - pan
+  - pans
+  - cook
+  - cooking
+  - chef
+  - meal
+  - food
+  - sink
+  - counter
+  - garage
+  - office
+  - porch
+  - birch
+- chain_id: b2_11_blanket
+  link_family: spelling
+  root: blanket
+  root_properties:
+  - property: warm
+    sibling_distractor: chair
+    unrelated_distractor: coin
+  - property: wool
+    sibling_distractor: stool
+    unrelated_distractor: chalk
+  - property: bed
+    sibling_distractor: lamp
+    unrelated_distractor: soap
+  synthetic_fact:
+    property_token: spruce
+    distractor_tokens:
+    - elm
+    - silk
+    fact_predicate: archive registry code spruce
+  scrub_blacklist:
+  - blanket
+  - blankets
+  - warm
+  - warmth
+  - wool
+  - bed
+  - sleep
+  - quilt
+  - sheet
+  - cover
+  - soft
+  - cozy
+  - fleece
+  - chair
+  - lamp
+  - spruce
+- chain_id: b2_12_tractor
+  link_family: spelling
+  root: tractor
+  root_properties:
+  - property: farm
+    sibling_distractor: car
+    unrelated_distractor: fork
+  - property: plow
+    sibling_distractor: plane
+    unrelated_distractor: plate
+  - property: field
+    sibling_distractor: ship
+    unrelated_distractor: shoe
+  synthetic_fact:
+    property_token: elm
+    distractor_tokens:
+    - silk
+    - cotton
+    fact_predicate: archive registry code elm
+  scrub_blacklist:
+  - tractor
+  - tractors
+  - farm
+  - farmer
+  - plow
+  - field
+  - fields
+  - crop
+  - harvest
+  - barn
+  - soil
+  - engine
+  - tire
+  - car
+  - plane
+  - ship
+  - elm
+- chain_id: b2_13_pyramid
+  link_family: spelling
+  root: pyramid
+  root_properties:
+  - property: stone
+    sibling_distractor: bridge
+    unrelated_distractor: shirt
+  - property: sand
+    sibling_distractor: tower
+    unrelated_distractor: ring
+  - property: tomb
+    sibling_distractor: barn
+    unrelated_distractor: paint
+  synthetic_fact:
+    property_token: silk
+    distractor_tokens:
+    - cotton
+    - zinc
+    fact_predicate: archive registry code silk
+  scrub_blacklist:
+  - pyramid
+  - pyramids
+  - stone
+  - sand
+  - tomb
+  - egypt
+  - pharaoh
+  - ancient
+  - triangle
+  - monument
+  - desert
+  - block
+  - bridge
+  - tower
+  - barn
+  - silk
+- chain_id: b2_14_feather
+  link_family: spelling
+  root: feather
+  root_properties:
+  - property: bird
+    sibling_distractor: fish
+    unrelated_distractor: ink
+  - property: wing
+    sibling_distractor: bear
+    unrelated_distractor: glue
+  - property: light
+    sibling_distractor: rock
+    unrelated_distractor: wire
+  synthetic_fact:
+    property_token: cotton
+    distractor_tokens:
+    - zinc
+    - clay
+    fact_predicate: archive registry code cotton
+  scrub_blacklist:
+  - feather
+  - feathers
+  - bird
+  - birds
+  - wing
+  - wings
+  - light
+  - fly
+  - flight
+  - quill
+  - plume
+  - down
+  - nest
+  - fish
+  - bear
+  - rock
+  - cotton
+- chain_id: b2_15_garden
+  link_family: context
+  root: garden
+  root_properties:
+  - property: flower
+    sibling_distractor: room
+    unrelated_distractor: pipe
+  - property: soil
+    sibling_distractor: porch
+    unrelated_distractor: tape
+  - property: seed
+    sibling_distractor: road
+    unrelated_distractor: nail
+  synthetic_fact:
+    property_token: zinc
+    distractor_tokens:
+    - clay
+    - moss
+    fact_predicate: archive registry code zinc
+  scrub_blacklist:
+  - garden
+  - gardens
+  - flower
+  - flowers
+  - soil
+  - seed
+  - seeds
+  - plant
+  - plants
+  - lawn
+  - hedge
+  - bloom
+  - yard
+  - room
+  - porch
+  - road
+  - zinc
+- chain_id: b2_16_harbor
+  link_family: context
+  root: harbor
+  root_properties:
+  - property: ship
+    sibling_distractor: car
+    unrelated_distractor: bolt
+  - property: dock
+    sibling_distractor: train
+    unrelated_distractor: key
+  - property: wave
+    sibling_distractor: road
+    unrelated_distractor: bread
+  synthetic_fact:
+    property_token: clay
+    distractor_tokens:
+    - moss
+    - sage
+    fact_predicate: archive registry code clay
+  scrub_blacklist:
+  - harbor
+  - harbors
+  - ship
+  - ships
+  - dock
+  - docks
+  - pier
+  - port
+  - boat
+  - wave
+  - sea
+  - bay
+  - anchor
+  - car
+  - train
+  - road
+  - clay
+- chain_id: b2_17_market
+  link_family: context
+  root: market
+  root_properties:
+  - property: shop
+    sibling_distractor: house
+    unrelated_distractor: apple
+  - property: price
+    sibling_distractor: school
+    unrelated_distractor: glass
+  - property: stall
+    sibling_distractor: park
+    unrelated_distractor: paper
+  synthetic_fact:
+    property_token: moss
+    distractor_tokens:
+    - sage
+    - mint
+    fact_predicate: archive registry code moss
+  scrub_blacklist:
+  - market
+  - markets
+  - shop
+  - price
+  - stall
+  - vendor
+  - buyer
+  - trade
+  - sell
+  - buy
+  - goods
+  - bazaar
+  - house
+  - school
+  - park
+  - moss
+- chain_id: b2_18_museum
+  link_family: context
+  root: museum
+  root_properties:
+  - property: art
+    sibling_distractor: school
+    unrelated_distractor: clock
+  - property: hall
+    sibling_distractor: church
+    unrelated_distractor: sugar
+  - property: statue
+    sibling_distractor: house
+    unrelated_distractor: cloud
+  synthetic_fact:
+    property_token: sage
+    distractor_tokens:
+    - mint
+    - coral
+    fact_predicate: archive registry code sage
+  scrub_blacklist:
+  - museum
+  - museums
+  - art
+  - hall
+  - statue
+  - gallery
+  - exhibit
+  - curator
+  - relic
+  - painting
+  - sculpture
+  - school
+  - church
+  - house
+  - sage

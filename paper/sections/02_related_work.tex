@@ -1,0 +1,27 @@
+\section{Related Work}
+\label{sec:related}
+
+The tension between capacity-driven superposition and history-driven recursive generalization connects four lines of research.
+
+\paragraph{Polysemanticity, Superposition, and Feature Absorption.}
+Feed-forward layers operate as key-value memories \citep{geva2021transformer} in which single neurons fire on multiple unrelated features \citep{elhage2022toy}.
+Superposition attributes this overlap to capacity pressure packing sparse features onto shared dimensions, while sparse autoencoder studies document feature absorption of specific instances into broader category directions \citep{chanin2025absorption}.
+Both theories examine static end-of-training geometry.
+We test a complementary developmental mechanism in which training history chains concepts onto shared MLP circuits while model capacity is held strictly constant.
+
+\paragraph{Developmental Interpretability and Neuron Lineages.}
+Checkpoint analyses have revealed phase transitions such as induction heads \citep{olsson2022context} and neuron lineages in vision models \citep{cammarata2026recursive}.
+Open pretraining suites like Pythia \citep{biderman2023pythia} and PolyPythias \citep{vanderwal2025polypythias} enable tracking across training steps, initializations, and data orders, and recent work applies automated LLM descriptions to trace language model neurons across checkpoints \citep{gao2026neuron}.
+Observational trajectories, however, cannot prove causal mediation by intermediate concepts, and LLM judges add prompt-dependent noise.
+We replace judge labels with scale-free statistical selectivity (\mplus{}) and directly intervene on intermediate concepts.
+
+\paragraph{Multi-Hop Composition and Separate Documents.}
+Work on latent multi-hop reasoning \citep{yang2024large}, the reversal curse \citep{berglund2024reversal}, and the two-hop curse \citep{balesni2024twohop} shows that autoregressive models struggle to compose facts across disjoint training documents.
+These studies evaluate end-to-end accuracy without localizing internal MLP circuits.
+We turn this paradigm into a four-condition causal design comparing a primary separate-document arm against a co-occurring passage contrast to isolate true parametric internalization.
+
+\paragraph{Causal Mechanistic Interventions.}
+Mechanistic interpretability uses causal mediation \citep{vig2020investigating}, activation patching \citep{meng2022locating,wang2023interpretability}, and circuit discovery \citep{conmy2023towards} to test component roles.
+Post-training zero-ablation can push activations off-manifold, and converged-checkpoint interventions cannot separate weight adaptation from upstream representation drift.
+We therefore pair zero-ablation with matched-negative mean-ablation, test sufficiency via patching and steering, and combine post-training weight swaps with bit-exact training-time gradient gating.
+These safeguards define the methodology presented next.
