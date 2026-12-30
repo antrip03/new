@@ -5,7 +5,7 @@
 ## Project Goal
 - **Target Venue:** **ICML 2027** submission (*Recursive Generalization* — mechanistic analysis of 3-hop recursive generalization `root -> w1 -> ... -> wk -> endpoint` in LLM MLP neurons across Pythia GELU and SmolLM2 SwiGLU, comparing four causal conditions: `full_chain`, `masked`, `close_swap`, `unrelated_filler`).
 - **Abstract Deadline:** **January 14, 2027**.
-- **Reference Docs:** Always inspect `SPEC.md`, `artifacts/MASTER_EXPERIMENTAL_DOSSIER.md`, `results/icml_rev_v1/PHASE1_EXECUTION_REPORT.md`, and `results/icml_rev_v1/phase1_summary.json` before modifying experiments or analysis scripts.
+- **Reference Docs:** Always inspect `SPEC.md`, `artifacts/MASTER_EXPERIMENTAL_DOSSIER.md`, `results/icml_rev_v1/PHASE1_EXECUTION_REPORT.md`, `results/icml_rev_v1/phase1_summary.json`, and `results/icml_rev_v1/phase2/spawned_jobs.json` before modifying experiments or launching jobs.
 
 ## Completed Work (DO NOT Re-Run or Overwrite)
 - **Stage 1–4C Baselines & Backups:**
@@ -13,59 +13,36 @@
 - **Phase 0 (\$0 Local/CPU) & Phase 1 (~\$14.80):**
   - Points **1, 2, 10, 11, 18, 30, 31, 32** complete (see `results/icml_rev_v1/PHASE1_EXECUTION_REPORT.md` & `results/icml_rev_v1/phase1_summary.json`).
   - Within-family SwiGLU scaling ladder (`SmolLM2-135M -> 360M -> 1.7B`) complete (seed 42).
-  - Phase 1.5 / Phase 2 corpora already generated, verified, and committed:
-    - Batch 2 (`artifacts/v4_1_smollm2_batch2/`, 18 brand-new chains, 0 cross-batch collisions).
-    - `direct_1hop` & `shuffled_assoc` shards in `artifacts/v3_1_pythia160m_disjoint/corpus_pilot/separate/` and `artifacts/v4_1_smollm2_disjoint/corpus_pilot/separate/`.
-    - Pure-T1 vs. Pure-T2 taxonomic corpora in `artifacts/icml_rev_v1_5/pythia_pure_t1/` and `artifacts/icml_rev_v1_5/pythia_pure_t2/` (plus configs `configs/v15_*`).
-- **Phase 1.5 Completed Runs (on `guneesh0601` bridge account / `rg-pilot-vol`):**
-  - **Job 1 (`results/icml_rev_v1/phase1_5/job1_t1_t2/`):** **12/12 COMPLETE** (`Pythia-160M` pure-T1 & pure-T2 × `unblocked` / `gate_embed_only` / `gate_attn_only` × seeds `42, 137`; all 12 `*_eval_summary.json` in repo; checkpoints & `metrics.jsonl` on `rg-pilot-vol`).
-  - **Job 2 (`Pythia-160M` V3.1 `seed 2025`):** **4/4 trained to step 2000** on `rg-pilot-vol` (`full_chain` eval complete & in repo; `masked`, `close_swap`, `unrelated_filler` await T4 `--action eval` only).
+  - All Phase 1.5 / Phase 2 corpora generated, verified, and committed (`v3_1_*`, `v4_1_*`, `v4_1_smollm2_batch2`, `direct_1hop`, `shuffled_assoc`, `co_occurring`, `pythia_pure_t1`, `pythia_pure_t2`).
+- **Phase 1.5 Completed in Git (DO NOT Re-Run):**
+  - **Job 1 (`results/icml_rev_v1/phase1_5/job1_t1_t2/`):** **12/12 COMPLETE** (`Pythia-160M` pure-T1 & pure-T2 × `unblocked` / `gate_embed_only` / `gate_attn_only` × seeds `42, 137`).
+  - **Job 2A (`results/icml_rev_v1/phase1_5/job2_parity_l8/`):** `Pythia-160M` V3.1 `seed 2025` **`full_chain`, `masked`, `close_swap`** are **DONE IN GIT** (`eval_summary.json` + `metrics.jsonl`). Only `unrelated_filler` needs eval/run on `guneesh-g`.
   - **Stage 3A `SmolLM2-360M` V4.1 `unblocked` `seed 137`:** Already complete in `artifacts/v4_1_smollm2_disjoint/results/` (do NOT re-run `unblocked` for Level 8 `seed 137`).
 
-## Budget & Account Guardrails (STRICT)
-- **Active Account (\$30 Bridge Modal Account — workspace `guneesh0601`, volume `rg-pilot-vol`):**
-  - **Hard spend cap: ≤ \$27.00 total** (keep ~\$3.00 buffer) — reserved for **Phase 1.5 ONLY**.
-  - As of 2026-12-30, `\$8.71` in Ephemeral Apps credits has been spent (Volumes free via Free Storage), leaving **\$18.29 remaining** under the \$27.00 cap (`\$21.29` raw credits left).
-  - Always check `modal billing summary` before launching new batches.
-  - **ALWAYS use `modal run --detach`** so Modal jobs survive client/VM disconnects.
-- **Teammate Account (\$200 Modal Account):**
-  - Reserved for **Phase 2** (`scripts/run_phase2_teammate.sh` and any overflow `SmolLM2-1.7B` runs). **DO NOT launch Phase 2 jobs on the \$30 bridge account.**
-- **Versioning & Persistence:**
-  - Never overwrite existing checkpoints or results; write all new outputs under versioned folders (`results/icml_rev_v1/phase1_5/...`).
-  - Commit and push results to GitHub after every completed job.
-- **Dry-Run & Cost Gate:**
-  - Always dry-run any new/modified training or evaluation script locally (`pytest` + tiny 2-layer dummy `GPTNeoXConfig` CPU dry run) AND print exact estimated GPU cost before launching any Modal job.
-  - Only launch cloud runs (`modal run --detach` / `kaggle kernels push`) when the user explicitly approves/requests a run.
-- **Secret Hygiene (NEVER VIOLATE):**
-  - `secrets.sh` MUST remain gitignored and untracked.
-  - NEVER print, echo, log, or write any secret values (`MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, `HF_TOKEN`, `WANDB_API_KEY`, `KAGGLE_API_TOKEN`, or contents of `secrets.sh`) into stdout, logs, configs, or repository files.
+## Active Compute Account & Hardened Execution Protocol (STRICT)
+- **Active Account (\$200+ Modal Account — workspace `guneesh-g`, user `anshultrip002`):**
+  - Starting compute credits used at Phase 2 kickoff (2026-12-30): `\$2.41` (Volumes free via Free Storage).
+  - **Hard Safety Stop:** Keep **≥ \$20–\$25 buffer** under the `\$200+` account ceiling (check `modal billing summary` after EVERY wave before launching Wave N+1).
+  - **Deployed Persistent App:** `rg-phase2` (`src/rg/phase2_modal.py`), persistent Volume v2: **`rg-phase2-vol`**, persistent Modal Secret: **`rg-phase2-secrets`** (`HF_TOKEN`, `WANDB_API_KEY`).
+  - Legacy `$30` bridge account (`guneesh0601`, `\$16.14` spent) is retired — do NOT switch back to it.
+- **Zero-Disruption Protocol (NEVER VIOLATE):**
+  1. **`modal deploy` + `.spawn()` ONLY:** NEVER use `modal run`, `modal run --detach`, `local_entrypoint` + `.remote()`, or long-blocking `.get()` loops. Launch all jobs via `scripts/phase2_orchestrator.py` and record every `call_id` immediately in `results/icml_rev_v1/phase2/spawned_jobs.json`, then commit + push.
+  2. **Explicit Timeouts & Zero Silent Retries:** A10G/T4 functions use `timeout=14400`, A100-80GB functions use `timeout=28800`, all functions use `startup_timeout=900, retries=0`.
+  3. **Atomic `_DONE.json` & Strict Zero-Resume Policy:** Never resume from partial weight-only checkpoints (to avoid AdamW optimizer moment resets). Every run skips if `_DONE.json` exists, wipes any partial directory without `_DONE.json` before starting at step 0, and writes `_DONE.json` atomically only after BOTH training and evaluation succeed + `volume.commit()`.
+  4. **Concurrency & Rate-Limit Guardrails:** Max **6 concurrent A10G** or **4 concurrent A100-80GB** containers, staggered **12 seconds** between `.spawn()` calls; all HF models pre-cached onto `/vol/hf_cache` and loaded offline-first (`local_files_only=True`).
+  5. **Dry-Run & Secret Hygiene:** Always pass `pytest` before modifying/deploying Modal code. NEVER print, echo, log, or commit secret values (`MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, `HF_TOKEN`, `WANDB_API_KEY`, `KAGGLE_API_TOKEN`, `secrets.sh`).
 
-## Current Phase 1.5 Queue (Points 6A/7/27, 12A, 37A, 5B-partial)
-1. **Job 1 (`results/icml_rev_v1/phase1_5/job1_t1_t2/`):** `Pythia-160M` pure-T1 vs. pure-T2 gating (`unblocked` / `gate_embed_only` / `gate_attn_only`, seeds `42, 137`) — **DONE (12/12)**.
-2. **Job 2 (`results/icml_rev_v1/phase1_5/job2_parity_l8/`):**
-   - `Pythia-160M` V3.1 `seed 2025` (FC/MK/CS/UF): 4/4 trained; **3 T4 evals remaining** (`masked`, `close_swap`, `unrelated_filler`).
-   - `SmolLM2-360M` V4.1 `seed 2025` (FC/MK/CS/UF): **4 full 2,500-step A10G runs + T4 evals remaining** (previous non-detached runs died at steps 850–900).
-   - `SmolLM2-360M` V4.1 Level 8 gradient gating `seed 137` (`gate_root_neurons`, `gate_ctrl_neurons`, `gate_embed_only`, `gate_attn_only`, `gate_upstream`): **5 full 2,500-step A10G runs + T4 evals remaining** (previous non-detached runs died at steps 300–425; `unblocked` `seed 137` already complete in Stage 3A).
-3. **Job 3 (`results/icml_rev_v1/phase1_5/job3_baselines/`):** `direct_1hop` & `shuffled_assoc` on `SmolLM2-360M` V4.1 (4 runs) and `SmolLM2-1.7B` V4.1 (4 runs), seeds `42, 137` — **0/8 started** (Note: 1.7B runs likely exceed the \$27 bridge cap and should be coordinated with Phase 2 \$200 account unless prioritized).
-4. **Job 4 (if under cap):** `SmolLM2-1.7B` V4.1 Level 7B activation patching & directional steering (`seed 42`) — **0/1 started** (Note: `s42` 1.7B checkpoints are NOT on `guneesh0601`'s `rg-pilot-vol`; running on the bridge account requires retraining `FC+MK` `s42` first, or deferring to Phase 2 \$200 account).
+## Phase 2 Wave Queue (`scripts/phase2_orchestrator.py`)
+- **Wave 1 (Remaining Phase 1.5, 14 A10G runs, ~\$18.84):** `Pythia-160M s2025 unrelated_filler`, `SmolLM2-360M s2025` (4 conds), `SmolLM2-360M Level 8 s137` (5 gated modes), `SmolLM2-360M direct_1hop` & `shuffled_assoc` (`s42, s137`).
+- **Wave 2 (`SmolLM2-1.7B` Core Block, 14 A100 train+eval + 2 A100 Level 7A/7B/7C, ~\$40.10):** `s137, s2025` (4 conds), `s137` (`incoming_cut`, `outgoing_cut`), Job 3B (`direct_1hop`, `shuffled_assoc` `s42, s137`), Level 7A+7B+7C on `s137` & `s2025`.
+- **Wave 3 (`Pythia` GELU Scaling Ladder, 2 screens + 8×410M A10G + 8×1.4B A100 + 4×L7, ~\$28.15):** `Pythia-410M` & `Pythia-1.4B` @ `step64000` (4 conds × `s42, s137` + Level 7A/7C + Page's L across `160M -> 410M -> 1.4B`).
+- **Wave 4 (Batch 2 Replication +18 Chains, 2 screens + 8×360M A10G + 8×1.7B A100, ~\$33.51):** `SmolLM2-360M` & `SmolLM2-1.7B` (`s42, s137`).
+- **Wave 5 (Matched `co_occurring` Suite, 8×160M + 8×360M + 8×1.7B, ~\$36.40):** `s42, s137` across all 4 conditions.
+- **Wave 6 (Conditional Stretch — ONLY if ≥ \$30 remains after Wave 5):** `allenai/OLMo-2-0425-1B` (4 conds × `s42, s137` + Level 7A/7C).
 
 ## Hard Scientific Guardrails (NEVER VIOLATE)
-1. **NO LoRA / PEFT / Layer Freezing (`R3` is banned):** Continued pretraining MUST be full-parameter bf16 (`R1`). Never freeze non-MLP layers or inject adapters.
-2. **NO Embedding Matrix Resizing (`T3` is banned):** Do NOT call `tokenizer.add_tokens` or `model.resize_token_embeddings`. Use existing unused/ultra-rare 1-token vocab slots for semantic/taxonomic chains and length-controlled multi-token nonce strings for spelling chains (`T1`).
-3. **NO LLM-as-a-Judge (`M3`) or Raw Activation Thresholds (`M2`):** All selectivity and behavioural metrics must be fully automated, scale-free, and judge-free (`M1+` and `P1`).
+1. **NO LoRA / PEFT / Layer Freezing (`R3` is banned):** Continued pretraining MUST be full-parameter bf16 (`R1`).
+2. **NO Embedding Matrix Resizing (`T3` is banned):** Do NOT call `tokenizer.add_tokens` or `model.resize_token_embeddings`.
+3. **NO LLM-as-a-Judge (`M3`) or Raw Activation Thresholds (`M2`):** All selectivity and behavioural metrics must be fully automated, scale-free, and judge-free (`M1+`, `P1`, `Q1`).
 4. **NO SAEs/Crosscoders as Primary Unit (`N3`):** Primary tracked units are raw MLP neurons selected via AUROC + causal attribution (`N1`).
-5. **Strict Parity & Zero-Leakage Invariants:**
-   - All 4 conditions MUST have matched total token budgets (within ±1%) and identical `endpoint` exposure counts.
-   - In the **Separate Documents** arm (`D1`), two non-adjacent hops (e.g., `root` and `endpoint`) MUST NEVER co-occur in the same training document.
-   - All target real-root property words and direct category giveaways MUST be scrubbed from `endpoint` training sentences (`Q1`).
-   - All evaluation/probe templates MUST be strictly disjoint from training templates.
-
-## Repo Layout & Engineering Standards
-- `src/rg/` — core Python package (`tokenizer_audit.py`, `chain_gen.py`, `corpus_builder.py`, `neuron_screen.py`, `metrics.py`, `probes.py`, `train_core.py`, `train_modal.py`, `level7_full_sweep.py`, `stats_suite.py`).
-- `configs/` — YAML/JSON experiment configs (no hardcoded hyperparameters in scripts).
-- `tests/` — `pytest` unit and invariant tests (token parity, zero-leakage scrubbing, 1-token round-trip, metric sanity on planted signals).
-- `scripts/` — compilation, hygiene, mediation, and launch helper scripts (`run_phase2_teammate.sh`, `compile_phase1_report.py`, `compile_master_dossier.py`).
-- `results/icml_rev_v1/` — versioned ICML 2027 revision reports, backups, and `phase1_5/` outputs.
-- `notebooks/` — standalone Kaggle 2x T4 evaluation scripts/notebooks.
-- Always use fixed random seeds, deterministic data generation, and log experiment configs + metrics to JSONL and/or Weights & Biases (`wandb`).
-- Always present an implementation plan and wait for approval before modifying pipeline code or launching new GPU jobs.
+5. **Strict Parity & Zero-Leakage Invariants:** Matched token budgets (±1%), identical `endpoint` exposure counts, zero non-adjacent hop co-occurrence in `separate` (`D1`), zero real-root property leakage in `endpoint` sentences (`Q1`), strictly disjoint train/eval templates.

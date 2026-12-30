@@ -1,0 +1,34 @@
+seed: 42
+model_id: "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints"
+revision: "step-1280000"
+model_slug: "smollm2-360m"
+pile_cache_slug: "smollm2-360m"
+chains_path: "artifacts/v4_1_smollm2_batch2/chains_pilot.json"
+eval_probes_path: "artifacts/v4_1_smollm2_batch2/eval_probes_pilot.json"
+output_dir: "artifacts/v4_1_smollm2_batch2"
+
+screening:
+  k_values: [1, 5, 10, 20]
+  exclude_early_layers: [0, 1, 2, 3]
+  min_variance_eps: 1.0e-8
+  min_auroc_screen: 0.65
+  residual_probe_cv_folds: 5
+  residual_probe_l2_reg: 1.0
+  random_control_candidate_window: 20
+  baseline_invented_auroc_band: [0.30, 0.70]
+  batch_size: 16
+  device: "cpu"
+
+metrics:
+  bootstrap_resamples: 1000
+  bootstrap_alpha: 0.05
+  discrete_auroc_threshold: 0.75
+  min_delta_auroc: 0.15
+  persistence_checkpoints: 2
+  background_pool_size: 1000
+  smd_eps: 1.0e-8
+
+probes:
+  p1_root_margin_min: 0.5
+  batch_size: 16
+  device: "cpu"

@@ -1,0 +1,20 @@
+{
+  "status": "DONE",
+  "canary_tag": "step1_canary",
+  "cuda_ok": true,
+  "gpu_name": "Tesla T4",
+  "hf_token_present": true,
+  "wandb_key_present": true,
+  "pythia_vocab_len": 50277,
+  "gpu_matmul_norm": 727.2932,
+  "corpora_check": {
+    "v3_1_sep_full": true,
+    "v3_1_coocc_full": true,
+    "v4_1_sep_direct": true,
+    "v4_1_sep_shuf": true,
+    "v4_1_coocc_full": true,
+    "v4_1_batch2_full": true
+  },
+  "elapsed_seconds": 3.23,
+  "completed_at_utc": "2026-12-30T21:48:32Z"
+}

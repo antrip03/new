@@ -1,0 +1,159 @@
+{
+  "app_name": "rg-phase2",
+  "volume_name": "rg-phase2-vol",
+  "jobs": [
+    {
+      "call_id": "fc-01MB4ESTRBFRWZ1A4STVAX7T64",
+      "wave": "bootstrap",
+      "run_key": "bootstrap_canary",
+      "fn_name": "run_canary_check",
+      "model": "bootstrap",
+      "condition": "bootstrap_canary",
+      "seed": 42,
+      "gpu": "T4",
+      "runs_subdir": "canary",
+      "run_name": "step1_canary",
+      "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+      "launched_at": "2026-12-30T21:48:19Z",
+      "status": "completed",
+      "completed_at": "2026-12-30T21:49:17Z",
+      "result_summary": {
+        "status": "DONE",
+        "canary_tag": "step1_canary",
+        "cuda_ok": true,
+        "gpu_name": "Tesla T4",
+        "hf_token_present": true,
+        "wandb_key_present": true,
+        "pythia_vocab_len": 50277,
+        "gpu_matmul_norm": 727.2932,
+        "corpora_check": {
+          "v3_1_sep_full": true,
+          "v3_1_coocc_full": true,
+          "v4_1_sep_direct": true,
+          "v4_1_sep_shuf": true,
+          "v4_1_coocc_full": true,
+          "v4_1_batch2_full": true
+        },
+        "elapsed_seconds": 3.23,
+        "completed_at_utc": "2026-12-30T21:48:32Z"
+      }
+    },
+    {
+      "call_id": "fc-01MB4ESXV381RNQR7DSWNXD0BP",
+      "wave": "bootstrap",
+      "run_key": "bootstrap_pile_pythia",
+      "fn_name": "cache_pile_replay",
+      "model": "bootstrap",
+      "condition": "bootstrap_pile_pythia",
+      "seed": 42,
+      "gpu": "CPU",
+      "runs_subdir": "",
+      "run_name": "",
+      "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+      "launched_at": "2026-12-30T21:48:22Z",
+      "status": "failed",
+      "failed_at": "2026-12-30T21:49:18Z",
+      "error": "TypeError: build_disjoint_pile_cache_from_iter() got an unexpected keyword argument 'seed'"
+    },
+    {
+      "call_id": "fc-01MB4ET0XD6A34835KEG01DFB9",
+      "wave": "bootstrap",
+      "run_key": "bootstrap_pile_smollm2",
+      "fn_name": "cache_pile_replay",
+      "model": "bootstrap",
+      "condition": "bootstrap_pile_smollm2",
+      "seed": 42,
+      "gpu": "CPU",
+      "runs_subdir": "",
+      "run_name": "",
+      "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+      "launched_at": "2026-12-30T21:48:25Z",
+      "status": "failed",
+      "failed_at": "2026-12-30T21:49:18Z",
+      "error": "TypeError: build_disjoint_pile_cache_from_iter() got an unexpected keyword argument 'seed'"
+    },
+    {
+      "call_id": "fc-01MB4ET3ZVRKK8R2TR470TWDK6",
+      "wave": "bootstrap",
+      "run_key": "bootstrap_precache_hf",
+      "fn_name": "precache_hf_models",
+      "model": "bootstrap",
+      "condition": "bootstrap_precache_hf",
+      "seed": 42,
+      "gpu": "CPU",
+      "runs_subdir": "",
+      "run_name": "",
+      "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+      "launched_at": "2026-12-30T21:48:29Z",
+      "status": "completed",
+      "completed_at": "2026-12-30T21:50:51Z",
+      "result_summary": {
+        "status": "DONE",
+        "models": [
+          {
+            "model_id": "EleutherAI/pythia-160m",
+            "revision": "step64000",
+            "local_dir": "/__modal/volumes/vo-6Y8d1K92xjU5PH2rGiQoeT/hf_cache/models--EleutherAI--pythia-160m/snapshots/aac0de458f9106a48f9e58f4ad7ba03f86753932",
+            "elapsed_seconds": 36.19
+          },
+          {
+            "model_id": "EleutherAI/pythia-410m",
+            "revision": "step64000",
+            "local_dir": "/__modal/volumes/vo-6Y8d1K92xjU5PH2rGiQoeT/hf_cache/models--EleutherAI--pythia-410m/snapshots/37bf1f8c73edcdf706fa955c6fb4bf9927f88386",
+            "elapsed_seconds": 10.21
+          },
+          {
+            "model_id": "EleutherAI/pythia-1.4b",
+            "revision": "step64000",
+            "local_dir": "/__modal/volumes/vo-6Y8d1K92xjU5PH2rGiQoeT/hf_cache/models--EleutherAI--pythia-1.4b/snapshots/7277ad8a8582c08c985da32613a987189c6e7c3c",
+            "elapsed_seconds": 22.0
+          },
+          {
+            "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+            "revision": "step-1280000",
+            "local_dir": "/__modal/volumes/vo-6Y8d1K92xjU5PH2rGiQoeT/hf_cache/models--HuggingFaceTB--SmolLM2-360M-intermediate-checkpoints/snapshots/ed07699cbec92fa63564cd46abdf52e262080bc3",
+            "elapsed_seconds": 5.28
+          },
+          {
+            "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+            "revision": "step-2500000",
+            "local_dir": "/__modal/volumes/vo-6Y8d1K92xjU5PH2rGiQoeT/hf_cache/models--HuggingFaceTB--SmolLM2-1.7B-intermediate-checkpoints/snapshots/86ba3d9deabedb1bdf2a0902fd09869eee6d6fab",
+            "elapsed_seconds": 10.5
+          }
+        ],
+        "total_elapsed_seconds": 84.57,
+        "completed_at_utc": "2026-12-30T21:50:18Z"
+      }
+    },
+    {
+      "call_id": "fc-01MB4EXQWBWQ41802RXAZT499W",
+      "wave": "bootstrap",
+      "run_key": "bootstrap_pile_pythia",
+      "fn_name": "cache_pile_replay",
+      "model": "bootstrap",
+      "condition": "bootstrap_pile_pythia",
+      "seed": 42,
+      "gpu": "CPU",
+      "runs_subdir": "",
+      "run_name": "",
+      "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+      "launched_at": "2026-12-30T21:50:27Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB4EXTY4TNVXH4Z5ZHRC6QC0",
+      "wave": "bootstrap",
+      "run_key": "bootstrap_pile_smollm2",
+      "fn_name": "cache_pile_replay",
+      "model": "bootstrap",
+      "condition": "bootstrap_pile_smollm2",
+      "seed": 42,
+      "gpu": "CPU",
+      "runs_subdir": "",
+      "run_name": "",
+      "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+      "launched_at": "2026-12-30T21:50:30Z",
+      "status": "running"
+    }
+  ]
+}
