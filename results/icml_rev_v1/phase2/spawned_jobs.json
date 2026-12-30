@@ -138,7 +138,20 @@
       "run_name": "",
       "local_dir": "results/icml_rev_v1/phase2/bootstrap",
       "launched_at": "2026-12-30T21:50:27Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-30T22:02:54Z",
+      "result_summary": {
+        "seq_len": 512,
+        "num_bg_sentences": 1500,
+        "num_val_sequences": 100,
+        "num_train_tokens": 20000000,
+        "docs_used": {
+          "bg": 73,
+          "val": 42,
+          "train": 14670
+        },
+        "dataset_source": "monology/pile-uncopyrighted"
+      }
     },
     {
       "call_id": "fc-01MB4EXTY4TNVXH4Z5ZHRC6QC0",
@@ -153,7 +166,20 @@
       "run_name": "",
       "local_dir": "results/icml_rev_v1/phase2/bootstrap",
       "launched_at": "2026-12-30T21:50:30Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-30T22:02:54Z",
+      "result_summary": {
+        "seq_len": 512,
+        "num_bg_sentences": 1500,
+        "num_val_sequences": 100,
+        "num_train_tokens": 25000000,
+        "docs_used": {
+          "bg": 67,
+          "val": 22,
+          "train": 23919
+        },
+        "dataset_source": "HuggingFaceTB/smollm-corpus:fineweb-edu-dedup"
+      }
     }
   ]
 }

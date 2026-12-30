@@ -1106,12 +1106,17 @@ def action_poll(wave_filter: str | None = None) -> None:
                         print(f"  Pulled: {pulled}")
             except TimeoutError:
                 pass
+            except (ConnectionError, OSError) as net_exc:
+                print(f"[TRANSIENT NET ERR] {entry['run_key']} ({entry['call_id']}): {type(net_exc).__name__}: {net_exc} (keeping status=running)")
             except Exception as exc:
-                entry["status"] = "failed"
-                entry["failed_at"] = utc_now_iso()
-                entry["error"] = f"{type(exc).__name__}: {exc}"
-                changed = True
-                print(f"[FAILED] {entry['run_key']} ({entry['call_id']}): {entry['error']}")
+                if "ConnectionError" in type(exc).__name__ or "Could not connect to the Modal server" in str(exc):
+                    print(f"[TRANSIENT MODAL NET ERR] {entry['run_key']} ({entry['call_id']}): {exc} (keeping status=running)")
+                else:
+                    entry["status"] = "failed"
+                    entry["failed_at"] = utc_now_iso()
+                    entry["error"] = f"{type(exc).__name__}: {exc}"
+                    changed = True
+                    print(f"[FAILED] {entry['run_key']} ({entry['call_id']}): {entry['error']}")
         counts[entry["status"]] = counts.get(entry["status"], 0) + 1
 
     if changed:
