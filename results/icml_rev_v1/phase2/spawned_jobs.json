@@ -194,7 +194,35 @@
       "run_name": "p15_pythia-160m_separate_unrelated_filler_mix5pct_E1_s2025_steps2000",
       "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
       "launched_at": "2026-12-31T14:19:57Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T15:38:21Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p15_pythia-160m_separate_unrelated_filler_mix5pct_E1_s2025_steps2000",
+        "runs_subdir": "wave1_job2_s2025",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "unrelated_filler",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 2025,
+        "max_steps": 2000,
+        "final_val_loss": 2.357261,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 1000.23,
+        "eval_elapsed_seconds": 94.27,
+        "total_elapsed_seconds": 1101.04,
+        "completed_at_utc": "2026-12-31T14:38:26Z"
+      }
     },
     {
       "call_id": "fc-01MB67HY94G08XTBNS2P3WWHGB",
@@ -209,7 +237,35 @@
       "run_name": "p15_smollm2-360m_separate_full_chain_mix6pct_E1_s2025_steps2500",
       "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
       "launched_at": "2026-12-31T14:20:09Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T15:38:23Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p15_smollm2-360m_separate_full_chain_mix6pct_E1_s2025_steps2500",
+        "runs_subdir": "wave1_job2_s2025",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+        "revision": "step-1280000",
+        "condition": "full_chain",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 2025,
+        "max_steps": 2500,
+        "final_val_loss": 2.466543,
+        "checkpoint_steps": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 3972.27,
+        "eval_elapsed_seconds": 252.72,
+        "total_elapsed_seconds": 4233.6,
+        "completed_at_utc": "2026-12-31T15:30:51Z"
+      }
     },
     {
       "call_id": "fc-01MB67JAA0BSSGH82XR0V7Y0YR",
@@ -224,7 +280,35 @@
       "run_name": "p15_smollm2-360m_separate_masked_mix6pct_E1_s2025_steps2500",
       "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
       "launched_at": "2026-12-31T14:20:22Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T15:38:25Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p15_smollm2-360m_separate_masked_mix6pct_E1_s2025_steps2500",
+        "runs_subdir": "wave1_job2_s2025",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+        "revision": "step-1280000",
+        "condition": "masked",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 2025,
+        "max_steps": 2500,
+        "final_val_loss": 2.46713,
+        "checkpoint_steps": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 3961.03,
+        "eval_elapsed_seconds": 248.5,
+        "total_elapsed_seconds": 4214.07,
+        "completed_at_utc": "2026-12-31T15:30:43Z"
+      }
     },
     {
       "call_id": "fc-01MB67JPA1XY4RNSQ0P36HKBZZ",
@@ -239,7 +323,35 @@
       "run_name": "p15_smollm2-360m_separate_close_swap_mix6pct_E1_s2025_steps2500",
       "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
       "launched_at": "2026-12-31T14:20:34Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T15:38:27Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p15_smollm2-360m_separate_close_swap_mix6pct_E1_s2025_steps2500",
+        "runs_subdir": "wave1_job2_s2025",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+        "revision": "step-1280000",
+        "condition": "close_swap",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 2025,
+        "max_steps": 2500,
+        "final_val_loss": 2.466393,
+        "checkpoint_steps": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 4001.91,
+        "eval_elapsed_seconds": 251.96,
+        "total_elapsed_seconds": 4261.95,
+        "completed_at_utc": "2026-12-31T15:31:44Z"
+      }
     },
     {
       "call_id": "fc-01MB67K2AFGG3VD308EPXZ68C2",
@@ -254,7 +366,35 @@
       "run_name": "p15_smollm2-360m_separate_unrelated_filler_mix6pct_E1_s2025_steps2500",
       "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
       "launched_at": "2026-12-31T14:20:46Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T15:38:29Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p15_smollm2-360m_separate_unrelated_filler_mix6pct_E1_s2025_steps2500",
+        "runs_subdir": "wave1_job2_s2025",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+        "revision": "step-1280000",
+        "condition": "unrelated_filler",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 2025,
+        "max_steps": 2500,
+        "final_val_loss": 2.466159,
+        "checkpoint_steps": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 3985.04,
+        "eval_elapsed_seconds": 248.72,
+        "total_elapsed_seconds": 4242.36,
+        "completed_at_utc": "2026-12-31T15:31:37Z"
+      }
     },
     {
       "call_id": "fc-01MB67KEACZV5RXJ3TP4FNNCNV",
@@ -269,7 +409,35 @@
       "run_name": "p15l8_smollm2-360m_separate_full_chain_mix6pct_E1_s137_steps2500_gate_root_neurons",
       "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
       "launched_at": "2026-12-31T14:20:59Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T15:38:32Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p15l8_smollm2-360m_separate_full_chain_mix6pct_E1_s137_steps2500_gate_root_neurons",
+        "runs_subdir": "wave1_job2_l8_s137",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+        "revision": "step-1280000",
+        "condition": "full_chain",
+        "placement_arm": "separate",
+        "grad_gate_mode": "gate_root_neurons",
+        "seed": 137,
+        "max_steps": 2500,
+        "final_val_loss": 2.466935,
+        "checkpoint_steps": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 4066.3,
+        "eval_elapsed_seconds": 258.8,
+        "total_elapsed_seconds": 4331.76,
+        "completed_at_utc": "2026-12-31T15:33:19Z"
+      }
     }
   ]
 }
