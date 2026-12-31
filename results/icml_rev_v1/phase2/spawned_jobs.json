@@ -786,6 +786,66 @@
         "total_elapsed_seconds": 1866.61,
         "completed_at_utc": "2026-12-31T17:05:47Z"
       }
+    },
+    {
+      "call_id": "fc-01MB6H35QR87BTMWAR9PYXEHJZ",
+      "wave": "wave1",
+      "run_key": "w1_smollm2_360m_s137_shuffled_assoc",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-360m",
+      "condition": "shuffled_assoc",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave1_job3a_baselines",
+      "run_name": "p15b_smollm2-360m_separate_shuffled_assoc_mix6pct_E1_s137_steps2500",
+      "local_dir": "results/icml_rev_v1/phase1_5/job3a_baselines",
+      "launched_at": "2026-12-31T17:06:51Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6H38DB9FG3G2ASHH6N6HJ3",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_full_chain",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "full_chain",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2_smollm2-1.7b_separate_full_chain_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T17:06:54Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6H3MBP6BDVQK7Q36BH01AE",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_masked",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "masked",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2_smollm2-1.7b_separate_masked_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T17:07:06Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6H409YBP93R8X9V9K9PP9R",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_close_swap",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "close_swap",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2_smollm2-1.7b_separate_close_swap_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T17:07:19Z",
+      "status": "running"
     }
   ]
 }
