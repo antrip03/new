@@ -1358,6 +1358,23 @@
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T19:01:51Z",
       "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6QW4YD0W36GMA2PP3MNWVX",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_outgoing_cut",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "outgoing_cut",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2cut_smollm2-1.7b_separate_outgoing_cut_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T19:05:21Z",
+      "status": "running"
     }
   ]
 }
