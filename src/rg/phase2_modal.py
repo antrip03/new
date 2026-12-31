@@ -113,9 +113,15 @@ def _resolve_root_neurons_path(
     root_neurons_relpath: str,
     runs_root: Path,
     art_root: Path,
+    expected_model_id: str | None = None,
 ) -> Path:
-    """Resolve `root_neurons_pilot.json` from volume-relative override, runs_root, or repo artifacts."""
+    """Resolve `root_neurons_pilot.json` from volume-relative override, runs_root, or repo artifacts.
+
+    When `expected_model_id` is provided, candidates whose recorded `model_id` does not match
+    are rejected so a 32-layer 360M file can never be loaded for a 24-layer 1.7B model.
+    """
     candidates: list[Path] = []
+    explicit_override = bool(root_neurons_relpath)
     if root_neurons_relpath:
         p = Path(root_neurons_relpath)
         if p.is_absolute():
@@ -130,11 +136,28 @@ def _resolve_root_neurons_path(
             Path("/root/artifacts/v6_smollm2_1_7b/root_neurons_pilot.json"),
         ]
     )
-    for cand in candidates:
-        if cand.exists():
-            return cand
+    mismatched: list[str] = []
+    for idx, cand in enumerate(candidates):
+        if not cand.exists():
+            continue
+        if expected_model_id:
+            try:
+                meta = json.loads(cand.read_text(encoding="utf-8"))
+                found_id = meta.get("model_id")
+            except Exception:
+                found_id = None
+            if found_id and found_id != expected_model_id:
+                mismatched.append(f"{cand} (model_id={found_id})")
+                if explicit_override and idx < (1 if Path(root_neurons_relpath).is_absolute() else 2):
+                    raise ValueError(
+                        f"Explicit root_neurons_relpath {cand} has model_id={found_id!r}, "
+                        f"expected {expected_model_id!r}"
+                    )
+                continue
+        return cand
     raise FileNotFoundError(
-        f"root_neurons_pilot.json not found in any candidate path: {[str(c) for c in candidates]}"
+        f"root_neurons_pilot.json matching model_id={expected_model_id!r} not found. "
+        f"Candidates: {[str(c) for c in candidates]}; mismatched: {mismatched}"
     )
 
 
@@ -237,6 +260,7 @@ def _execute_train_and_eval_impl(
             root_neurons_relpath=root_neurons_relpath,
             runs_root=runs_root,
             art_root=art_root,
+            expected_model_id=model_cfg["model_id"],
         )
         root_neurons_payload = json.loads(rn_path.read_text(encoding="utf-8"))
 
@@ -282,6 +306,7 @@ def _execute_train_and_eval_impl(
         root_neurons_relpath=root_neurons_relpath,
         runs_root=runs_root,
         art_root=art_root,
+        expected_model_id=str(eval_cfg.get("model_id") or model_cfg["model_id"]),
     )
     eval_root_neurons = json.loads(rn_eval_path.read_text(encoding="utf-8"))
     bg_slug = str(eval_cfg.get("pile_cache_slug") or eval_cfg.get("model_slug", slug))
@@ -917,6 +942,7 @@ if modal is not None:
             root_neurons_relpath=root_neurons_relpath,
             runs_root=runs_root,
             art_root=art_root,
+            expected_model_id=model_id,
         )
         p1_rn = json.loads(rn_path.read_text(encoding="utf-8"))
 
@@ -1036,3 +1062,133 @@ if modal is not None:
         volume.commit()
         print(f"[LEVEL7 DONE] {out_subdir} in {done_out['elapsed_seconds']}s.", flush=True)
         return done_out
+
+    @app.function(
+        image=image,
+        volumes={VOLUME_MOUNT: volume},
+        secrets=phase2_secrets,
+        gpu="A100-80GB",
+        memory=32768,
+        timeout=A100_TIMEOUT_SECONDS,
+        startup_timeout=STARTUP_TIMEOUT_SECONDS,
+        retries=ZERO_RETRIES,
+    )
+    def run_eval_only_a100(
+        *,
+        run_name: str,
+        runs_subdir: str,
+        artifacts_subdir: str,
+        eval_config_path: str,
+        root_neurons_relpath: str = "",
+        keep_checkpoints: bool = False,
+    ) -> dict[str, Any]:
+        """Run full checkpoint evaluation on an already-completed training run (`train_summary.json` present).
+
+        Does NOT resume or run any training steps; solely evaluates committed checkpoints,
+        optionally prunes `checkpoints_full`, and writes atomic `_DONE.json`.
+        """
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        from rg.eval_checkpoints import evaluate_run_checkpoints
+        from rg.neuron_screen import load_eval_config
+
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+        t0 = time.time()
+        volume.reload()
+
+        runs_root = Path(RUNS_ROOT) / runs_subdir if runs_subdir else Path(RUNS_ROOT)
+        run_dir = runs_root / run_name
+        done_path = run_dir / DONE_SENTINEL_NAME
+        if done_path.exists():
+            payload = json.loads(done_path.read_text(encoding="utf-8"))
+            if isinstance(payload, dict) and payload.get("status") == "DONE":
+                print(f"[SKIP _DONE] {run_name} already completed.", flush=True)
+                return {"skipped": True, **payload}
+
+        train_summary_path = run_dir / "train_summary.json"
+        if not train_summary_path.exists():
+            raise FileNotFoundError(
+                f"Cannot run eval-only on {run_dir}: train_summary.json missing (training did not complete)."
+            )
+        train_summary = json.loads(train_summary_path.read_text(encoding="utf-8"))
+        run_cfg = json.loads((run_dir / "run_config.json").read_text(encoding="utf-8")) if (run_dir / "run_config.json").exists() else {}
+
+        eval_cfg = load_eval_config(eval_config_path)
+        art_root = Path("/root/artifacts") / artifacts_subdir if artifacts_subdir else Path("/root/artifacts")
+        chains = json.loads((art_root / "chains_pilot.json").read_text(encoding="utf-8"))
+        eval_probes = json.loads((art_root / "eval_probes_pilot.json").read_text(encoding="utf-8"))
+
+        model_id = str(eval_cfg["model_id"])
+        revision = eval_cfg.get("revision")
+        rn_eval_path = _resolve_root_neurons_path(
+            root_neurons_relpath=root_neurons_relpath,
+            runs_root=runs_root,
+            art_root=art_root,
+            expected_model_id=model_id,
+        )
+        eval_root_neurons = json.loads(rn_eval_path.read_text(encoding="utf-8"))
+
+        tok_kw: dict[str, Any] = {}
+        if revision is not None:
+            tok_kw["revision"] = revision
+        tokenizer = _load_hf_with_local_first(AutoTokenizer.from_pretrained, model_id, **tok_kw)
+
+        bg_slug = str(eval_cfg.get("pile_cache_slug") or eval_cfg.get("model_slug", "smollm2-360m"))
+        bg_jsonl = Path(PILE_CACHE_ROOT) / bg_slug / "bg_sentences.jsonl"
+
+        def _full_loader(path: Path) -> torch.nn.Module:
+            m = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float32, low_cpu_mem_usage=False)
+            if hasattr(m, "tie_weights"):
+                m.tie_weights()
+            return m
+
+        eval_out_path = run_dir / "eval_summary.json"
+        eval_summary = evaluate_run_checkpoints(
+            run_dir=run_dir,
+            base_model=None,
+            tokenizer=tokenizer,
+            chains=chains,
+            eval_probes=eval_probes,
+            root_neurons=eval_root_neurons,
+            eval_config=eval_cfg,
+            bg_jsonl_path=bg_jsonl if bg_jsonl.exists() else None,
+            output_path=eval_out_path,
+            device="cuda",
+            full_model_loader=_full_loader,
+        )
+        eval_elapsed = round(time.time() - t0, 2)
+        volume.commit()
+
+        pruned_ckpts = False
+        if (not keep_checkpoints) and eval_out_path.exists() and eval_out_path.stat().st_size > 1024:
+            ckpt_dir = run_dir / "checkpoints_full"
+            if ckpt_dir.exists():
+                shutil.rmtree(ckpt_dir)
+                pruned_ckpts = True
+
+        tr_cfg = run_cfg.get("training", {})
+        done_payload_out = {
+            "status": "DONE",
+            "run_name": run_name,
+            "runs_subdir": runs_subdir,
+            "model_id": model_id,
+            "revision": revision,
+            "condition": run_cfg.get("data", {}).get("condition"),
+            "placement_arm": run_cfg.get("data", {}).get("placement_arm"),
+            "grad_gate_mode": tr_cfg.get("grad_gate_mode", "unblocked"),
+            "seed": int(tr_cfg.get("seed", 0)),
+            "max_steps": int(tr_cfg.get("max_steps", 0)),
+            "final_val_loss": train_summary.get("final_val_loss"),
+            "checkpoint_steps": eval_summary.get("checkpoint_steps", []),
+            "keep_checkpoints": bool(keep_checkpoints),
+            "checkpoints_pruned_after_eval": pruned_ckpts,
+            "eval_only_recovery": True,
+            "eval_elapsed_seconds": eval_elapsed,
+            "completed_at_utc": utc_now_iso(),
+        }
+        write_atomic_done_sentinel(run_dir, done_payload_out)
+        volume.commit()
+        print(f"[EVAL-ONLY DONE] {run_name} in {eval_elapsed}s (pruned={pruned_ckpts}).", flush=True)
+        return done_payload_out

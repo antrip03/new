@@ -361,6 +361,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "runs_subdir": "wave2_smollm2_1_7b",
                         "config_path": "/root/configs/v6_train_smollm2_1_7b.yaml",
                         "eval_config_path": "/root/configs/v6_eval_smollm2_1_7b.yaml",
+                        "root_neurons_relpath": "artifacts/v6_smollm2_1_7b/root_neurons_pilot.json",
                         "keep_checkpoints": keep_ckpts,
                     },
                     est_cost_usd=2.75,
@@ -405,6 +406,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                     "runs_subdir": "wave2_smollm2_1_7b",
                     "config_path": "/root/configs/v6_train_smollm2_1_7b.yaml",
                     "eval_config_path": "/root/configs/v6_eval_smollm2_1_7b.yaml",
+                    "root_neurons_relpath": "artifacts/v6_smollm2_1_7b/root_neurons_pilot.json",
                     "keep_checkpoints": False,
                 },
                 est_cost_usd=2.75,
@@ -450,6 +452,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "runs_subdir": "wave2_smollm2_1_7b",
                         "config_path": "/root/configs/v6_train_smollm2_1_7b.yaml",
                         "eval_config_path": "/root/configs/v6_eval_smollm2_1_7b.yaml",
+                        "root_neurons_relpath": "artifacts/v6_smollm2_1_7b/root_neurons_pilot.json",
                         "keep_checkpoints": False,
                     },
                     est_cost_usd=2.75,
@@ -503,6 +506,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                     "runs_subdir": "wave2_smollm2_1_7b",
                     "fc_run_name": fc_name,
                     "mk_run_name": mk_name,
+                    "root_neurons_relpath": "artifacts/v6_smollm2_1_7b/root_neurons_pilot.json",
                     "pile_cache_slug": "smollm2-360m",
                     "seed": seed,
                     "out_subdir": out_sub,
@@ -912,6 +916,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "runs_subdir": "wave5_coocc",
                         "config_path": "/root/configs/v6_train_smollm2_1_7b.yaml",
                         "eval_config_path": "/root/configs/v6_eval_smollm2_1_7b.yaml",
+                        "root_neurons_relpath": "artifacts/v6_smollm2_1_7b/root_neurons_pilot.json",
                         "keep_checkpoints": False,
                     },
                     est_cost_usd=2.75,
@@ -1237,17 +1242,95 @@ def action_poll(wave_filter: str | None = None, account: str = "guneesh-g") -> N
             print(f"  - [{entry['status'].upper()}] {entry['wave']} | {entry['run_key']} | {entry['gpu']} | {entry['call_id']}")
 
 
+def action_eval_only(
+    wave: str,
+    run_keys_filter: set[str],
+    account: str = "guneesh-g",
+) -> None:
+    """Spawn `run_eval_only_a100` for runs whose training already completed on-volume."""
+    vol_name = _configure_account(account)
+    import modal
+
+    waves = build_wave_manifest()
+    if wave not in waves:
+        raise ValueError(f"Unknown wave {wave!r}; choose one of {list(waves.keys())}")
+
+    vol = modal.Volume.from_name(vol_name)
+    ledger = load_ledger()
+    active_a100 = sum(
+        1
+        for j in ledger["jobs"]
+        if j.get("status") == "running" and j.get("gpu") == "A100-80GB" and j.get("account", "guneesh-g") == account
+    )
+    active_or_done_keys = {j["run_key"] for j in ledger["jobs"] if j.get("status") in ("running", "completed")}
+
+    spawned_now = 0
+    for spec in waves[wave]:
+        if spec.run_key not in run_keys_filter:
+            continue
+        if is_done_in_git(spec):
+            print(f"[SKIP GIT] {spec.run_key}")
+            continue
+        if spec.run_key in active_or_done_keys:
+            print(f"[SKIP LEDGER] {spec.run_key}")
+            continue
+        if _volume_done_exists(vol, spec.runs_subdir, spec.run_name):
+            print(f"[SKIP VOL _DONE] {spec.run_key} — pulling locally...")
+            _pull_job_outputs(vol, asdict(spec))
+            continue
+        if active_a100 >= MAX_CONCURRENT_A100:
+            print(f"[CAP] Reached MAX_CONCURRENT_A100={MAX_CONCURRENT_A100} on {account}; stopping batch.")
+            break
+        if spawned_now > 0:
+            print(f"  staggering {STAGGER_SECONDS:.0f}s before next .spawn()...")
+            time.sleep(STAGGER_SECONDS)
+
+        fn = modal.Function.from_name(APP_NAME, "run_eval_only_a100")
+        call = fn.spawn(
+            run_name=spec.run_name,
+            runs_subdir=spec.runs_subdir,
+            artifacts_subdir=spec.kwargs["artifacts_subdir"],
+            eval_config_path=spec.kwargs["eval_config_path"],
+            root_neurons_relpath=spec.kwargs.get("root_neurons_relpath", ""),
+            keep_checkpoints=bool(spec.kwargs.get("keep_checkpoints", False)),
+        )
+        rec = {
+            "call_id": call.object_id,
+            "account": account,
+            "volume": vol_name,
+            "wave": spec.wave,
+            "run_key": spec.run_key,
+            "fn_name": "run_eval_only_a100",
+            "model": spec.model,
+            "condition": spec.condition,
+            "seed": spec.seed,
+            "gpu": "A100-80GB",
+            "runs_subdir": spec.runs_subdir,
+            "run_name": spec.run_name,
+            "local_dir": spec.local_dir,
+            "launched_at": utc_now_iso(),
+            "status": "running",
+        }
+        ledger["jobs"].append(rec)
+        save_ledger(ledger)
+        spawned_now += 1
+        active_a100 += 1
+        print(f"SPAWNED EVAL-ONLY [{account} | {spec.wave}] {spec.run_key} (A100-80GB) -> call_id={call.object_id}")
+
+    print(f"Spawned {spawned_now} eval-only job(s) on {account} ({vol_name}). Active A100={active_a100}.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Bulletproof Phase 2 Modal Orchestrator")
     ap.add_argument(
         "--action",
         required=True,
-        choices=["audit", "spawn_bootstrap", "precache_1_7b", "spawn_wave", "poll"],
+        choices=["audit", "spawn_bootstrap", "precache_1_7b", "spawn_wave", "eval_only", "poll"],
     )
     ap.add_argument("--account", default="guneesh-g", choices=sorted(ACCOUNT_CONFIGS.keys()))
     ap.add_argument("--wave", default="")
     ap.add_argument("--gpu", default="")
-    ap.add_argument("--run-keys", default="", help="Comma-separated run_key filter for spawn_wave")
+    ap.add_argument("--run-keys", default="", help="Comma-separated run_key filter for spawn_wave/eval_only")
     ap.add_argument("--max-spawn", type=int, default=0)
     ap.add_argument("--skip-precache", action="store_true")
     args = ap.parse_args()
@@ -1269,6 +1352,11 @@ def main() -> None:
             account=args.account,
             run_keys_filter=rk_filter,
         )
+    elif args.action == "eval_only":
+        if not args.wave or not args.run_keys:
+            raise ValueError("--wave and --run-keys are required for --action eval_only")
+        rk_filter = {k.strip() for k in args.run_keys.split(",") if k.strip()}
+        action_eval_only(args.wave, run_keys_filter=rk_filter, account=args.account)
     elif args.action == "poll":
         action_poll(wave_filter=args.wave or None, account=args.account)
 

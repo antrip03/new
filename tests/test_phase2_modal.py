@@ -102,3 +102,45 @@ def test_orchestrator_concurrency_caps_and_wave_manifest() -> None:
             already_in_git_path="results/does_not_exist_ever.json",
         )
     ) is False
+
+    # Every SmolLM2-1.7B job using v4_1_smollm2_disjoint must explicitly pin v6_smollm2_1_7b root_neurons
+    for wname in ("wave2", "wave2_l7", "wave5"):
+        for spec in waves[wname]:
+            if spec.model == "smollm2-1.7b":
+                assert spec.kwargs.get("root_neurons_relpath") == "artifacts/v6_smollm2_1_7b/root_neurons_pilot.json"
+
+
+def test_resolve_root_neurons_path_rejects_wrong_model_id(tmp_path: Path) -> None:
+    import pytest
+    from rg.phase2_modal import _resolve_root_neurons_path
+
+    art_dir = tmp_path / "art"
+    runs_dir = tmp_path / "runs"
+    art_dir.mkdir()
+    runs_dir.mkdir()
+    (art_dir / "root_neurons_pilot.json").write_text(
+        json.dumps({"model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints"}),
+        encoding="utf-8",
+    )
+    good = tmp_path / "v6_rn.json"
+    good.write_text(
+        json.dumps({"model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints"}),
+        encoding="utf-8",
+    )
+
+    resolved = _resolve_root_neurons_path(
+        root_neurons_relpath=str(good),
+        runs_root=runs_dir,
+        art_root=art_dir,
+        expected_model_id="HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+    )
+    assert resolved == good
+
+    with pytest.raises(ValueError):
+        _resolve_root_neurons_path(
+            root_neurons_relpath=str(art_dir / "root_neurons_pilot.json"),
+            runs_root=runs_dir,
+            art_root=art_dir,
+            expected_model_id="HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        )
+

@@ -800,7 +800,35 @@
       "run_name": "p15b_smollm2-360m_separate_shuffled_assoc_mix6pct_E1_s137_steps2500",
       "local_dir": "results/icml_rev_v1/phase1_5/job3a_baselines",
       "launched_at": "2026-12-31T17:06:51Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T18:00:28Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p15b_smollm2-360m_separate_shuffled_assoc_mix6pct_E1_s137_steps2500",
+        "runs_subdir": "wave1_job3a_baselines",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+        "revision": "step-1280000",
+        "condition": "shuffled_assoc",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2500,
+        "final_val_loss": 2.46634,
+        "checkpoint_steps": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 1544.43,
+        "eval_elapsed_seconds": 288.14,
+        "total_elapsed_seconds": 1846.01,
+        "completed_at_utc": "2026-12-31T17:37:37Z"
+      }
     },
     {
       "call_id": "fc-01MB6H38DB9FG3G2ASHH6N6HJ3",
@@ -815,7 +843,9 @@
       "run_name": "p2_smollm2-1.7b_separate_full_chain_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T17:06:54Z",
-      "status": "running"
+      "status": "failed",
+      "failed_at": "2026-12-31T18:00:30Z",
+      "error": "IndexError: index 29 is out of bounds for axis 1 with size 24"
     },
     {
       "call_id": "fc-01MB6H3MBP6BDVQK7Q36BH01AE",
@@ -830,7 +860,9 @@
       "run_name": "p2_smollm2-1.7b_separate_masked_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T17:07:06Z",
-      "status": "running"
+      "status": "failed",
+      "failed_at": "2026-12-31T18:00:30Z",
+      "error": "IndexError: index 29 is out of bounds for axis 1 with size 24"
     },
     {
       "call_id": "fc-01MB6H409YBP93R8X9V9K9PP9R",
@@ -845,7 +877,9 @@
       "run_name": "p2_smollm2-1.7b_separate_close_swap_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T17:07:19Z",
-      "status": "running"
+      "status": "failed",
+      "failed_at": "2026-12-31T18:00:30Z",
+      "error": "IndexError: index 29 is out of bounds for axis 1 with size 24"
     },
     {
       "call_id": "fc-01MB6JJ3H46V02XMR4GDWW23TZ",
@@ -944,6 +978,74 @@
       "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T17:34:19Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6MBZW277244M7G7EGTA02D",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_full_chain",
+      "fn_name": "run_eval_only_a100",
+      "model": "smollm2-1.7b",
+      "condition": "full_chain",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2_smollm2-1.7b_separate_full_chain_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T18:04:06Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6MCBX5D3NES9GV47AJHYAC",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_masked",
+      "fn_name": "run_eval_only_a100",
+      "model": "smollm2-1.7b",
+      "condition": "masked",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2_smollm2-1.7b_separate_masked_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T18:04:18Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6MCQXF0VZ9TB5DDGSS1Q3D",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_close_swap",
+      "fn_name": "run_eval_only_a100",
+      "model": "smollm2-1.7b",
+      "condition": "close_swap",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2_smollm2-1.7b_separate_close_swap_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T18:04:31Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6MD6MVR1YGVWKRCVX2ZD6R",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_unrelated_filler",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "unrelated_filler",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2_smollm2-1.7b_separate_unrelated_filler_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T18:04:46Z",
       "status": "running"
     }
   ]
