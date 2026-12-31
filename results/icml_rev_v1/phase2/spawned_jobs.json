@@ -946,7 +946,9 @@
       "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T17:33:54Z",
-      "status": "running"
+      "status": "failed",
+      "failed_at": "2026-12-31T18:56:13Z",
+      "error": "IndexError: index 29 is out of bounds for axis 1 with size 24"
     },
     {
       "call_id": "fc-01MB6JN2QANVWQPZPJVZPX01RC",
@@ -982,7 +984,9 @@
       "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T17:34:19Z",
-      "status": "running"
+      "status": "failed",
+      "failed_at": "2026-12-31T18:56:13Z",
+      "error": "IndexError: index 29 is out of bounds for axis 1 with size 24"
     },
     {
       "call_id": "fc-01MB6MBZW277244M7G7EGTA02D",
@@ -1122,7 +1126,32 @@
       "run_name": "p2_smollm2-1.7b_separate_unrelated_filler_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T18:04:46Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T18:56:04Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2_smollm2-1.7b_separate_unrelated_filler_mix6pct_E1_s137_steps2000",
+        "runs_subdir": "wave2_smollm2_1_7b",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": "unrelated_filler",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.966617,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 2808.96,
+        "eval_elapsed_seconds": 107.78,
+        "total_elapsed_seconds": 2925.09,
+        "completed_at_utc": "2026-12-31T18:53:38Z"
+      }
     },
     {
       "call_id": "fc-01MB6NGYEHHRP3XJVGVWSXKVJK",
@@ -1139,7 +1168,15 @@
       "run_name": "wave2_level7_1_7b_s137",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T18:24:17Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T18:56:06Z",
+      "result_summary": {
+        "status": "DONE",
+        "out_subdir": "wave2_level7_1_7b_s137",
+        "output_json": "/vol/runs/wave2_level7_1_7b_s137/level7_results.json",
+        "run_module_7b": true,
+        "elapsed_seconds": 683.49
+      }
     },
     {
       "call_id": "fc-01MB6NH5AFHRHXAHQ2V7S1THT0",
@@ -1156,7 +1193,31 @@
       "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s42_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T18:24:24Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T18:56:13Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s42_steps2000",
+        "runs_subdir": "wave2_smollm2_1_7b",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": null,
+        "placement_arm": null,
+        "grad_gate_mode": "unblocked",
+        "seed": 0,
+        "max_steps": 2000,
+        "final_val_loss": 1.967777,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "eval_only_recovery": true,
+        "eval_elapsed_seconds": 127.67,
+        "completed_at_utc": "2026-12-31T18:26:39Z"
+      }
     },
     {
       "call_id": "fc-01MB6NHHAM5S2A3E7BNWT4PYC2",
@@ -1173,6 +1234,64 @@
       "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s42_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T18:24:36Z",
+      "status": "completed",
+      "completed_at": "2026-12-31T18:56:15Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s42_steps2000",
+        "runs_subdir": "wave2_smollm2_1_7b",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": null,
+        "placement_arm": null,
+        "grad_gate_mode": "unblocked",
+        "seed": 0,
+        "max_steps": 2000,
+        "final_val_loss": 1.966796,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "eval_only_recovery": true,
+        "eval_elapsed_seconds": 133.45,
+        "completed_at_utc": "2026-12-31T18:26:59Z"
+      }
+    },
+    {
+      "call_id": "fc-01MB6QC5R5YF2EWDX19MQN5XDV",
+      "account": "guneesh0601",
+      "volume": "rg-pilot-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_direct_1hop",
+      "fn_name": "run_eval_only_a100",
+      "model": "smollm2-1.7b",
+      "condition": "direct_1hop",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T18:56:38Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6QCHS6YN6GESR9572DENQR",
+      "account": "guneesh0601",
+      "volume": "rg-pilot-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_shuffled_assoc",
+      "fn_name": "run_eval_only_a100",
+      "model": "smollm2-1.7b",
+      "condition": "shuffled_assoc",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T18:56:50Z",
       "status": "running"
     }
   ]

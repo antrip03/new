@@ -1,0 +1,8 @@
+{
+  "status": "DONE",
+  "out_subdir": "wave2_level7_1_7b_s137",
+  "output_json": "/vol/runs/wave2_level7_1_7b_s137/level7_results.json",
+  "run_module_7b": true,
+  "elapsed_seconds": 683.49,
+  "completed_at_utc": "2026-12-31T18:35:52Z"
+}
