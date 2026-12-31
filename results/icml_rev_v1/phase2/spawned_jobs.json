@@ -1275,7 +1275,31 @@
       "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T18:56:38Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-12-31T19:01:41Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s137_steps2000",
+        "runs_subdir": "wave2_smollm2_1_7b",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": null,
+        "placement_arm": null,
+        "grad_gate_mode": "unblocked",
+        "seed": 0,
+        "max_steps": 2000,
+        "final_val_loss": 1.967609,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "eval_only_recovery": true,
+        "eval_elapsed_seconds": 125.9,
+        "completed_at_utc": "2026-12-31T18:58:51Z"
+      }
     },
     {
       "call_id": "fc-01MB6QCHS6YN6GESR9572DENQR",
@@ -1292,6 +1316,47 @@
       "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T18:56:50Z",
+      "status": "completed",
+      "completed_at": "2026-12-31T19:01:43Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s137_steps2000",
+        "runs_subdir": "wave2_smollm2_1_7b",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": null,
+        "placement_arm": null,
+        "grad_gate_mode": "unblocked",
+        "seed": 0,
+        "max_steps": 2000,
+        "final_val_loss": 1.966824,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "eval_only_recovery": true,
+        "eval_elapsed_seconds": 204.79,
+        "completed_at_utc": "2026-12-31T19:01:04Z"
+      }
+    },
+    {
+      "call_id": "fc-01MB6QNQFW3TMWDRAY6NFRY7E7",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_incoming_cut",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "incoming_cut",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2cut_smollm2-1.7b_separate_incoming_cut_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T19:01:51Z",
       "status": "running"
     }
   ]
