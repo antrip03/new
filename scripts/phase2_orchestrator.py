@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from dataclasses import asdict, dataclass
@@ -27,6 +28,36 @@ LEDGER_PATH = REPO_ROOT / "results/icml_rev_v1/phase2/spawned_jobs.json"
 MAX_CONCURRENT_A10G = 6
 MAX_CONCURRENT_A100 = 4
 STAGGER_SECONDS = 12.0
+
+ACCOUNT_CONFIGS: dict[str, dict[str, str]] = {
+    "guneesh-g": {
+        "token_id_env": "MODAL_TOKEN_ID",
+        "token_secret_env": "MODAL_TOKEN_SECRET",
+        "volume_name": "rg-phase2-vol",
+    },
+    "guneesh0601": {
+        "token_id_env": "MODEL_TOKEN_ID2",
+        "token_secret_env": "MODEL_TOKEN_SECRET2",
+        "volume_name": "rg-pilot-vol",
+    },
+}
+
+
+def _configure_account(account: str) -> str:
+    """Bind process Modal credentials to `account` (never printing secrets) and return its volume name."""
+    if account not in ACCOUNT_CONFIGS:
+        raise ValueError(f"Unknown account {account!r}; choose one of {list(ACCOUNT_CONFIGS.keys())}")
+    cfg = ACCOUNT_CONFIGS[account]
+    tok_id = os.environ.get(cfg["token_id_env"], "")
+    tok_sec = os.environ.get(cfg["token_secret_env"], "")
+    if not tok_id or not tok_sec:
+        raise RuntimeError(
+            f"Missing Modal credentials for account {account!r} "
+            f"(expected env vars {cfg['token_id_env']} and {cfg['token_secret_env']})."
+        )
+    os.environ["MODAL_TOKEN_ID"] = tok_id
+    os.environ["MODAL_TOKEN_SECRET"] = tok_sec
+    return cfg["volume_name"]
 
 
 def utc_now_iso() -> str:
@@ -967,11 +998,16 @@ def action_audit() -> None:
     print(f"\nGRAND TOTAL ESTIMATED MISSING COST (Waves 1-5): ${grand_missing_cost:.2f}")
 
 
-def action_spawn_bootstrap(skip_precache: bool = False) -> None:
+def action_spawn_bootstrap(skip_precache: bool = False, account: str = "guneesh-g") -> None:
+    vol_name = _configure_account(account)
     import modal
 
     ledger = load_ledger()
-    existing_keys = {j["run_key"] for j in ledger["jobs"] if j.get("status") in ("running", "completed")}
+    existing_keys = {
+        (j.get("account", "guneesh-g"), j["run_key"])
+        for j in ledger["jobs"]
+        if j.get("status") in ("running", "completed")
+    }
     to_launch: list[tuple[str, str, str, dict[str, Any], str, str]] = [
         ("bootstrap_canary", "run_canary_check", "T4", {"canary_tag": "step1_canary"}, "canary", "step1_canary"),
         ("bootstrap_pile_pythia", "cache_pile_replay", "CPU", {"config_path": "/root/configs/v3_1_train_pythia.yaml"}, "", ""),
@@ -981,13 +1017,15 @@ def action_spawn_bootstrap(skip_precache: bool = False) -> None:
         to_launch.append(("bootstrap_precache_hf", "precache_hf_models", "CPU", {}, "", ""))
 
     for idx, (rk, fn_name, gpu, kw, rsub, rname) in enumerate(to_launch):
-        if rk in existing_keys:
-            print(f"[SKIP] {rk} already in ledger.")
+        if (account, rk) in existing_keys:
+            print(f"[SKIP] {account}:{rk} already in ledger.")
             continue
         fn = modal.Function.from_name(APP_NAME, fn_name)
         call = fn.spawn(**kw)
         rec = {
             "call_id": call.object_id,
+            "account": account,
+            "volume": vol_name,
             "wave": "bootstrap",
             "run_key": rk,
             "fn_name": fn_name,
@@ -1003,27 +1041,84 @@ def action_spawn_bootstrap(skip_precache: bool = False) -> None:
         }
         ledger["jobs"].append(rec)
         save_ledger(ledger)
-        print(f"SPAWNED {rk} ({gpu}) -> call_id={call.object_id}")
+        print(f"SPAWNED [{account}] {rk} ({gpu}) -> call_id={call.object_id}")
         if idx < len(to_launch) - 1:
             time.sleep(3.0)
 
 
-def action_spawn_wave(wave: str, max_spawn: int | None = None, gpu_filter: str | None = None) -> None:
+def action_precache_1_7b(account: str = "guneesh0601") -> None:
+    """Spawn a targeted CPU precache for SmolLM2-1.7B@step-2500000 on `account`."""
+    vol_name = _configure_account(account)
+    import modal
+
+    ledger = load_ledger()
+    rk = f"bootstrap_precache_smollm2_1_7b_{account}"
+    existing = {
+        (j.get("account", "guneesh-g"), j["run_key"])
+        for j in ledger["jobs"]
+        if j.get("status") in ("running", "completed")
+    }
+    if (account, rk) in existing:
+        print(f"[SKIP] {account}:{rk} already in ledger.")
+        return
+    fn = modal.Function.from_name(APP_NAME, "precache_hf_models")
+    call = fn.spawn(models=[("HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints", "step-2500000")])
+    rec = {
+        "call_id": call.object_id,
+        "account": account,
+        "volume": vol_name,
+        "wave": "bootstrap",
+        "run_key": rk,
+        "fn_name": "precache_hf_models",
+        "model": "smollm2-1.7b",
+        "condition": rk,
+        "seed": 42,
+        "gpu": "CPU",
+        "runs_subdir": "",
+        "run_name": "",
+        "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+        "launched_at": utc_now_iso(),
+        "status": "running",
+    }
+    ledger["jobs"].append(rec)
+    save_ledger(ledger)
+    print(f"SPAWNED [{account}] {rk} (CPU) -> call_id={call.object_id}")
+
+
+def action_spawn_wave(
+    wave: str,
+    max_spawn: int | None = None,
+    gpu_filter: str | None = None,
+    account: str = "guneesh-g",
+    run_keys_filter: set[str] | None = None,
+) -> None:
+    vol_name = _configure_account(account)
     import modal
 
     waves = build_wave_manifest()
     if wave not in waves:
         raise ValueError(f"Unknown wave {wave!r}; choose one of {list(waves.keys())}")
 
-    vol = modal.Volume.from_name(VOLUME_NAME)
+    vol = modal.Volume.from_name(vol_name)
     ledger = load_ledger()
 
-    active_a10g = sum(1 for j in ledger["jobs"] if j.get("status") == "running" and j.get("gpu") == "A10G")
-    active_a100 = sum(1 for j in ledger["jobs"] if j.get("status") == "running" and j.get("gpu") == "A100-80GB")
+    active_a10g = sum(
+        1
+        for j in ledger["jobs"]
+        if j.get("status") == "running" and j.get("gpu") == "A10G" and j.get("account", "guneesh-g") == account
+    )
+    active_a100 = sum(
+        1
+        for j in ledger["jobs"]
+        if j.get("status") == "running" and j.get("gpu") == "A100-80GB" and j.get("account", "guneesh-g") == account
+    )
+    # Global across all accounts so we never duplicate a run_key on two accounts simultaneously
     active_or_done_keys = {j["run_key"] for j in ledger["jobs"] if j.get("status") in ("running", "completed")}
 
     spawned_now = 0
     for spec in waves[wave]:
+        if run_keys_filter is not None and spec.run_key not in run_keys_filter:
+            continue
         if gpu_filter and spec.gpu != gpu_filter:
             continue
         if is_done_in_git(spec):
@@ -1033,16 +1128,16 @@ def action_spawn_wave(wave: str, max_spawn: int | None = None, gpu_filter: str |
             print(f"[SKIP LEDGER] {spec.run_key}")
             continue
         if _volume_done_exists(vol, spec.runs_subdir, spec.run_name):
-            print(f"[SKIP VOL _DONE] {spec.run_key} — already done on {VOLUME_NAME}, pulling locally...")
+            print(f"[SKIP VOL _DONE] {spec.run_key} — already done on {vol_name}, pulling locally...")
             _pull_job_outputs(vol, asdict(spec))
             continue
 
-        # Enforce strict concurrency caps
+        # Enforce strict concurrency caps per account
         if spec.gpu == "A10G" and active_a10g >= MAX_CONCURRENT_A10G:
-            print(f"[CAP] Reached MAX_CONCURRENT_A10G={MAX_CONCURRENT_A10G}; stopping batch.")
+            print(f"[CAP] Reached MAX_CONCURRENT_A10G={MAX_CONCURRENT_A10G} on {account}; stopping batch.")
             break
         if spec.gpu == "A100-80GB" and active_a100 >= MAX_CONCURRENT_A100:
-            print(f"[CAP] Reached MAX_CONCURRENT_A100={MAX_CONCURRENT_A100}; stopping batch.")
+            print(f"[CAP] Reached MAX_CONCURRENT_A100={MAX_CONCURRENT_A100} on {account}; stopping batch.")
             break
         if max_spawn is not None and spawned_now >= max_spawn:
             break
@@ -1055,6 +1150,8 @@ def action_spawn_wave(wave: str, max_spawn: int | None = None, gpu_filter: str |
         call = fn.spawn(**spec.kwargs)
         rec = {
             "call_id": call.object_id,
+            "account": account,
+            "volume": vol_name,
             "wave": spec.wave,
             "run_key": spec.run_key,
             "fn_name": spec.fn_name,
@@ -1075,20 +1172,26 @@ def action_spawn_wave(wave: str, max_spawn: int | None = None, gpu_filter: str |
             active_a10g += 1
         elif spec.gpu == "A100-80GB":
             active_a100 += 1
-        print(f"SPAWNED [{spec.wave}] {spec.run_key} ({spec.gpu}) -> call_id={call.object_id}")
+        print(f"SPAWNED [{account} | {spec.wave}] {spec.run_key} ({spec.gpu}) -> call_id={call.object_id}")
 
-    print(f"Spawned {spawned_now} job(s) for {wave}. Active now: A10G={active_a10g}, A100={active_a100}.")
+    print(
+        f"Spawned {spawned_now} job(s) for {wave} on {account} ({vol_name}). "
+        f"Active on {account}: A10G={active_a10g}, A100={active_a100}."
+    )
 
 
-def action_poll(wave_filter: str | None = None) -> None:
+def action_poll(wave_filter: str | None = None, account: str = "guneesh-g") -> None:
+    vol_name = _configure_account(account)
     import modal
 
-    vol = modal.Volume.from_name(VOLUME_NAME)
+    vol = modal.Volume.from_name(vol_name)
     ledger = load_ledger()
     counts = {"running": 0, "completed": 0, "failed": 0}
     changed = False
 
     for entry in ledger["jobs"]:
+        if entry.get("account", "guneesh-g") != account:
+            continue
         if wave_filter and entry.get("wave") != wave_filter:
             continue
         st = entry.get("status", "running")
@@ -1100,7 +1203,7 @@ def action_poll(wave_filter: str | None = None) -> None:
                 entry["completed_at"] = utc_now_iso()
                 entry["result_summary"] = res if isinstance(res, dict) else {"value": str(res)[:200]}
                 changed = True
-                print(f"[COMPLETED] {entry['run_key']} ({entry['call_id']})")
+                print(f"[COMPLETED] [{account}] {entry['run_key']} ({entry['call_id']})")
                 if entry.get("run_name"):
                     pulled = _pull_job_outputs(vol, entry)
                     if pulled:
@@ -1117,15 +1220,17 @@ def action_poll(wave_filter: str | None = None) -> None:
                     entry["failed_at"] = utc_now_iso()
                     entry["error"] = f"{type(exc).__name__}: {exc}"
                     changed = True
-                    print(f"[FAILED] {entry['run_key']} ({entry['call_id']}): {entry['error']}")
+                    print(f"[FAILED] [{account}] {entry['run_key']} ({entry['call_id']}): {entry['error']}")
         counts[entry["status"]] = counts.get(entry["status"], 0) + 1
 
     if changed:
         save_ledger(ledger)
 
-    print(f"\n=== POLL SUMMARY (wave={wave_filter or 'ALL'}) ===")
+    print(f"\n=== POLL SUMMARY (account={account}, wave={wave_filter or 'ALL'}) ===")
     print(f"  completed={counts['completed']} | running={counts['running']} | failed={counts['failed']}")
     for entry in ledger["jobs"]:
+        if entry.get("account", "guneesh-g") != account:
+            continue
         if wave_filter and entry.get("wave") != wave_filter:
             continue
         if entry["status"] != "completed":
@@ -1134,9 +1239,15 @@ def action_poll(wave_filter: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Bulletproof Phase 2 Modal Orchestrator")
-    ap.add_argument("--action", required=True, choices=["audit", "spawn_bootstrap", "spawn_wave", "poll"])
+    ap.add_argument(
+        "--action",
+        required=True,
+        choices=["audit", "spawn_bootstrap", "precache_1_7b", "spawn_wave", "poll"],
+    )
+    ap.add_argument("--account", default="guneesh-g", choices=sorted(ACCOUNT_CONFIGS.keys()))
     ap.add_argument("--wave", default="")
     ap.add_argument("--gpu", default="")
+    ap.add_argument("--run-keys", default="", help="Comma-separated run_key filter for spawn_wave")
     ap.add_argument("--max-spawn", type=int, default=0)
     ap.add_argument("--skip-precache", action="store_true")
     args = ap.parse_args()
@@ -1144,17 +1255,22 @@ def main() -> None:
     if args.action == "audit":
         action_audit()
     elif args.action == "spawn_bootstrap":
-        action_spawn_bootstrap(skip_precache=args.skip_precache)
+        action_spawn_bootstrap(skip_precache=args.skip_precache, account=args.account)
+    elif args.action == "precache_1_7b":
+        action_precache_1_7b(account=args.account)
     elif args.action == "spawn_wave":
         if not args.wave:
             raise ValueError("--wave is required for --action spawn_wave")
+        rk_filter = {k.strip() for k in args.run_keys.split(",") if k.strip()} or None
         action_spawn_wave(
             args.wave,
             max_spawn=args.max_spawn if args.max_spawn > 0 else None,
             gpu_filter=args.gpu or None,
+            account=args.account,
+            run_keys_filter=rk_filter,
         )
     elif args.action == "poll":
-        action_poll(wave_filter=args.wave or None)
+        action_poll(wave_filter=args.wave or None, account=args.account)
 
 
 if __name__ == "__main__":

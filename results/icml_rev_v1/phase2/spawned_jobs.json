@@ -846,6 +846,105 @@
       "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
       "launched_at": "2026-12-31T17:07:19Z",
       "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6JJ3H46V02XMR4GDWW23TZ",
+      "account": "guneesh0601",
+      "volume": "rg-pilot-vol",
+      "wave": "bootstrap",
+      "run_key": "bootstrap_precache_smollm2_1_7b_guneesh0601",
+      "fn_name": "precache_hf_models",
+      "model": "smollm2-1.7b",
+      "condition": "bootstrap_precache_smollm2_1_7b_guneesh0601",
+      "seed": 42,
+      "gpu": "CPU",
+      "runs_subdir": "",
+      "run_name": "",
+      "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+      "launched_at": "2026-12-31T17:32:29Z",
+      "status": "completed",
+      "completed_at": "2026-12-31T17:33:27Z",
+      "result_summary": {
+        "status": "DONE",
+        "models": [
+          {
+            "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+            "revision": "step-2500000",
+            "local_dir": "/__modal/volumes/vo-ssUdDIPfBpWGNu4BKVDr3E/hf_cache/models--HuggingFaceTB--SmolLM2-1.7B-intermediate-checkpoints/snapshots/86ba3d9deabedb1bdf2a0902fd09869eee6d6fab",
+            "elapsed_seconds": 7.41
+          }
+        ],
+        "total_elapsed_seconds": 7.47,
+        "completed_at_utc": "2026-12-31T17:32:41Z"
+      }
+    },
+    {
+      "call_id": "fc-01MB6JMAQCG1QME62G95M32KXZ",
+      "account": "guneesh0601",
+      "volume": "rg-pilot-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s42_direct_1hop",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "direct_1hop",
+      "seed": 42,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s42_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T17:33:42Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6JMPP643RYPGQC86T4F4NK",
+      "account": "guneesh0601",
+      "volume": "rg-pilot-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_direct_1hop",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "direct_1hop",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2b_smollm2-1.7b_separate_direct_1hop_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T17:33:54Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6JN2QANVWQPZPJVZPX01RC",
+      "account": "guneesh0601",
+      "volume": "rg-pilot-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s42_shuffled_assoc",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "shuffled_assoc",
+      "seed": 42,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s42_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T17:34:07Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6JNENZZ4SQVJ4J6H72J07H",
+      "account": "guneesh0601",
+      "volume": "rg-pilot-vol",
+      "wave": "wave2",
+      "run_key": "w2_smollm2_1_7b_s137_shuffled_assoc",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "shuffled_assoc",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave2_smollm2_1_7b",
+      "run_name": "p2b_smollm2-1.7b_separate_shuffled_assoc_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave2_smollm2_1_7b",
+      "launched_at": "2026-12-31T17:34:19Z",
+      "status": "running"
     }
   ]
 }

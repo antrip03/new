@@ -41,7 +41,7 @@ except ImportError:  # pragma: no cover - local CPU test environments without `m
 
 
 APP_NAME = "rg-phase2"
-VOLUME_NAME = "rg-phase2-vol"
+VOLUME_NAME = os.environ.get("RG_PHASE2_VOLUME", "rg-phase2-vol")
 SECRET_NAME = "rg-phase2-secrets"
 VOLUME_MOUNT = "/vol"
 HF_CACHE_DIR = f"{VOLUME_MOUNT}/hf_cache"
@@ -350,7 +350,10 @@ def _execute_train_and_eval_impl(
 
 if modal is not None:
     app = modal.App(APP_NAME)
-    volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True, version=2)
+    if VOLUME_NAME == "rg-phase2-vol":
+        volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True, version=2)
+    else:
+        volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
     phase2_secrets = [modal.Secret.from_name(SECRET_NAME)]
 
     image = (
