@@ -84,4 +84,21 @@ def test_orchestrator_concurrency_caps_and_wave_manifest() -> None:
     assert orch.is_done_in_git(w1_by_key["w1_pythia160m_s2025_masked"]) is True
     assert orch.is_done_in_git(w1_by_key["w1_pythia160m_s2025_close_swap"]) is True
     assert orch.is_done_in_git(w1_by_key["w1_smollm2_360m_l8_s137_unblocked"]) is True
-    assert orch.is_done_in_git(w1_by_key["w1_pythia160m_s2025_unrelated_filler"]) is False
+    assert orch.is_done_in_git(w1_by_key["w1_pythia160m_s2025_unrelated_filler"]) is True
+    assert orch.is_done_in_git(
+        orch.JobSpec(
+            wave="test",
+            run_key="missing",
+            fn_name="fn",
+            model="m",
+            condition="c",
+            seed=1,
+            gpu="A10G",
+            runs_subdir="",
+            run_name="x",
+            local_dir="",
+            kwargs={},
+            est_cost_usd=0.0,
+            already_in_git_path="results/does_not_exist_ever.json",
+        )
+    ) is False

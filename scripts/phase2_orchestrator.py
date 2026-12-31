@@ -204,15 +204,16 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
             git_eval = "artifacts/v4_1_smollm2_disjoint/results/v4_1_smollm2-360m_separate_full_chain_mix6pct_E1_s137_steps2500_eval_summary.json"
         else:
             git_eval = f"results/icml_rev_v1/phase1_5/job2_parity_l8/{rname}_eval_summary.json"
+        use_a100 = gate == "gate_embed_only"
         w1.append(
             JobSpec(
                 wave="wave1",
                 run_key=f"w1_smollm2_360m_l8_s137_{gate}",
-                fn_name="run_train_and_eval_a10g",
+                fn_name="run_train_and_eval_a100" if use_a100 else "run_train_and_eval_a10g",
                 model="smollm2-360m",
                 condition=f"full_chain:{gate}",
                 seed=137,
-                gpu="A10G",
+                gpu="A100-80GB" if use_a100 else "A10G",
                 runs_subdir="wave1_job2_l8_s137",
                 run_name=rname,
                 local_dir="results/icml_rev_v1/phase1_5/job2_parity_l8",
@@ -232,12 +233,12 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                     "eval_config_path": "/root/configs/v4_1_eval_smollm2.yaml",
                     "keep_checkpoints": False,
                 },
-                est_cost_usd=1.42,
+                est_cost_usd=1.05 if use_a100 else 1.42,
                 already_in_git_path=git_eval,
             )
         )
 
-    # Job 3A: SmolLM2-360M V4.1 direct_1hop & shuffled_assoc (s42, s137)
+    # Job 3A: SmolLM2-360M V4.1 direct_1hop & shuffled_assoc (s42, s137) — routed to A100-80GB
     for cond in ("direct_1hop", "shuffled_assoc"):
         for seed in (42, 137):
             rname = _compute_run_name(
@@ -256,11 +257,11 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                 JobSpec(
                     wave="wave1",
                     run_key=f"w1_smollm2_360m_s{seed}_{cond}",
-                    fn_name="run_train_and_eval_a10g",
+                    fn_name="run_train_and_eval_a100",
                     model="smollm2-360m",
                     condition=cond,
                     seed=seed,
-                    gpu="A10G",
+                    gpu="A100-80GB",
                     runs_subdir="wave1_job3a_baselines",
                     run_name=rname,
                     local_dir="results/icml_rev_v1/phase1_5/job3a_baselines",
@@ -279,7 +280,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "eval_config_path": "/root/configs/v4_1_eval_smollm2.yaml",
                         "keep_checkpoints": False,
                     },
-                    est_cost_usd=1.42,
+                    est_cost_usd=1.05,
                     already_in_git_path=git_eval,
                 )
             )

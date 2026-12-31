@@ -467,7 +467,7 @@
       "run_name": "p15l8_smollm2-360m_separate_full_chain_mix6pct_E1_s137_steps2500_gate_embed_only",
       "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
       "launched_at": "2026-12-31T15:39:17Z",
-      "status": "running"
+      "status": "canceled_preemption_a10g"
     },
     {
       "call_id": "fc-01MB6C36BFBEBR9RAQ2TWHCV4X",
@@ -512,7 +512,7 @@
       "run_name": "p15b_smollm2-360m_separate_direct_1hop_mix6pct_E1_s42_steps2500",
       "local_dir": "results/icml_rev_v1/phase1_5/job3a_baselines",
       "launched_at": "2026-12-31T15:39:54Z",
-      "status": "running"
+      "status": "canceled_preemption_a10g"
     },
     {
       "call_id": "fc-01MB6C4A99D6CAVS6HZX3HY76A",
@@ -527,6 +527,68 @@
       "run_name": "p15b_smollm2-360m_separate_direct_1hop_mix6pct_E1_s137_steps2500",
       "local_dir": "results/icml_rev_v1/phase1_5/job3a_baselines",
       "launched_at": "2026-12-31T15:40:06Z",
+      "status": "canceled_preemption_a10g",
+      "failed_at": "2026-12-31T16:28:59Z",
+      "error": "InternalFailure: Server has lost track of input"
+    },
+    {
+      "call_id": "fc-01MB6F6RKH721SK5W39QQSM11A",
+      "wave": "wave1",
+      "run_key": "w1_smollm2_360m_l8_s137_gate_embed_only",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-360m",
+      "condition": "full_chain:gate_embed_only",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave1_job2_l8_s137",
+      "run_name": "p15l8_smollm2-360m_separate_full_chain_mix6pct_E1_s137_steps2500_gate_embed_only",
+      "local_dir": "results/icml_rev_v1/phase1_5/job2_parity_l8",
+      "launched_at": "2026-12-31T16:33:52Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6F74KYC538CJ26R8D1N7XD",
+      "wave": "wave1",
+      "run_key": "w1_smollm2_360m_s42_direct_1hop",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-360m",
+      "condition": "direct_1hop",
+      "seed": 42,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave1_job3a_baselines",
+      "run_name": "p15b_smollm2-360m_separate_direct_1hop_mix6pct_E1_s42_steps2500",
+      "local_dir": "results/icml_rev_v1/phase1_5/job3a_baselines",
+      "launched_at": "2026-12-31T16:34:04Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6F7GMCPRX9W16WWMAGN253",
+      "wave": "wave1",
+      "run_key": "w1_smollm2_360m_s137_direct_1hop",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-360m",
+      "condition": "direct_1hop",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave1_job3a_baselines",
+      "run_name": "p15b_smollm2-360m_separate_direct_1hop_mix6pct_E1_s137_steps2500",
+      "local_dir": "results/icml_rev_v1/phase1_5/job3a_baselines",
+      "launched_at": "2026-12-31T16:34:16Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB6F7WKYEWPS5VQKR0A7KYRG",
+      "wave": "wave1",
+      "run_key": "w1_smollm2_360m_s42_shuffled_assoc",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-360m",
+      "condition": "shuffled_assoc",
+      "seed": 42,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave1_job3a_baselines",
+      "run_name": "p15b_smollm2-360m_separate_shuffled_assoc_mix6pct_E1_s42_steps2500",
+      "local_dir": "results/icml_rev_v1/phase1_5/job3a_baselines",
+      "launched_at": "2026-12-31T16:34:29Z",
       "status": "running"
     }
   ]
