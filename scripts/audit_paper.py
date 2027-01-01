@@ -49,6 +49,7 @@ def check_banned_terms(tex_files: list[Path], pdf_text: str) -> list[str]:
         (r"\bteammate\b", "internal workflow word (teammate)"),
         (r"abcoikcns", "account leak (abcoikcns)"),
         (r"github\.com", "non-anonymous GitHub URL"),
+        (r"\bTODO\b", "unresolved TODO placeholder"),
     ]
     failures: list[str] = []
     for path in tex_files:
