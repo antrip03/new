@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "run_name": "p2co_smollm2-1.7b_co_occurring_unrelated_filler_mix6pct_E1_s137_steps2000",
+  "runs_subdir": "wave5_coocc",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+  "revision": "step-2500000",
+  "condition": "unrelated_filler",
+  "placement_arm": "co_occurring",
+  "grad_gate_mode": "unblocked",
+  "seed": 137,
+  "max_steps": 2000,
+  "final_val_loss": 1.957072,
+  "checkpoint_steps": [
+    0,
+    1000,
+    2000
+  ],
+  "keep_checkpoints": false,
+  "checkpoints_pruned_after_eval": true,
+  "train_elapsed_seconds": 1198.7,
+  "eval_elapsed_seconds": 100.95,
+  "total_elapsed_seconds": 1308.25,
+  "completed_at_utc": "2027-01-01T14:34:58Z"
+}
