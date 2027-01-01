@@ -3870,7 +3870,15 @@
       "run_name": "wave3_level7_pythia_1_4b_s137",
       "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
       "launched_at": "2027-01-01T10:57:56Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T11:39:48Z",
+      "result_summary": {
+        "status": "DONE",
+        "out_subdir": "wave3_level7_pythia_1_4b_s137",
+        "output_json": "/vol/runs/wave3_level7_pythia_1_4b_s137/level7_results.json",
+        "run_module_7b": false,
+        "elapsed_seconds": 245.38
+      }
     }
   ]
 }
