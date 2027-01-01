@@ -3300,7 +3300,32 @@
       "run_name": "p2_pythia-1.4b_separate_full_chain_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
       "launched_at": "2027-01-01T10:00:51Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:57:21Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2_pythia-1.4b_separate_full_chain_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave3_pythia_scaling",
+        "model_id": "EleutherAI/pythia-1.4b",
+        "revision": "step64000",
+        "condition": "full_chain",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.952482,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": true,
+        "checkpoints_pruned_after_eval": false,
+        "train_elapsed_seconds": 2118.22,
+        "eval_elapsed_seconds": 112.92,
+        "total_elapsed_seconds": 2247.86,
+        "completed_at_utc": "2027-01-01T10:38:30Z"
+      }
     },
     {
       "call_id": "fc-01MB8B471Y735VWAYW20MFTY7F",
@@ -3317,7 +3342,32 @@
       "run_name": "p2_pythia-1.4b_separate_masked_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
       "launched_at": "2027-01-01T10:01:03Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:57:24Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2_pythia-1.4b_separate_masked_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave3_pythia_scaling",
+        "model_id": "EleutherAI/pythia-1.4b",
+        "revision": "step64000",
+        "condition": "masked",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.953373,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": true,
+        "checkpoints_pruned_after_eval": false,
+        "train_elapsed_seconds": 2135.15,
+        "eval_elapsed_seconds": 109.27,
+        "total_elapsed_seconds": 2261.07,
+        "completed_at_utc": "2027-01-01T10:38:55Z"
+      }
     },
     {
       "call_id": "fc-01MB8B4K3EPGQH085A812BX5MT",
@@ -3334,7 +3384,32 @@
       "run_name": "p2_pythia-1.4b_separate_close_swap_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
       "launched_at": "2027-01-01T10:01:15Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:57:25Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2_pythia-1.4b_separate_close_swap_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave3_pythia_scaling",
+        "model_id": "EleutherAI/pythia-1.4b",
+        "revision": "step64000",
+        "condition": "close_swap",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.954585,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 2048.99,
+        "eval_elapsed_seconds": 157.91,
+        "total_elapsed_seconds": 2213.35,
+        "completed_at_utc": "2027-01-01T10:38:33Z"
+      }
     },
     {
       "call_id": "fc-01MB8B4Z566120GVZ69C4G5Z1A",
@@ -3351,7 +3426,32 @@
       "run_name": "p2_pythia-1.4b_separate_unrelated_filler_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
       "launched_at": "2027-01-01T10:01:28Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:57:27Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2_pythia-1.4b_separate_unrelated_filler_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave3_pythia_scaling",
+        "model_id": "EleutherAI/pythia-1.4b",
+        "revision": "step64000",
+        "condition": "unrelated_filler",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.9554,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 2271.55,
+        "eval_elapsed_seconds": 103.06,
+        "total_elapsed_seconds": 2385.0,
+        "completed_at_utc": "2027-01-01T10:41:28Z"
+      }
     },
     {
       "call_id": "fc-01MB8B51W6CV5QH6BZKNCZKCAY",
@@ -3728,6 +3828,48 @@
       "run_name": "b2_smollm2-1.7b_separate_full_chain_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave4_batch2",
       "launched_at": "2027-01-01T10:02:59Z",
+      "status": "completed",
+      "completed_at": "2027-01-01T10:57:33Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "b2_smollm2-1.7b_separate_full_chain_mix6pct_E1_s137_steps2000",
+        "runs_subdir": "wave4_batch2",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": "full_chain",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.968317,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 2839.63,
+        "eval_elapsed_seconds": 157.97,
+        "total_elapsed_seconds": 3008.39,
+        "completed_at_utc": "2027-01-01T10:55:41Z"
+      }
+    },
+    {
+      "call_id": "fc-01MB8ECBT9B62EVCJ7XPSDMC4F",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave3_l7",
+      "run_key": "wave3_level7_pythia_1_4b_s137",
+      "fn_name": "run_level7_full_a100",
+      "model": "pythia-1.4b",
+      "condition": "level7_7a_7c",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "",
+      "run_name": "wave3_level7_pythia_1_4b_s137",
+      "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
+      "launched_at": "2027-01-01T10:57:56Z",
       "status": "running"
     }
   ]
