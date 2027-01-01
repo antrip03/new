@@ -3250,7 +3250,15 @@
       "run_name": "wave3_level7_pythia_410m_s137",
       "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
       "launched_at": "2027-01-01T10:00:36Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:14:48Z",
+      "result_summary": {
+        "status": "DONE",
+        "out_subdir": "wave3_level7_pythia_410m_s137",
+        "output_json": "/vol/runs/wave3_level7_pythia_410m_s137/level7_results.json",
+        "run_module_7b": false,
+        "elapsed_seconds": 306.89
+      }
     },
     {
       "call_id": "fc-01MB8B3RBPZ6T9BQPFAJ2BKFZJ",
@@ -3267,7 +3275,15 @@
       "run_name": "wave3_level7_pythia_1_4b_s42",
       "local_dir": "results/icml_rev_v1/phase2/wave3_pythia_scaling",
       "launched_at": "2027-01-01T10:00:48Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:14:49Z",
+      "result_summary": {
+        "status": "DONE",
+        "out_subdir": "wave3_level7_pythia_1_4b_s42",
+        "output_json": "/vol/runs/wave3_level7_pythia_1_4b_s42/level7_results.json",
+        "run_module_7b": false,
+        "elapsed_seconds": 370.02
+      }
     },
     {
       "call_id": "fc-01MB8B3V2QSXMFB1DQ3W3HDTR9",
@@ -3352,7 +3368,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_full_chain_mix5pct_E1_s42_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:01:30Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:14:55Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_full_chain_mix5pct_E1_s42_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "full_chain",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 42,
+        "max_steps": 2000,
+        "final_val_loss": 2.32699,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 391.51,
+        "eval_elapsed_seconds": 115.65,
+        "total_elapsed_seconds": 515.55,
+        "completed_at_utc": "2027-01-01T10:10:20Z"
+      }
     },
     {
       "call_id": "fc-01MB8B5DWF8GNKEY0FNHKNH8PS",
@@ -3369,7 +3413,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_masked_mix5pct_E1_s42_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:01:43Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:14:56Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_masked_mix5pct_E1_s42_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "masked",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 42,
+        "max_steps": 2000,
+        "final_val_loss": 2.330617,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 396.73,
+        "eval_elapsed_seconds": 120.24,
+        "total_elapsed_seconds": 524.01,
+        "completed_at_utc": "2027-01-01T10:10:39Z"
+      }
     },
     {
       "call_id": "fc-01MB8B5SXJHK8SVZEY34GSJ741",
@@ -3386,7 +3458,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_close_swap_mix5pct_E1_s42_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:01:55Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:14:58Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_close_swap_mix5pct_E1_s42_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "close_swap",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 42,
+        "max_steps": 2000,
+        "final_val_loss": 2.325668,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 414.0,
+        "eval_elapsed_seconds": 112.38,
+        "total_elapsed_seconds": 535.61,
+        "completed_at_utc": "2027-01-01T10:11:00Z"
+      }
     },
     {
       "call_id": "fc-01MB8B65WWGH5P8F4CPPQWJDNW",
@@ -3403,7 +3503,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_unrelated_filler_mix5pct_E1_s42_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:02:07Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:15:00Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_unrelated_filler_mix5pct_E1_s42_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "unrelated_filler",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 42,
+        "max_steps": 2000,
+        "final_val_loss": 2.327627,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 416.3,
+        "eval_elapsed_seconds": 115.1,
+        "total_elapsed_seconds": 540.03,
+        "completed_at_utc": "2027-01-01T10:11:27Z"
+      }
     },
     {
       "call_id": "fc-01MB8B6HXHB6WGNMVZ7Z0EKXB8",
@@ -3420,7 +3548,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_full_chain_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:02:19Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:15:03Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_full_chain_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "full_chain",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 2.328132,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 349.89,
+        "eval_elapsed_seconds": 115.58,
+        "total_elapsed_seconds": 471.31,
+        "completed_at_utc": "2027-01-01T10:10:44Z"
+      }
     },
     {
       "call_id": "fc-01MB8B6XWZXWS5RR1ZEFT8RFBG",
@@ -3437,7 +3593,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_masked_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:02:32Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:15:05Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_masked_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "masked",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 2.330269,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 396.33,
+        "eval_elapsed_seconds": 117.05,
+        "total_elapsed_seconds": 519.39,
+        "completed_at_utc": "2027-01-01T10:12:02Z"
+      }
     },
     {
       "call_id": "fc-01MB8B79W232NQHTH5WS1H8QED",
@@ -3454,7 +3638,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_close_swap_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:02:44Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:15:08Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_close_swap_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "close_swap",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 2.326798,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 367.32,
+        "eval_elapsed_seconds": 108.06,
+        "total_elapsed_seconds": 480.36,
+        "completed_at_utc": "2027-01-01T10:11:46Z"
+      }
     },
     {
       "call_id": "fc-01MB8B7NVK06HF4ZSX1M684NQP",
@@ -3471,7 +3683,35 @@
       "run_name": "p2co_pythia-160m_co_occurring_unrelated_filler_mix5pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T10:02:56Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T10:15:11Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_pythia-160m_co_occurring_unrelated_filler_mix5pct_E1_s137_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "EleutherAI/pythia-160m",
+        "revision": "step64000",
+        "condition": "unrelated_filler",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 2.327799,
+        "checkpoint_steps": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 352.41,
+        "eval_elapsed_seconds": 118.44,
+        "total_elapsed_seconds": 476.17,
+        "completed_at_utc": "2027-01-01T10:11:42Z"
+      }
     },
     {
       "call_id": "fc-01MB8B7RKTHB8XFY4JAKKP169C",

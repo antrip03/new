@@ -1,0 +1,27 @@
+{
+  "status": "DONE",
+  "run_name": "p2co_pythia-160m_co_occurring_full_chain_mix5pct_E1_s42_steps2000",
+  "runs_subdir": "wave5_coocc",
+  "model_id": "EleutherAI/pythia-160m",
+  "revision": "step64000",
+  "condition": "full_chain",
+  "placement_arm": "co_occurring",
+  "grad_gate_mode": "unblocked",
+  "seed": 42,
+  "max_steps": 2000,
+  "final_val_loss": 2.32699,
+  "checkpoint_steps": [
+    0,
+    400,
+    800,
+    1200,
+    1600,
+    2000
+  ],
+  "keep_checkpoints": false,
+  "checkpoints_pruned_after_eval": true,
+  "train_elapsed_seconds": 391.51,
+  "eval_elapsed_seconds": 115.65,
+  "total_elapsed_seconds": 515.55,
+  "completed_at_utc": "2027-01-01T10:10:20Z"
+}

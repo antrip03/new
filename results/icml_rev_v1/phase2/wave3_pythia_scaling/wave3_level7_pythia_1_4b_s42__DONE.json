@@ -1,0 +1,8 @@
+{
+  "status": "DONE",
+  "out_subdir": "wave3_level7_pythia_1_4b_s42",
+  "output_json": "/vol/runs/wave3_level7_pythia_1_4b_s42/level7_results.json",
+  "run_module_7b": false,
+  "elapsed_seconds": 370.02,
+  "completed_at_utc": "2027-01-01T10:07:08Z"
+}
