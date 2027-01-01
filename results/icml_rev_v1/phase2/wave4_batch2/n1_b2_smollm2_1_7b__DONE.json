@@ -1,0 +1,10 @@
+{
+  "status": "DONE",
+  "out_subdir": "n1_b2_smollm2_1_7b",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+  "revision": "step-2500000",
+  "output_path": "/vol/runs/n1_b2_smollm2_1_7b/root_neurons_pilot.json",
+  "n_chains": 18,
+  "elapsed_seconds": 111.32,
+  "completed_at_utc": "2027-01-01T08:04:53Z"
+}

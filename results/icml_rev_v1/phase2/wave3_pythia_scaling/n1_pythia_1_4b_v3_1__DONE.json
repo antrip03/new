@@ -1,0 +1,10 @@
+{
+  "status": "DONE",
+  "out_subdir": "n1_pythia_1_4b_v3_1",
+  "model_id": "EleutherAI/pythia-1.4b",
+  "revision": "step64000",
+  "output_path": "/vol/runs/n1_pythia_1_4b_v3_1/root_neurons_pilot.json",
+  "n_chains": 18,
+  "elapsed_seconds": 86.98,
+  "completed_at_utc": "2027-01-01T08:00:38Z"
+}
