@@ -144,3 +144,17 @@ def test_resolve_root_neurons_path_rejects_wrong_model_id(tmp_path: Path) -> Non
             expected_model_id="HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
         )
 
+
+def test_phase2_modal_all_rg_imports_resolve() -> None:
+    import ast
+    import importlib
+
+    src = Path("src/rg/phase2_modal.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("rg."):
+            mod = importlib.import_module(node.module)
+            for alias in node.names:
+                assert hasattr(mod, alias.name), f"Missing symbol {alias.name} in {node.module} (line {node.lineno})"
+
+

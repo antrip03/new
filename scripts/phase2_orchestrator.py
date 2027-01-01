@@ -40,6 +40,11 @@ ACCOUNT_CONFIGS: dict[str, dict[str, str]] = {
         "token_secret_env": "MODEL_TOKEN_SECRET2",
         "volume_name": "rg-pilot-vol",
     },
+    "abcoikcns": {
+        "token_id_env": "MODEL_TOKEN_ID3",
+        "token_secret_env": "MODEL_TOKEN_SECRET3",
+        "volume_name": "rg-phase2-vol",
+    },
 }
 
 
@@ -527,11 +532,11 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
         JobSpec(
             wave="wave3_screen",
             run_key="w3_n1_screen_pythia410m",
-            fn_name="run_n1_screen_a10g",
+            fn_name="run_n1_screen_a100",
             model="pythia-410m",
             condition="n1_screen",
             seed=42,
-            gpu="A10G",
+            gpu="A100-80GB",
             runs_subdir="",
             run_name="n1_pythia_410m_v3_1",
             local_dir="results/icml_rev_v1/phase2/wave3_pythia_scaling",
@@ -540,7 +545,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                 "out_subdir": "n1_pythia_410m_v3_1",
                 "eval_config_path": "/root/configs/v7_eval_pythia_410m.yaml",
             },
-            est_cost_usd=0.05,
+            est_cost_usd=0.06,
             already_in_git_path="results/icml_rev_v1/phase2/wave3_pythia_scaling/n1_pythia_410m_v3_1_root_neurons_pilot.json",
         ),
         JobSpec(
@@ -565,7 +570,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
     ]
 
     w3: list[JobSpec] = []
-    # Pythia-410M (A10G, 4 conds x 2 seeds)
+    # Pythia-410M (routed to A100-80GB to avoid A10G spot preemptions, 4 conds x 2 seeds)
     for seed in (42, 137):
         for cond in ("full_chain", "masked", "close_swap", "unrelated_filler"):
             rname = _compute_run_name(
@@ -583,11 +588,11 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                 JobSpec(
                     wave="wave3",
                     run_key=f"w3_pythia410m_s{seed}_{cond}",
-                    fn_name="run_train_and_eval_a10g",
+                    fn_name="run_train_and_eval_a100",
                     model="pythia-410m",
                     condition=cond,
                     seed=seed,
-                    gpu="A10G",
+                    gpu="A100-80GB",
                     runs_subdir="wave3_pythia_scaling",
                     run_name=rname,
                     local_dir="results/icml_rev_v1/phase2/wave3_pythia_scaling",
@@ -607,7 +612,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "root_neurons_relpath": "runs/n1_pythia_410m_v3_1/root_neurons_pilot.json",
                         "keep_checkpoints": cond in ("full_chain", "masked"),
                     },
-                    est_cost_usd=0.95,
+                    est_cost_usd=1.05,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave3_pythia_scaling/{rname}_eval_summary.json",
                 )
             )
@@ -653,7 +658,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "root_neurons_relpath": "runs/n1_pythia_1_4b_v3_1/root_neurons_pilot.json",
                         "keep_checkpoints": cond in ("full_chain", "masked"),
                     },
-                    est_cost_usd=2.30,
+                    est_cost_usd=1.90,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave3_pythia_scaling/{rname}_eval_summary.json",
                 )
             )
@@ -696,7 +701,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "exclude_early_layers": (0, 1, 2),
                         "prune_source_ckpts_after": True,
                     },
-                    est_cost_usd=0.50,
+                    est_cost_usd=0.45,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave3_pythia_scaling/{out_sub}_level7_results.json",
                 )
             )
@@ -709,11 +714,11 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
         JobSpec(
             wave="wave4_screen",
             run_key="w4_n1_screen_b2_smollm2_360m",
-            fn_name="run_n1_screen_a10g",
+            fn_name="run_n1_screen_a100",
             model="smollm2-360m",
             condition="n1_screen",
             seed=42,
-            gpu="A10G",
+            gpu="A100-80GB",
             runs_subdir="",
             run_name="n1_b2_smollm2_360m",
             local_dir="results/icml_rev_v1/phase2/wave4_batch2",
@@ -722,7 +727,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                 "out_subdir": "n1_b2_smollm2_360m",
                 "eval_config_path": "/root/configs/v4_1_b2_eval_smollm2_360m.yaml",
             },
-            est_cost_usd=0.05,
+            est_cost_usd=0.06,
             already_in_git_path="results/icml_rev_v1/phase2/wave4_batch2/n1_b2_smollm2_360m_root_neurons_pilot.json",
         ),
         JobSpec(
@@ -754,11 +759,11 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                 JobSpec(
                     wave="wave4",
                     run_key=f"w4_b2_smollm2_360m_s{seed}_{cond}",
-                    fn_name="run_train_and_eval_a10g",
+                    fn_name="run_train_and_eval_a100",
                     model="smollm2-360m",
                     condition=cond,
                     seed=seed,
-                    gpu="A10G",
+                    gpu="A100-80GB",
                     runs_subdir="wave4_batch2",
                     run_name=rname_360,
                     local_dir="results/icml_rev_v1/phase2/wave4_batch2",
@@ -778,7 +783,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "root_neurons_relpath": "runs/n1_b2_smollm2_360m/root_neurons_pilot.json",
                         "keep_checkpoints": False,
                     },
-                    est_cost_usd=1.42,
+                    est_cost_usd=1.35,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave4_batch2/{rname_360}_eval_summary.json",
                 )
             )
@@ -811,7 +816,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "root_neurons_relpath": "runs/n1_b2_smollm2_1_7b/root_neurons_pilot.json",
                         "keep_checkpoints": False,
                     },
-                    est_cost_usd=2.75,
+                    est_cost_usd=2.25,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave4_batch2/{rname_17}_eval_summary.json",
                 )
             )
@@ -823,17 +828,17 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
     w5: list[JobSpec] = []
     for seed in (42, 137):
         for cond in ("full_chain", "masked", "close_swap", "unrelated_filler"):
-            # Pythia-160M
+            # Pythia-160M (routed to A100-80GB, ~9 min, zero preemption)
             rp = _compute_run_name("configs/v3_1_train_pythia.yaml", condition=cond, placement_arm="co_occurring", chain_mix_ratio=0.05, lr=6e-5, seed=seed, max_steps=2000, full_ckpt_every=400, run_tag="p2co")
             w5.append(
                 JobSpec(
                     wave="wave5",
                     run_key=f"w5_coocc_pythia160m_s{seed}_{cond}",
-                    fn_name="run_train_and_eval_a10g",
+                    fn_name="run_train_and_eval_a100",
                     model="pythia-160m",
                     condition=f"co_occurring:{cond}",
                     seed=seed,
-                    gpu="A10G",
+                    gpu="A100-80GB",
                     runs_subdir="wave5_coocc",
                     run_name=rp,
                     local_dir="results/icml_rev_v1/phase2/wave5_coocc",
@@ -852,21 +857,21 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "eval_config_path": "/root/configs/v3_1_eval_pythia.yaml",
                         "keep_checkpoints": False,
                     },
-                    est_cost_usd=0.38,
+                    est_cost_usd=0.40,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave5_coocc/{rp}_eval_summary.json",
                 )
             )
-            # SmolLM2-360M
+            # SmolLM2-360M (routed to A100-80GB, ~30 min, zero preemption)
             r3 = _compute_run_name("configs/v4_1_train_smollm2.yaml", condition=cond, placement_arm="co_occurring", chain_mix_ratio=0.06, lr=4e-5, seed=seed, max_steps=2500, full_ckpt_every=500, run_tag="p2co")
             w5.append(
                 JobSpec(
                     wave="wave5",
                     run_key=f"w5_coocc_smollm2_360m_s{seed}_{cond}",
-                    fn_name="run_train_and_eval_a10g",
+                    fn_name="run_train_and_eval_a100",
                     model="smollm2-360m",
                     condition=f"co_occurring:{cond}",
                     seed=seed,
-                    gpu="A10G",
+                    gpu="A100-80GB",
                     runs_subdir="wave5_coocc",
                     run_name=r3,
                     local_dir="results/icml_rev_v1/phase2/wave5_coocc",
@@ -885,7 +890,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "eval_config_path": "/root/configs/v4_1_eval_smollm2.yaml",
                         "keep_checkpoints": False,
                     },
-                    est_cost_usd=1.42,
+                    est_cost_usd=1.35,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave5_coocc/{r3}_eval_summary.json",
                 )
             )
@@ -919,7 +924,7 @@ def build_wave_manifest() -> dict[str, list[JobSpec]]:
                         "root_neurons_relpath": "artifacts/v6_smollm2_1_7b/root_neurons_pilot.json",
                         "keep_checkpoints": False,
                     },
-                    est_cost_usd=2.75,
+                    est_cost_usd=2.25,
                     already_in_git_path=f"results/icml_rev_v1/phase2/wave5_coocc/{r17}_eval_summary.json",
                 )
             )
@@ -1320,12 +1325,72 @@ def action_eval_only(
     print(f"Spawned {spawned_now} eval-only job(s) on {account} ({vol_name}). Active A100={active_a100}.")
 
 
+def action_bootstrap_smollm2(account: str = "abcoikcns") -> None:
+    """Fast CPU-only bootstrap for SmolLM2-360M/1.7B weights + SmolLM2 replay cache (~2 min, ~$0.03)."""
+    vol_name = _configure_account(account)
+    import modal
+
+    ledger = load_ledger()
+    existing = {
+        (j.get("account", "guneesh-g"), j["run_key"])
+        for j in ledger["jobs"]
+        if j.get("status") in ("running", "completed")
+    }
+    to_launch = [
+        (
+            f"bootstrap_pile_smollm2_{account}",
+            "cache_pile_replay",
+            "CPU",
+            {"config_path": "/root/configs/v4_1_train_smollm2.yaml"},
+        ),
+        (
+            f"bootstrap_precache_smollm2_{account}",
+            "precache_hf_models",
+            "CPU",
+            {
+                "models": [
+                    ("HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints", "step-1280000"),
+                    ("HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints", "step-2500000"),
+                ]
+            },
+        ),
+    ]
+    for idx, (rk, fn_name, gpu, kw) in enumerate(to_launch):
+        if (account, rk) in existing:
+            print(f"[SKIP] {account}:{rk} already in ledger.")
+            continue
+        fn = modal.Function.from_name(APP_NAME, fn_name)
+        call = fn.spawn(**kw)
+        rec = {
+            "call_id": call.object_id,
+            "account": account,
+            "volume": vol_name,
+            "wave": "bootstrap",
+            "run_key": rk,
+            "fn_name": fn_name,
+            "model": "smollm2",
+            "condition": rk,
+            "seed": 42,
+            "gpu": gpu,
+            "runs_subdir": "",
+            "run_name": "",
+            "local_dir": "results/icml_rev_v1/phase2/bootstrap",
+            "launched_at": utc_now_iso(),
+            "status": "running",
+        }
+        ledger["jobs"].append(rec)
+        save_ledger(ledger)
+        print(f"SPAWNED [{account}] {rk} ({gpu}) -> call_id={call.object_id}")
+        if idx < len(to_launch) - 1:
+            time.sleep(3.0)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Bulletproof Phase 2 Modal Orchestrator")
     ap.add_argument(
         "--action",
         required=True,
-        choices=["audit", "spawn_bootstrap", "precache_1_7b", "spawn_wave", "eval_only", "poll"],
+        choices=["audit", "spawn_bootstrap", "bootstrap_smollm2", "precache_1_7b", "spawn_wave", "eval_only", "poll"],
     )
     ap.add_argument("--account", default="guneesh-g", choices=sorted(ACCOUNT_CONFIGS.keys()))
     ap.add_argument("--wave", default="")
@@ -1339,6 +1404,8 @@ def main() -> None:
         action_audit()
     elif args.action == "spawn_bootstrap":
         action_spawn_bootstrap(skip_precache=args.skip_precache, account=args.account)
+    elif args.action == "bootstrap_smollm2":
+        action_bootstrap_smollm2(account=args.account)
     elif args.action == "precache_1_7b":
         action_precache_1_7b(account=args.account)
     elif args.action == "spawn_wave":

@@ -641,7 +641,7 @@ if modal is not None:
         """Screen N1 pre-training root neurons on A10G (for Pythia-410M or SmolLM2-360M Batch 2)."""
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        from rg.neuron_screen import load_eval_config, screen_all_chains_n1
+        from rg.neuron_screen import load_eval_config, screen_root_neurons
 
         t0 = time.time()
         volume.reload()
@@ -669,13 +669,14 @@ if modal is not None:
             model.tie_weights()
 
         cfg.setdefault("screening", {})["device"] = "cuda"
+        cfg.setdefault("probes", {})["device"] = "cuda"
         out_path = out_dir / "root_neurons_pilot.json"
-        res = screen_all_chains_n1(
+        res = screen_root_neurons(
             model=model,
             tokenizer=tokenizer,
             chains=chains,
             eval_probes=eval_probes,
-            eval_config=cfg,
+            config=cfg,
             output_path=out_path,
         )
         done_out = {
@@ -707,10 +708,10 @@ if modal is not None:
         out_subdir: str,
         eval_config_path: str,
     ) -> dict[str, Any]:
-        """Screen N1 pre-training root neurons on A100-80GB (for Pythia-1.4B, SmolLM2-1.7B Batch 2, OLMo-2-1B)."""
+        """Screen N1 pre-training root neurons on A100-80GB (for Pythia-410M/1.4B, SmolLM2-360M/1.7B Batch 2)."""
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        from rg.neuron_screen import load_eval_config, screen_all_chains_n1
+        from rg.neuron_screen import load_eval_config, screen_root_neurons
 
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
@@ -741,13 +742,14 @@ if modal is not None:
             model.tie_weights()
 
         cfg.setdefault("screening", {})["device"] = "cuda"
+        cfg.setdefault("probes", {})["device"] = "cuda"
         out_path = out_dir / "root_neurons_pilot.json"
-        res = screen_all_chains_n1(
+        res = screen_root_neurons(
             model=model,
             tokenizer=tokenizer,
             chains=chains,
             eval_probes=eval_probes,
-            eval_config=cfg,
+            config=cfg,
             output_path=out_path,
         )
         done_out = {
