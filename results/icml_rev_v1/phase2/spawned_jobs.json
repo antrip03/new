@@ -4370,7 +4370,8 @@
       "run_name": "p2co_smollm2-1.7b_co_occurring_masked_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T13:52:34Z",
-      "status": "running"
+      "status": "canceled_user_stop",
+      "error": "Stopped per user request after observing failures/restarts"
     },
     {
       "call_id": "fc-01MB8RCG6BX05RR56FD148QG6M",
@@ -4387,7 +4388,8 @@
       "run_name": "p2co_smollm2-1.7b_co_occurring_close_swap_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T13:52:46Z",
-      "status": "running"
+      "status": "canceled_user_stop",
+      "error": "Stopped per user request after observing failures/restarts"
     },
     {
       "call_id": "fc-01MB8RCW4Y97J5S5Z1HQR01YKW",
@@ -4404,7 +4406,8 @@
       "run_name": "p2co_smollm2-1.7b_co_occurring_unrelated_filler_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T13:52:58Z",
-      "status": "running"
+      "status": "canceled_user_stop",
+      "error": "Stopped per user request after observing failures/restarts"
     }
   ]
 }
