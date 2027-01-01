@@ -45,6 +45,11 @@ ACCOUNT_CONFIGS: dict[str, dict[str, str]] = {
         "token_secret_env": "MODEL_TOKEN_SECRET3",
         "volume_name": "rg-phase2-vol",
     },
+    "anshultripathi002": {
+        "token_id_env": "MODEL_TOKEN_ID2",
+        "token_secret_env": "MODEL_TOKEN_SECRET2",
+        "volume_name": "rg-pilot-vol",
+    },
 }
 
 
