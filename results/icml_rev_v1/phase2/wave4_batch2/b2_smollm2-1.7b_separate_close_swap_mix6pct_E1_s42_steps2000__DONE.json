@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "run_name": "b2_smollm2-1.7b_separate_close_swap_mix6pct_E1_s42_steps2000",
+  "runs_subdir": "wave4_batch2",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+  "revision": "step-2500000",
+  "condition": "close_swap",
+  "placement_arm": "separate",
+  "grad_gate_mode": "unblocked",
+  "seed": 42,
+  "max_steps": 2000,
+  "final_val_loss": 1.968107,
+  "checkpoint_steps": [
+    0,
+    1000,
+    2000
+  ],
+  "keep_checkpoints": false,
+  "checkpoints_pruned_after_eval": true,
+  "train_elapsed_seconds": 3104.96,
+  "eval_elapsed_seconds": 144.94,
+  "total_elapsed_seconds": 3259.05,
+  "completed_at_utc": "2027-01-01T09:57:06Z"
+}

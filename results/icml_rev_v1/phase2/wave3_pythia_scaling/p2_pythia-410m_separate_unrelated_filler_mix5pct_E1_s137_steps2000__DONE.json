@@ -1,0 +1,27 @@
+{
+  "status": "DONE",
+  "run_name": "p2_pythia-410m_separate_unrelated_filler_mix5pct_E1_s137_steps2000",
+  "runs_subdir": "wave3_pythia_scaling",
+  "model_id": "EleutherAI/pythia-410m",
+  "revision": "step64000",
+  "condition": "unrelated_filler",
+  "placement_arm": "separate",
+  "grad_gate_mode": "unblocked",
+  "seed": 137,
+  "max_steps": 2000,
+  "final_val_loss": 2.138864,
+  "checkpoint_steps": [
+    0,
+    400,
+    800,
+    1200,
+    1600,
+    2000
+  ],
+  "keep_checkpoints": false,
+  "checkpoints_pruned_after_eval": true,
+  "train_elapsed_seconds": 974.72,
+  "eval_elapsed_seconds": 210.51,
+  "total_elapsed_seconds": 1194.15,
+  "completed_at_utc": "2027-01-01T09:13:35Z"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "DONE",
+  "run_name": "p2co_smollm2-360m_co_occurring_full_chain_mix6pct_E1_s137_steps2500",
+  "runs_subdir": "wave5_coocc",
+  "model_id": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+  "revision": "step-1280000",
+  "condition": "full_chain",
+  "placement_arm": "co_occurring",
+  "grad_gate_mode": "unblocked",
+  "seed": 137,
+  "max_steps": 2500,
+  "final_val_loss": 2.458171,
+  "checkpoint_steps": [
+    0,
+    500,
+    1000,
+    1500,
+    2000,
+    2500
+  ],
+  "keep_checkpoints": false,
+  "checkpoints_pruned_after_eval": true,
+  "train_elapsed_seconds": 1558.66,
+  "eval_elapsed_seconds": 363.32,
+  "total_elapsed_seconds": 1931.25,
+  "completed_at_utc": "2027-01-01T09:33:59Z"
+}
