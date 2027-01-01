@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "run_name": "p2_smollm2-1.7b_separate_masked_mix6pct_E1_s2025_steps2000",
+  "runs_subdir": "wave2_smollm2_1_7b",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+  "revision": "step-2500000",
+  "condition": "masked",
+  "placement_arm": "separate",
+  "grad_gate_mode": "unblocked",
+  "seed": 2025,
+  "max_steps": 2000,
+  "final_val_loss": 1.967357,
+  "checkpoint_steps": [
+    0,
+    1000,
+    2000
+  ],
+  "keep_checkpoints": true,
+  "checkpoints_pruned_after_eval": false,
+  "train_elapsed_seconds": 2831.43,
+  "eval_elapsed_seconds": 157.46,
+  "total_elapsed_seconds": 2996.51,
+  "completed_at_utc": "2027-01-01T08:49:21Z"
+}

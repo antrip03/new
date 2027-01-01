@@ -1,0 +1,27 @@
+{
+  "status": "DONE",
+  "run_name": "p2_pythia-410m_separate_close_swap_mix5pct_E1_s42_steps2000",
+  "runs_subdir": "wave3_pythia_scaling",
+  "model_id": "EleutherAI/pythia-410m",
+  "revision": "step64000",
+  "condition": "close_swap",
+  "placement_arm": "separate",
+  "grad_gate_mode": "unblocked",
+  "seed": 42,
+  "max_steps": 2000,
+  "final_val_loss": 2.137501,
+  "checkpoint_steps": [
+    0,
+    400,
+    800,
+    1200,
+    1600,
+    2000
+  ],
+  "keep_checkpoints": false,
+  "checkpoints_pruned_after_eval": true,
+  "train_elapsed_seconds": 921.99,
+  "eval_elapsed_seconds": 170.61,
+  "total_elapsed_seconds": 1101.12,
+  "completed_at_utc": "2027-01-01T08:20:34Z"
+}
