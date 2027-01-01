@@ -1,0 +1,95 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% ICML-matched two-column conference geometry (6.75in x 9.0in text block)
+\usepackage[
+  letterpaper,
+  left=0.875in,
+  right=0.875in,
+  top=1.0in,
+  bottom=1.0in,
+  columnsep=0.25in
+]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% Crisp ICML-style section and caption typography
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{6pt plus 1.5pt minus 1pt}{2.5pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{4.5pt plus 1pt minus 1pt}{1.8pt plus 0.5pt minus 0.5pt}
+\captionsetup{font=footnotesize,labelfont=bf,skip=2.5pt}
+\setlength{\textfloatsep}{5.5pt plus 1.5pt minus 1pt}
+\setlength{\dbltextfloatsep}{5.5pt plus 1.5pt minus 1pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2.5pt}
+\setlength{\belowcaptionskip}{0.5pt}
+\setlength{\parskip}{0pt}
+
+% Consistent notation macros
+\newcommand{\fc}{\texttt{full\_chain}}
+\newcommand{\mk}{\texttt{masked}}
+\newcommand{\cs}{\texttt{close\_swap}}
+\newcommand{\uf}{\texttt{unrelated\_filler}}
+\newcommand{\mplus}{$M_1^+$}
+\newcommand{\pone}{$P_1$}
+\newcommand{\qone}{$Q_1$}
+\newcommand{\none}{$N_1$}
+\newcommand{\dlogp}{$\Delta\log p$}
+\newcommand{\dauroc}{$\Delta\mathrm{AUROC}$}
+
+\begin{document}
+
+% ICML-style double-blind title banner
+\twocolumn[{
+\begin{center}
+\noindent\rule{\textwidth}{1.5pt}\par\vspace{0.4em}
+{\Large\bfseries Causal Evidence for Recursive Generalization in Language Model MLP Neurons\par}
+\vspace{0.4em}
+\noindent\rule{\textwidth}{0.75pt}\par\vspace{0.5em}
+{\normalsize\bfseries Anonymous Authors\par}\vspace{0.12em}
+{\small Anonymous Institution(s) \quad$\cdot$\quad \texttt{anonymous@icml2027.submission}\par}
+\end{center}
+\vspace{0.1em}
+\begin{quote}\small\vspace{-0.3em}
+\noindent\textbf{Abstract.}\quad\input{sections/00_abstract}
+\vspace{-0.3em}\end{quote}
+\vspace{0.2em}
+}]
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methodology}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+\section*{Impact Statement}
+This work studies the mechanistic origin of polysemanticity and multi-hop generalization in open-weights language models ($\le 1.7\text{B}$) using synthetic nonce concepts and public corpora, posing no direct negative societal risks. A clearer causal account of how multi-hop concepts attach to circuits---and when training-time constraints induce rerouting---may support safer model auditing and knowledge editing.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\onecolumn
+\input{sections/07_appendix}
+
+\end{document}

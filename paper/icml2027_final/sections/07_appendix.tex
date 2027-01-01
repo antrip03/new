@@ -1,0 +1,54 @@
+\section{Complete Experimental Matrix and Run Ledger}
+\label{sec:app_ledger}
+
+Every experiment in the main paper is compiled programmatically from persisted evaluation artifacts with zero hand-transcribed numbers. Table~\ref{tab:app_models} summarizes the exact model checkpoints, architectures, replay corpora, and hyperparameters for all six dense autoregressive Transformers evaluated in our controlled continued-pretraining suite, plus the dedicated within-model pure-$T_1$ versus pure-$T_2$ tokenization experiment in Pythia-160M. Across all controlled conditions, we executed:
+\begin{itemize}[leftmargin=1.3em,itemsep=1.5pt]
+  \item \textbf{Core 3-Seed Parity (\texttt{seeds 42, 137, 2025}):} All 4 core conditions (\fc{}, \mk{}, \cs{}, \uf{}) in the \texttt{separate} placement arm on Pythia-160M, SmolLM2-360M, and SmolLM2-1.7B (36 runs).
+  \item \textbf{Within-Family Scaling Ladders:} Additional 4-condition sweeps on SmolLM2-135M (\texttt{seed 42}, 4 runs), Pythia-410M (\texttt{seeds 42, 137}, 8 runs), and Pythia-1.4B (\texttt{seeds 42, 137}, 8 runs).
+  \item \textbf{Out-of-Sample Replication Cohort (\texttt{seeds 42, 137}):} All 4 core conditions on 18 fresh collision-free chains for SmolLM2-360M (8 runs) and SmolLM2-1.7B (8 runs), pooled with the primary cohort ($n=36$ chains total).
+  \item \textbf{Matched \texttt{co\_occurring} Contrast Arm (\texttt{seeds 42, 137}):} All 4 core conditions with all chain links placed in the same passage on Pythia-160M (8 runs), SmolLM2-360M (8 runs), and SmolLM2-1.7B (8 runs).
+  \item \textbf{Structural Extensions:} Single-edge cuts (\texttt{incoming\_cut}, \texttt{outgoing\_cut}) on Pythia-160M (\texttt{s42, s137}), SmolLM2-360M (\texttt{s42, s137}), and SmolLM2-1.7B (\texttt{s42, s137}); associative baselines (\texttt{direct\_1hop}, \texttt{shuffled\_assoc}) on SmolLM2-360M (\texttt{s42, s137}) and SmolLM2-1.7B (\texttt{s42, s137}).
+  \item \textbf{Mechanistic Interventions:} Level~7A/7B/7C post-training sweeps across Pythia-160M (\texttt{s42, s137}), Pythia-410M (\texttt{s42, s137}, 7A/7C), Pythia-1.4B (\texttt{s42, s137}, 7A/7C), SmolLM2-360M (\texttt{s42, s137}), and SmolLM2-1.7B (\texttt{s137, s2025} for 7A/7B/7C; \texttt{s42} for on-manifold joint resampling and $w_k$ inference probes); Level~8 gradient gating across all 6 modes on Pythia-160M (\texttt{s42, s137}) and SmolLM2-360M (\texttt{s42, s137}); \texttt{gate\_wk\_embed} on Pythia-160M (\texttt{s42, s137}) and SmolLM2-360M (\texttt{s42}); and pure-$T_1$ vs.\ pure-$T_2$ gating on Pythia-160M (\texttt{s42, s137}, 12 runs).
+  \item \textbf{Observational Anchor:} PolyPythias-160M across 4 seeds (\texttt{primary}, \texttt{weight\_seed1}, \texttt{data\_seed1}, \texttt{joint\_seed1}), 9 checkpoints (\texttt{step1000}--\texttt{step143000}), and 16 natural chains (8 morphological, 8 taxonomic).
+\end{itemize}
+
+\input{tables/tabA1_models_hyperparams}
+
+\section{Evaluation Protocols and Intervention Details}
+\label{sec:app_protocols}
+
+\paragraph{Root-Neuron Screening (\none{}) and Control Matching.}
+On each starting checkpoint, we run 50 held-out positive sentences containing root $r$ and 50 matched-negative sentences substituting a frequency- and POS-matched distractor word in identical sentence templates. Every MLP intermediate activation (post-GELU in Pythia; post-SiLU-gate product in SmolLM2) at the final token of $r$ is scored for held-out $\mathrm{AUROC}(\text{pos}, \text{neg})$. Dead units (variance $<10^{-8}$) and Layers 0--1 (literal token/n-gram detectors) are excluded. We multiply held-out AUROC by mean causal attribution $a_i \cdot \frac{\partial \Delta\log p}{\partial a_i}$ computed on root-property prompts to remove passive passenger units. For each selected root neuron, we sample an activation-norm-matched random control neuron from the same layer outside the top-100 root list.
+
+\paragraph{Selectivity (\mplus{}) and Behavioral Probes (\pone{}, \qone{}).}
+For every target word $c \in \{r, w_1, w_k, e, e'\}$, we evaluate 50 positive sentences, 50 matched-negative sentences, and 1,500 held-out background sentences from the model's replay corpus. Continuous selectivity tracks $\mathrm{AUROC}$, standardized mean difference $\mathrm{SMD} = (\mu_{\text{pos}} - \mu_{\text{neg}})/\sigma_{\text{pooled}}$, and background $\mathrm{AUPRC}$. Behavioral probes compute mean length-normalized log-probability margins $\Delta\log p$ over 5--10 disjoint cloze templates per chain comparing the target property against sibling-branch and unrelated matched distractors. All pre-existing real-root properties (\pone{}) are verified to have positive margin on $r$ at Step~0 and are strictly scrubbed via blocklist from all endpoint training documents. Novel synthetic facts (\qone{}) use a shared-predicate format attached exclusively to $r$ in training and never mentioned alongside $w_1$, $w_k$, or $e$.
+
+\paragraph{On-Manifold Joint Resample Ablation and General-Text KL.}
+To verify that Level~7A drops are not off-manifold zero-ablation artifacts, joint resample ablation simultaneously replaces the activations of all $k=10$ selected neurons on each positive prompt with the joint activation vector drawn from a randomly sampled matched-negative prompt (averaged over 20 draws per prompt). We simultaneously measure the mean token-level KL divergence $D_{\text{KL}}(P_{\text{clean}} \,\|\, P_{\text{abl}})$ across held-out base-corpus replay sequences to confirm minimal collateral language-modeling damage.
+
+\paragraph{Backward Gradient Gating (Level~8).}
+During continued pretraining, backward hooks zero gradients in-place before the optimizer step on exact parameter slices: input/output MLP rows of the top-20 root neurons (\texttt{gate\_root\_neurons}) or matched controls (\texttt{gate\_ctrl\_neurons}), token embedding rows of chain words (\texttt{gate\_embed\_only}) or bridge $w_k$ (\texttt{gate\_wk\_embed}), all self-attention projection matrices (\texttt{gate\_attn\_only}), or both embeddings and attention (\texttt{gate\_upstream}). All gating hooks are verified bit-exact by unit tests confirming zero parameter drift on gated weights after AdamW updates.
+
+\section{Corpus Hygiene, Vocabulary Audit, and Complete Chain Catalog}
+\label{sec:app_corpus}
+
+Table~\ref{tab:app_lexical} reports our Step-0 lexical hygiene audit across both Pythia and SmolLM2 primary cohorts and the out-of-sample replication cohort. In addition, an automated audit of SmolLM2's 49,152-token vocabulary identified zero strictly non-cognate, English-prefix-free Latin single-token ($T_1$) slots (only 62 zero-Zipf technical/stem slots), whereas Pythia's 50,257-token BPE vocabulary offers $>150$ clean non-cognate Latin $T_1$ slots; this motivated our dedicated within-model pure-$T_1$ versus pure-$T_2$ experiment inside Pythia-160M. Table~\ref{tab:app_chains} lists all 36 synthetic chains across the primary and out-of-sample SmolLM2 cohorts. The 16 natural PolyPythias chains consist of 8 morphological lineages (\texttt{bio}, \texttt{geo}, \texttt{auto}, \texttt{micro}, \texttt{hydro}, \texttt{tele}, \texttt{photo}, \texttt{neuro}) and 8 taxonomic lineages (\texttt{music}, \texttt{ocean}, \texttt{space}, \texttt{fire}, \texttt{tree}, \texttt{book}, \texttt{king}, \texttt{ship}).
+
+\input{tables/tabA2_lexical_hygiene}
+\input{tables/tabA8_chain_catalog}
+
+\section{Exhaustive Statistical Tables}
+\label{sec:app_stats}
+
+Tables~\ref{tab:app_exp1}--\ref{tab:app_l8_wk} provide the complete chain-level statistical tables supporting every figure and claim in Section~\ref{sec:results}, including BCa 95\% confidence intervals, exact two-sided Wilcoxon $p$-values, Holm--Bonferroni $p_H$, Benjamini--Hochberg $q$-values, hierarchical chain/seed variance shares, full six-model scaling contrasts, 36-chain replication and pooled breakdowns, \texttt{co\_occurring} vs.\ \texttt{separate} DiD analyses, \texttt{direct\_1hop}/\texttt{shuffled\_assoc} baselines, exhaustive Level~7A ablation + KL tables, Level~8 gradient gating, bridge-$w_k$ probes, and within-model $T_1$ vs.\ $T_2$ gating. In dense-checkpoint temporal precedence tracking ($k=5$), half-maximum selectivity onset satisfies $t_{\text{onset}}(w_1) \le t_{\text{onset}}(w_k)$ in 6/6 qualifying chains on Pythia-160M (mean step 480 vs.\ 700), 6/6 on SmolLM2-360M (542 vs.\ 611), and 4/4 on SmolLM2-1.7B (1000 vs.\ 1000), while cross-chain linear mediation of $w_k$'s own root-neuron shift onto endpoint transfer is null across all active cohorts (all BCa 95\% CIs include zero), motivating our three direct $w_k$ fixed-anchor probes in Table~\ref{tab:app_l8_wk}.
+
+\input{tables/tabA3_exp1_polypythias}
+\input{tables/tabA4_rq1_full_3seed_scaling}
+\input{tables/tabA5_replication_coocc_baselines}
+\input{tables/tabA6_level7_exhaustive}
+\input{tables/tabA7_level8_wk_mediation}
+
+\FloatBarrier
+\section{Code and Data Availability}
+\label{sec:app_avail}
+To preserve double-blind anonymity during review, all corpus builders, continued-pretraining scripts, evaluation suites, statistical aggregation scripts, figure/table generators, and persisted JSON evaluation artifacts will be released publicly under a permissive open-source license upon publication. All starting model weights (\texttt{Pythia}, \texttt{PolyPythias}, \texttt{SmolLM2}) and replay datasets (\texttt{The Pile}, \texttt{FineWeb-Edu}) are publicly available open-access resources.

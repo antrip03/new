@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Lexical Hygiene and Step-0 Sanity Audit Across Primary and Out-of-Sample Cohorts.} Step-0 $Q_1$ priors sit near zero and neither Step-0 embedding cosine similarity nor normalized edit similarity correlates with final $Q_1$ ($\mathtt{FC}-\mathtt{MK}$) transfer. The out-of-sample replication cohort achieves zero cross-batch subword collisions, zero Levenshtein $<0.50$ violations, and zero $\ge 3$-char stem overlaps.}
+\label{tab:app_lexical}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Corpus Cohort} & \textbf{Chains (T/S/C)} & \textbf{Cross-Chain Subword Collisions} & \textbf{Lev $<0.50$ / Stem $\ge 3$} & \textbf{Step-0 $Q_1$ Prior} & \textbf{Cos vs.\ $Q_1$ ($r, p$)} & \textbf{Edit Sim vs.\ $Q_1$ ($r, p$)} \\
+\midrule
+Pythia Primary & 18 (8/6/4) & 0 & 3 / 15 & $+0.039 \pm 1.658$ & $+0.051$ ($p=0.844$) & $+0.057$ ($p=0.823$) \\
+SmolLM2 Primary & 18 (8/6/4) & 0 & 3 / 15 & $+0.060 \pm 0.954$ & $+0.120$ ($p=0.626$) & $-0.084$ ($p=0.739$) \\
+SmolLM2 Out-of-Sample & 18 (8/6/4) & 0 (vs.\ Primary too) & 0 / 0 & $+0.00\%$ tok.\ spread & \multicolumn{2}{c}{Strict zero-overlap construction} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

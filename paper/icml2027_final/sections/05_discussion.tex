@@ -1,0 +1,24 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\subsection{Formal Definition and Falsifiable Predictions}
+\label{sec:disc_def}
+To separate recursive generalization from capacity-driven superposition \citep{elhage2022toy}, static SAE absorption \citep{chanin2025absorption}, and generic associative learning, we propose a crisp operational definition:
+
+\noindent\textit{\textbf{Definition (Recursive Generalization).} Given a directed chain $r \to w_1 \to \cdots \to w_k \to e$ trained in disjoint documents where $r$ and $e$ never co-occur, neuron set $S_r$ (anchored to $r$ prior to $e$) exhibits \emph{recursive generalization} iff: (1)~\textbf{Path-mediated recruitment:} $S_r$'s held-out selectivity for $e$ rises more under intact chains than under bridge-masked (\mk{}) or graph-scrambled (\texttt{shuffled\_assoc}) controls at matched $e$ frequency and diverts onto $e'$ under \cs{}; (2)~\textbf{Temporal precedence:} onset propagates sequentially ($t_{\text{onset}}(w_1)\le t_{\text{onset}}(w_k)$); and (3)~\textbf{Functional linkage:} a sparse post-training root-attributed subset exhibits post-training functional necessity (under on-manifold resampling) and non-trivial conditional sufficiency for transferring root-only facts to $e$.}
+
+This yields four falsifiable predictions:
+(1)~\emph{Cutting or diverting the bridge attenuates or redirects recruitment}---\textbf{confirmed} via bridge masking, monotonic 1.7B cuts, and \cs{} diversion ($p=0.0078$).
+(2)~\emph{Ordered chains beat scrambled co-occurrence internally beneath a 1-hop ceiling}---\textbf{confirmed} on 1.7B taxonomic endpoint \dauroc{}, \emph{qualified} on raw \qone{} logits where scrambled associations also lift margins.
+(3)~\emph{Bridge mediation uses a fixed residual direction without moving $w_k$'s embedding}---\textbf{confirmed} by our three-probe $w_k$ dissociation.
+(4)~\emph{Behavioral transfer scales uniformly across architectures}---\textbf{falsified / qualified}: emergence is architecture- and relation-selective (SwiGLU 1.7B active; GELU 1.4B spelling).
+
+\subsection{Mechanistic Implications and Limitations}
+\label{sec:disc_limits}
+Mechanistically, Hop~1 writes into MLP key-value memories \citep{geva2021transformer} while deeper hops align upstream residual directions around $w_k$'s stationary anchor. For safety and interpretability, the Level~7 versus Level~8 split is sobering: post-hoc neuron editing strongly suppresses or steers formed multi-hop behavior, yet training-time neuron blocking merely triggers developmental rerouting.
+
+Four boundaries scope our claims:
+\textbf{(i)~Architectural scope:} all six models are dense autoregressive Transformers (GELU/SwiGLU); we make no claims about MoE, SSM, or QK-Norm models.
+\textbf{(ii)~Nonce vs.\ natural trade-off:} nonce chains prevent leakage but simplify semantics, while natural PolyPythias trajectories remain subject to selection effects on early-anchored units.
+\textbf{(iii)~Attribution sensitivity and distributed capacity:} \qone{}-attribution ablation also drops \texttt{context} chains, \pone{}-steering bleeds into \qone{} at scale, and 10-neuron patching recovers $17.7$--$20.2\%$ of the gap, implying distributed circuitry also contributes.
+\textbf{(iv)~Hyperparameters and capabilities:} we verified held-out validation stability and low general-text KL ($\le 0.083$ nats) under resampling rather than running exhaustive LR sweeps or full benchmark suites.

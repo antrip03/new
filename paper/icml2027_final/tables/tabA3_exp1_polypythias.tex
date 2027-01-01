@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Observational Natural Pretraining Lineages (PolyPythias-160M, 4 Seeds, 9 Checkpoints, $k=5$).} Final AUROC excess over activation-matched random controls (\texttt{root\_neurons} $-$ \texttt{random\_controls}) averaged across primary, weight-seed, data-seed, and joint-seed runs. All four hops on the full 16-chain set survive Holm--Bonferroni FWER correction ($p_H \le 0.039$). Weight-seed vs.\ primary endpoint Pearson $r = 0.662$ ($\rho=0.682$), exceeding data-seed $r = 0.488$ ($\rho=0.485$).}
+\label{tab:app_exp1}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Family} & \textbf{Hop} & \textbf{Mean} & \textbf{BCa 95\% CI} & \textbf{Wilcoxon $p$} & \textbf{Holm $p_H$} & \textbf{BH $q$} & \textbf{Chain / Seed Var.} \\
+\midrule
+All ($n=16$) & Root ($r$) & $+0.467$ & $[+0.397, +0.533]$ & $<10^{-4}$ & $0.0001$ & $0.0007$ & 15.9\% / 0.0\% \\
+All ($n=16$) & Hop 1 ($w_1$) & $+0.212$ & $[+0.099, +0.298]$ & $0.003$ & $0.010$ & $0.037$ & 8.9\% / 6.7\% \\
+All ($n=16$) & Hop 2 ($w_k$) & $+0.203$ & $[+0.063, +0.319]$ & $0.009$ & $0.018$ & $0.037$ & 32.2\% / 2.1\% \\
+All ($n=16$) & Endpoint ($e$) & $+0.157$ & $[+0.028, +0.284]$ & $0.039$ & $0.039$ & $0.103$ & 29.1\% / 0.0\% \\
+Morphological ($n=8$) & Root ($r$) & $+0.436$ & $[+0.339, +0.531]$ & $0.008$ & -- & $0.037$ & -- \\
+Morphological ($n=8$) & Hop 1 ($w_1$) & $+0.155$ & $[-0.037, +0.299]$ & $0.195$ & -- & $0.361$ & -- \\
+Morphological ($n=8$) & Hop 2 ($w_k$) & $+0.166$ & $[-0.078, +0.328]$ & $0.195$ & -- & $0.361$ & -- \\
+Morphological ($n=8$) & Endpoint ($e$) & $+0.277$ & $[+0.107, +0.414]$ & $0.023$ & -- & $0.070$ & -- \\
+Taxonomic ($n=8$) & Root ($r$) & $+0.498$ & $[+0.399, +0.585]$ & $0.008$ & -- & $0.037$ & -- \\
+Taxonomic ($n=8$) & Hop 1 ($w_1$) & $+0.269$ & $[+0.187, +0.359]$ & $0.008$ & -- & $0.037$ & -- \\
+Taxonomic ($n=8$) & Hop 2 ($w_k$) & $+0.241$ & $[+0.116, +0.415]$ & $0.023$ & -- & $0.070$ & -- \\
+Taxonomic ($n=8$) & Endpoint ($e$) & $+0.036$ & $[-0.120, +0.215]$ & $0.844$ & -- & $0.880$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

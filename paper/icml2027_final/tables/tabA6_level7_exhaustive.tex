@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Exhaustive Level 7A Post-Training Functional Necessity ($k=10$, \texttt{q1\_pure\_attr}, Root$-$Ctrl Net $\Delta Q_1$) and General-Text KL Divergence.} On-manifold joint resample ablation closely tracks matched-negative mean ablation while inducing low general-text KL drift ($0.015$--$0.083$ nats on active chains). Note that \texttt{context} chains also exhibit substantial $Q_1$-attribution ablation drops because the attribution screener identifies units active on the prompt's surface completion regardless of whether transfer originated from a bridge.}
+\label{tab:app_l7_full}
+\tiny
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Family} & \textbf{Zero-Abl Net $\Delta Q_1$} & \textbf{Mean-Abl Net $\Delta Q_1$} & \textbf{Joint-Resample Net $\Delta Q_1$} & \textbf{Resample KL (Root / Ctrl)} \\
+\midrule
+Pythia-160M & active & $-0.644$ \scriptsize{[-0.915, -0.425]} \scriptsize{($p<.001$)} & $-0.293$ \scriptsize{[-0.481, -0.149]} \scriptsize{($p=0.003$)} & $-0.290$ \scriptsize{[-0.447, -0.147]} \scriptsize{($p=0.003$)} & 0.0148 / 0.0077 \\
+Pythia-160M & taxonomic & $-0.594$ \scriptsize{[-0.978, -0.330]} \scriptsize{($p=0.008$)} & $-0.282$ \scriptsize{[-0.457, -0.175]} \scriptsize{($p=0.008$)} & $-0.319$ \scriptsize{[-0.438, -0.235]} \scriptsize{($p=0.008$)} & 0.0147 / 0.0075 \\
+Pythia-160M & spelling & $-0.710$ \scriptsize{[-1.084, -0.351]} \scriptsize{($p=0.031$)} & $-0.308$ \scriptsize{[-0.704, -0.031]} \scriptsize{($p=0.156$)} & $-0.252$ \scriptsize{[-0.626, +0.021]} \scriptsize{($p=0.219$)} & 0.0151 / 0.0079 \\
+Pythia-160M & context & $-0.339$ \scriptsize{[-0.680, -0.133]} \scriptsize{($p=0.250$)} & $-0.368$ \scriptsize{[-0.768, -0.142]} \scriptsize{($p=0.125$)} & $-0.336$ \scriptsize{[-0.903, -0.119]} \scriptsize{($p=0.125$)} & 0.0061 / 0.0067 \\
+SmolLM2-360M & active & $-1.654$ \scriptsize{[-2.015, -1.326]} \scriptsize{($p<.001$)} & $-1.303$ \scriptsize{[-1.573, -1.027]} \scriptsize{($p<.001$)} & $-1.338$ \scriptsize{[-1.604, -1.059]} \scriptsize{($p<.001$)} & 0.0825 / 0.0355 \\
+SmolLM2-360M & taxonomic & $-1.661$ \scriptsize{[-2.139, -1.327]} \scriptsize{($p=0.008$)} & $-1.352$ \scriptsize{[-1.662, -1.011]} \scriptsize{($p=0.008$)} & $-1.347$ \scriptsize{[-1.584, -0.968]} \scriptsize{($p=0.008$)} & 0.0780 / 0.0346 \\
+SmolLM2-360M & spelling & $-1.645$ \scriptsize{[-2.287, -1.070]} \scriptsize{($p=0.031$)} & $-1.238$ \scriptsize{[-1.718, -0.792]} \scriptsize{($p=0.031$)} & $-1.326$ \scriptsize{[-1.877, -0.871]} \scriptsize{($p=0.031$)} & 0.0884 / 0.0367 \\
+SmolLM2-360M & context & $-1.805$ \scriptsize{[-2.141, -1.542]} \scriptsize{($p=0.125$)} & $-1.575$ \scriptsize{[-1.711, -1.353]} \scriptsize{($p=0.125$)} & $-1.620$ \scriptsize{[-1.787, -1.331]} \scriptsize{($p=0.125$)} & 0.1308 / 0.0267 \\
+SmolLM2-1.7B & active & $-1.831$ \scriptsize{[-2.182, -1.425]} \scriptsize{($p<.001$)} & $-1.442$ \scriptsize{[-1.775, -1.052]} \scriptsize{($p<.001$)} & $-1.573$ \scriptsize{[-1.932, -1.158]} \scriptsize{($p<.001$)} & 0.0502 / 0.0153 \\
+SmolLM2-1.7B & taxonomic & $-1.913$ \scriptsize{[-2.261, -1.320]} \scriptsize{($p=0.008$)} & $-1.652$ \scriptsize{[-2.066, -0.899]} \scriptsize{($p=0.016$)} & $-1.822$ \scriptsize{[-2.247, -1.024]} \scriptsize{($p=0.016$)} & 0.0442 / 0.0101 \\
+SmolLM2-1.7B & spelling & $-1.723$ \scriptsize{[-2.413, -1.161]} \scriptsize{($p=0.031$)} & $-1.162$ \scriptsize{[-1.447, -0.823]} \scriptsize{($p=0.031$)} & $-1.240$ \scriptsize{[-1.560, -0.878]} \scriptsize{($p=0.031$)} & 0.0582 / 0.0222 \\
+SmolLM2-1.7B & context & $-1.632$ \scriptsize{[-2.026, -1.125]} \scriptsize{($p=0.125$)} & $-1.479$ \scriptsize{[-1.650, -1.339]} \scriptsize{($p=0.125$)} & $-1.525$ \scriptsize{[-1.597, -1.319]} \scriptsize{($p=0.125$)} & 0.0471 / 0.0094 \\
+Pythia-410M (2s) & active & $-0.539$ \scriptsize{[-0.825, -0.351]} \scriptsize{($p<.001$)} & $-0.330$ \scriptsize{[-0.422, -0.227]} \scriptsize{($p<.001$)} & -- & -- \\
+Pythia-410M (2s) & taxonomic & $-0.503$ \scriptsize{[-0.830, -0.250]} \scriptsize{($p=0.008$)} & $-0.298$ \scriptsize{[-0.448, -0.147]} \scriptsize{($p=0.008$)} & -- & -- \\
+Pythia-410M (2s) & spelling & $-0.587$ \scriptsize{[-1.194, -0.348]} \scriptsize{($p=0.031$)} & $-0.374$ \scriptsize{[-0.458, -0.285]} \scriptsize{($p=0.031$)} & -- & -- \\
+Pythia-410M (2s) & context & $-0.453$ \scriptsize{[-0.645, -0.305]} \scriptsize{($p=0.125$)} & $-0.401$ \scriptsize{[-0.686, -0.182]} \scriptsize{($p=0.125$)} & -- & -- \\
+Pythia-1.4B (2s) & active & $-0.386$ \scriptsize{[-0.526, -0.267]} \scriptsize{($p<.001$)} & $-0.231$ \scriptsize{[-0.299, -0.159]} \scriptsize{($p<.001$)} & -- & -- \\
+Pythia-1.4B (2s) & taxonomic & $-0.332$ \scriptsize{[-0.519, -0.188]} \scriptsize{($p=0.008$)} & $-0.185$ \scriptsize{[-0.257, -0.083]} \scriptsize{($p=0.016$)} & -- & -- \\
+Pythia-1.4B (2s) & spelling & $-0.458$ \scriptsize{[-0.680, -0.299]} \scriptsize{($p=0.031$)} & $-0.293$ \scriptsize{[-0.408, -0.217]} \scriptsize{($p=0.031$)} & -- & -- \\
+Pythia-1.4B (2s) & context & $-0.445$ \scriptsize{[-0.590, -0.362]} \scriptsize{($p=0.125$)} & $-0.380$ \scriptsize{[-0.550, -0.251]} \scriptsize{($p=0.125$)} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

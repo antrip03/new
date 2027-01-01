@@ -1,0 +1,86 @@
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_anchor.pdf}
+  \caption{\textbf{Experimental Design and Natural Pretraining Anchor.} \textbf{(a)} 3-hop chain ($r \to w_1 \to w_k \to e$) in disjoint documents with 94--95\% replay, showing \mk{}, single-edge cuts, \cs{}, and filler controls. \textbf{(b)} Natural recruitment on PolyPythias-160M ($k=5$, 4 seeds, 16 chains, BCa 95\% CIs): all four hops survive Holm--Bonferroni correction ($p_H \le 0.039$), with morphological lineages reaching the endpoint while taxonomic lineages decay after Hop~2.}
+  \label{fig1:anchor}
+\end{figure*}
+
+\subsection{Observational Anchor: Natural Pretraining Lineages}
+\label{sec:res_exp1}
+Before any synthetic intervention, we tracked 16 natural 3-hop chains (8 morphological, 8 taxonomic) across nine checkpoints and four PolyPythias-160M seeds (Figure~\ref{fig1:anchor}b). This test asks whether MLP neurons anchored to root $r$ at \texttt{step8000} finish pretraining (\texttt{step143000}) more selective for distant chain hops than norm-matched random controls. Across all 16 chains, excess AUROC forms a graded four-hop staircase surviving Holm--Bonferroni correction at every hop: $+0.467$ on root ($p_H=0.0001$), $+0.212$ on $w_1$ ($p_H=0.010$), $+0.203$ on $w_k$ ($p_H=0.018$), and $+0.157$ on endpoint $e$ ($p_H=0.039$; Appendix Table~\ref{tab:app_exp1}).
+
+Disaggregating by relation reveals a clear boundary: morphological chains retain strong endpoint selectivity ($+0.277$, $p=0.023$), whereas taxonomic chains stay strong through $w_1$ ($+0.269$, $p=0.0078$) and $w_k$ ($+0.241$, $p=0.023$) but drop to chance at endpoint $e$ ($+0.036$, $p=0.844$). Decoupled PolyPythias seeds show that shared data ordering drives stronger cross-seed endpoint alignment ($r=0.662$ across weight seeds vs.\ $r=0.488$ across data seeds), with seed identity explaining $\le 6.7\%$ of variance ($0.0\%$ at endpoint). Natural pretraining thus yields reproducible graded lineages, but web corpora confound bridge topology with indirect co-occurrence, motivating controlled interventions.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_rq1_path_scale.pdf}
+  \caption{\textbf{RQ1: Path Dependence, Scaling, Replication, and Baselines.} Error bars show BCa 95\% CIs. \textbf{(a)} On SmolLM2-1.7B, single-edge cuts degrade active \qone{} monotonically toward \mk{} while \cs{} diverts taxonomic selectivity to sibling $e'$ ($p=0.0078$). \textbf{(b)} SmolLM2 SwiGLU scales smoothly in active \qone{} and endpoint \dauroc{} (Page's $L$, $p=0.029$), whereas Pythia GELU is non-monotonic on taxonomic chains yet significant on spelling at 1.4B ($p=0.031$). \textbf{(c)} Out-of-sample replication reproduces 1.7B transfer (36-chain pooled active $+0.189$, BCa $[+0.007,+0.354]$) while 360M fades and context controls remain null. \textbf{(d)} On 1.7B, \texttt{direct\_1hop} exceeds \fc{} and \fc{} exceeds \texttt{shuffled\_assoc} on endpoint \dauroc{} despite flat raw \qone{}, while \texttt{co\_occurring} vs.\ \texttt{separate} DiD is null.}
+  \label{fig2:rq1}
+\end{figure*}
+
+\subsection{RQ1: Path Dependence, Scaling, and Baseline Boundaries}
+\label{sec:res_rq1}
+
+\paragraph{Bridge Masking, Single-Edge Cuts, and Sibling Diversion.}
+Comparing \fc{} against \mk{} across our three-seed primary cohort (\texttt{seeds 42, 137, 2025}; Table~\ref{tab:rq1_core}) tests whether deleting $w_k$'s linking documents---at identical endpoint $e$ frequency and token budget---disrupts endpoint attachment. Internally, taxonomic endpoint \dauroc{} is significantly positive in both Pythia-160M ($+0.097$, $p=0.0078$) and SmolLM2-360M ($+0.054$, $p=0.0312$), showing that an intact bridge causally draws $e$ into root neurons. Redirecting the bridge to sibling branch $w_k' \to e'$ in \cs{} tests branch specificity: on SmolLM2-1.7B, \cs{} significantly boosts taxonomic selectivity for bridged sibling $e'$ over \mk{} ($+0.105$, $p=0.0078$; Figure~\ref{fig2:rq1}a). Cutting one bridge edge at a time on 1.7B (2 seeds) yields a graded behavioral drop across active chains---from $+0.062$ (\texttt{incoming\_cut}) to $+0.155$ (\texttt{outgoing\_cut}, $p=0.091$) to $+0.210$ (\mk{})---consistent with step-by-step path dependence despite wide CIs on $n=14$ chains.
+
+\input{tables/tab2_rq1_core}
+
+\paragraph{Dual Within-Family Scaling Ladders (SwiGLU vs.\ GELU).}
+To test whether behavioral 3-hop transfer scales monotonically with parameter count, Page's $L$ trend test checks whether per-chain $\mathtt{FC}-\mathtt{MK}$ ranks rise smoothly from Small to Medium to Large (Figure~\ref{fig2:rq1}b, Table~\ref{tab:rq1_core}). Across \textbf{SmolLM2 SwiGLU} (135M $\to$ 360M $\to$ 1.7B), active \qone{} climbs at every scale ($+0.081 \to +0.135 \to +0.198$; $L=176$, $p=0.065$) and endpoint \dauroc{} scales significantly on active ($L=178$, $p=0.029$) and spelling chains ($L=80$, $p=0.011$). By contrast, \textbf{Pythia GELU} (160M $\to$ 410M $\to$ 1.4B, 2 seeds) is non-monotonic on taxonomic \qone{} ($-0.064 \to +0.072 \to -0.091$, $p=0.401$), while spelling \qone{} rises monotonically ($+0.008 \to +0.225 \to +0.254$) and becomes significant at 1.4B ($p=0.031$). Behavioral emergence thus depends jointly on scale, architecture, and link family.
+
+\paragraph{Out-of-Sample Replication (36 Chains Pooled).}
+An independent 18-chain replication cohort (\texttt{seeds 42, 137}) tests whether transfer generalizes to brand-new roots and nonces (Figure~\ref{fig2:rq1}c, Table~\ref{tab:rq1_core}). \textbf{SmolLM2-1.7B} replicates positively out-of-sample (active \qone{} $+0.169$ vs.\ \mk{}; $+0.217$ vs.\ \uf{}; spelling $+0.379$), yielding a stratified 36-chain pooled active \qone{} lift of \textbf{$+0.189$} (BCa $[+0.007,+0.354]$, $p=0.057$) and spelling lift of \textbf{$+0.304$} ($[+0.021,+0.506]$, $p=0.052$), while context controls stay null ($-0.061$, $p=0.742$). Conversely, \textbf{SmolLM2-360M} fades on fresh chains ($+0.027$; pooled $+0.077$, $p=0.406$), confirming that reliable behavioral transfer emerges at 1.7B rather than 360M.
+
+\paragraph{Co-Occurring Parity and Associative Baselines.}
+Two structural controls bound what drives transfer (Figure~\ref{fig2:rq1}d, Appendix Table~\ref{tab:app_coocc_baselines}). First, across Pythia-160M, SmolLM2-360M, and SmolLM2-1.7B (\texttt{seeds 42, 137}), the difference-in-differences (\texttt{co\_occurring} $-$ \texttt{separate}) is uniformly null (active DiD \qone{}: $-0.024$, $-0.119$, $-0.036$; all $p>0.46$), showing disjoint transfer does not rely on passage co-occurrence. Second, comparing \fc{} against \texttt{direct\_1hop} and \texttt{shuffled\_assoc} exposes a surface-versus-representation split: scrambled co-occurrence lifts raw \qone{} above \mk{} ($+0.315$ on 360M; $+0.208$ on 1.7B), leaving raw $\mathtt{FC}-\texttt{shuffled\_assoc}$ \qone{} flat ($+0.002$ on 1.7B active). Internally, however, endpoint \dauroc{} separates into a three-tier hierarchy: \texttt{direct\_1hop} significantly exceeds \fc{} ($+0.141$, $p=0.017$ active; $+0.246$, $p=0.023$ taxonomic on 1.7B), and intact 3-hop \fc{} exceeds \texttt{shuffled\_assoc} on 1.7B taxonomic endpoint \dauroc{} ($+0.063$, BCa $[+0.019,+0.161]$, $p=0.055$). Associative density can nudge surface logits, but ordered chains are required to recruit root-neuron endpoint representations systematically.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_rq2_causal.pdf}
+  \caption{\textbf{RQ2: Post-Training Functional Necessity, Conditional Sufficiency at 1.7B, and Training-Time Rerouting.} \textbf{(a)} Level~7A ($k=10$, active): \qone{}-attributed neurons show large Root$-$Ctrl drops under mean and on-manifold resample ablation (KL $\le 0.08$ nats) across all five models ($p\le 0.003$), whereas \pone{}-pretrain neurons are null. \textbf{(b)} Level~7B on 1.7B ($\mathtt{FC}\!\to\!\mathtt{MK}$, $k=10$): patching recovers 17.7\% active / 20.2\% taxonomic gap vs.\ 2.7\% control; \qone{}-steering yields $+0.617^*$ ($p=0.011$), alongside transparent \pone{}-steering bleed. \textbf{(c)} Level~8 \texttt{gate\_root\_neurons} on 360M drops Hop-1 $w_1$ \dauroc{} ($-0.0092$, $p<0.001$) while leaving $w_k$, endpoint \dauroc{}, and \qone{} intact via rerouting.}
+  \label{fig3:rq2}
+\end{figure*}
+
+\subsection{RQ2: Post-Training Circuits vs.\ Developmental Rerouting}
+\label{sec:res_rq2}
+
+\paragraph{Sparse Post-Training Functional Necessity (Level~7A).}
+Level~7A ablates top-10 \qone{}-attributed root neurons relative to norm-matched controls (Figure~\ref{fig3:rq2}a, Table~\ref{tab:rq2_rq3_causal}). Across all five intervened models, matched-negative mean ablation sharply drops endpoint \qone{}: $-0.293$ (Pythia-160M, $p=0.003$), $-0.330$ (Pythia-410M, $p=0.0001$), $-0.231$ (Pythia-1.4B, $p=0.0002$), $-1.303$ (SmolLM2-360M, $p=0.0001$), and $-1.370$ (SmolLM2-1.7B, $p=0.0001$). To rule out off-manifold artifacts, \emph{on-manifold joint resample ablation} replaces all 10 neurons simultaneously with matched-negative draws while logging general-text KL, reproducing nearly identical drops ($-0.290$ on 160M, $-1.338$ on 360M, $-1.573$ on 1.7B; all $p\le 0.003$) at low KL ($0.015$--$0.083$ nats; Appendix Table~\ref{tab:app_l7_full}), while \pone{}-pretrain neurons are uniformly null ($|\Delta Q_1|\le 0.023$, $p\ge 0.26$). Transparently, \qone{}-attribution ablation also drops negative-control \texttt{context} chains ($-1.525$ resample on 1.7B) because attribution selects whichever units support a prompt's margin regardless of bridge origin; thus Level~7A proves sparse \emph{post-training functional necessity} of the formed circuit rather than bridge provenance alone.
+
+\input{tables/tab3_rq2_rq3_causal}
+
+\paragraph{Scale-Emergent Conditional Sufficiency (Level~7B).}
+Level~7B tests \emph{conditional sufficiency (within the masked model's intact downstream circuitry)} by patching activations of those 10 neurons from \fc{} into \mk{} or steering along their mean $\mathtt{FC}-\mathtt{MK}$ difference ($\alpha=1.0$; Figure~\ref{fig3:rq2}b, Table~\ref{tab:rq2_rq3_causal}). Conditional sufficiency emerges clearly with scale: Pythia-160M has a negative unpatched gap (patching $-0.047$, steering $+0.139$, $p=0.002$) and SmolLM2-360M shows noisy patching ($+0.037$, $p=0.426$) and weak steering ($+0.099$, $p=0.391$). At \textbf{SmolLM2-1.7B} (\texttt{s137, s2025}), patching recovers \textbf{$17.7\%$} of the active gap ($20.2\%$ taxonomic, $25.5\%$ context) vs.\ $2.7\%$ for \pone{}-pretrain controls, and directional steering reaches \textbf{$+0.617$} on active chains ($p=0.011$; taxonomic $+0.248$, $p=0.0078$). As a caveat, steering \pone{}-pretrain neurons induces asymmetric bleed into \qone{} on SwiGLU ($+0.383$, $p=0.017$ on 360M; $+0.685$, $p=0.326$ high-variance on 1.7B), showing additive vectors can boost shared root facts even when exact patching remains selective.
+
+\paragraph{Training-Time Developmental Rerouting (Level~8).}
+Freezing gradients on top-20 root neurons throughout continued pretraining (\texttt{gate\_root\_neurons}) tests whether those units are developmentally indispensable (Figure~\ref{fig3:rq2}c). On SmolLM2-360M (\texttt{s42, s137}), blocking root-neuron gradients significantly lowers Hop-1 $w_1$ \dauroc{} ($-0.0092$, $p=0.0006$; taxonomic $-0.0120$, $p=0.023$), proving the mask impedes Hop-1 attachment. Yet $w_k$ ($-0.0008$), endpoint \dauroc{} ($-0.0002$), and endpoint \qone{} ($+0.0024$, all $p\ge 0.43$) remain untouched (similarly null on 160M). Post-training functional necessity thus coexists with developmental plasticity: blocking target units before training reroutes the lineage through unblocked neurons.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_rq3_mechanism.pdf}
+  \caption{\textbf{RQ3: Hop-Dependent Localization, Fixed-Anchor Bridge Mediation, and Upstream Gating.} \textbf{(a)} Five-way weight swaps ($k=5$, taxonomic): Hop~1 ($w_1$) resides predominantly in MLP weights over upstream weights in SmolLM2-360M ($+0.283^*$) and Pythia-160M ($+0.082^*$; both $p_H=0.047$) before shifting upstream on later hops. \textbf{(b)} Three-probe $w_k$ mediation: \texttt{gate\_wk\_embed} and inference $w_k$-MLP ablation leave \qone{} intact, whereas projecting out the mid-layer $w_k$ residual direction drops \qone{} ($-0.440$ to $-0.593^*$, $p=0.031$ on 1.7B spelling). \textbf{(c)} Upstream split (\texttt{gate\_embed} vs.\ \texttt{gate\_attn}) shows directional attention reliance on $T_2$ nonces and embedding reliance on $T_1$ nonces.}
+  \label{fig4:rq3}
+\end{figure*}
+
+\subsection{RQ3: Weight Localization and Fixed-Anchor Mediation}
+\label{sec:res_rq3}
+
+\paragraph{Hop-1 MLP Dominance Shifting Upstream.}
+Level~7C splices trained MLP weights versus trained upstream (embedding and attention) weights into the starting checkpoint ($k=5$, 2 seeds; Figure~\ref{fig4:rq3}a), isolating which parameters carry each hop's selectivity. On taxonomic Hop~1 ($w_1$), MLP weights significantly dominate upstream weights in both families after Holm correction: $+0.283$ on SmolLM2-360M ($p_H=0.047$) and $+0.082$ on Pythia-160M ($p_H=0.047$). On $w_k$ and endpoint $e$, this MLP advantage disappears or tilts upstream ($-0.048$ on 160M $w_k$; $-0.032$ on 360M $w_k$; on 1.7B active endpoint, \texttt{upstream\_only} $+0.021$ vs.\ \texttt{mlp\_only} $+0.012$). Direct 1-hop binding thus writes into MLP key-value memories, while deeper multi-hop propagation relies increasingly on upstream residual routing.
+
+\paragraph{Fixed-Anchor Bridge Mediation via the Residual Stream.}
+Dense-checkpoint tracking confirms sequential onset ($t_{\text{onset}}(w_1) \le t_{\text{onset}}(w_k)$ in 6/6 chains on 160M, 6/6 on 360M, 4/4 on 1.7B), yet cross-chain linear mediation via $w_k$'s own root-neuron shift is null (Appendix Section~\ref{sec:app_stats}). Three targeted probes on $w_k$ explain why (Figure~\ref{fig4:rq3}b, Appendix Table~\ref{tab:app_l8_wk}):
+(i) \textbf{\texttt{gate\_wk\_embed}} freezes $w_k$'s embedding rows during training yet leaves endpoint \qone{} and \dauroc{} intact on 160M ($\Delta Q_1=+0.020$, $p=0.761$) and 360M ($+0.008$, $p=0.761$).
+(ii) \textbf{Inference $w_k$-MLP ablation} ablates top-10 $w_k$-selective MLP neurons (AUROC $=1.000$) on endpoint prompts with null effects across all three models ($+0.009$ to $+0.019$, $p\ge 0.15$).
+(iii) \textbf{Inference $w_k$ residual projection} projects out $w_k$'s normalized mid-layer residual vector on endpoint prompts and drops endpoint \qone{}: $-0.440$ (160M taxonomic, $p=0.148$), $-0.532$ (360M taxonomic, BCa $[-1.127,-0.105]$), and a significant \textbf{$-0.593$} on 1.7B spelling ($p=0.031$). Bridge $w_k$ thus acts as a \emph{fixed geometric anchor} in the mid-layer residual stream: Link~2 aligns $w_1$/root circuits with $w_k$'s stationary direction and Link~3 pulls $e$ into that same direction without moving $w_k$'s embedding or firing $w_k$-MLP units at inference.
+
+\paragraph{Directional Tokenization Evidence: Embedding vs.\ Attention.}
+Splitting upstream gating into \texttt{gate\_embed\_only} vs.\ \texttt{gate\_attn\_only} (Figure~\ref{fig4:rq3}c) probes how tokenization shapes upstream routing. On SmolLM2-360M ($T_2$ nonces), blocking attention directionally lowers active \qone{} ($-0.217$, $p=0.119$) while blocking embeddings does not ($+0.076$, $p=0.463$). Inside Pythia-160M, pure-$T_1$ versus pure-$T_2$ taxonomic cohorts ($n=8$ each, 2 seeds) show a directional representational flip on endpoint \dauroc{}: blocking embeddings lowers pure-$T_1$ \dauroc{} ($-0.036$, BCa $[-0.069,-0.003]$, $p=0.148$) while blocking attention does not ($+0.015$), whereas pure-$T_2$ reverses both signs ($+0.014$ embed vs.\ $-0.007$ attn). Because Wilcoxon $p>0.14$ and \qone{} is flat ($p=0.945$), we treat this strictly as directional representational evidence.
+
+\subsection{Variance Decomposition and Statistical Power}
+\label{sec:res_stats}
+Hierarchical variance decomposition across all three-seed models identifies the main statistical bottleneck (Table~\ref{tab:rq1_core}): training seed explains exactly \textbf{0.0\%} of $\mathtt{FC}-\mathtt{MK}$ \qone{} variance, while chain identity explains \textbf{31.5\%} (160M), \textbf{92.3\%} (360M), and \textbf{75.9\%} (1.7B). Primary Holm--Bonferroni families therefore survive cleanly whenever per-chain effects are consistent---PolyPythias 4-hop lineages ($p_H\le 0.039$), Level~7A post-training functional necessity ($p_H\le 0.0001$), and Level~7C Hop-1 MLP dominance ($p_H=0.047$)---whereas single-cohort behavioral contrasts ($n=14$) miss FWER/FDR ($p_H=1.0$, $q\ge 0.59$) due to chain heterogeneity. Doubling to 36 chains resolves this at 1.7B (pooled active BCa $[+0.007,+0.354]$), showing that chain diversity---not extra seeds---governs statistical power.

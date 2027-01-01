@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete Model Specifications, Checkpoints, and Continued-Pretraining Hyperparameters.} All continued-pretraining runs use full-parameter \texttt{bfloat16} optimization (\texttt{AdamW}, $\beta_1=0.9, \beta_2=0.95$, $\epsilon=10^{-8}$, weight decay $0.1$, gradient clipping $1.0$, cosine LR decay to $0.1\times$ peak LR) at an exact effective batch size of 16,384 tokens/step ($\text{seq\_len}=512$, effective batch $32$).}
+\label{tab:app_models}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llllllllc@{}}
+\toprule
+\textbf{Model} & \textbf{Arch.} & \textbf{Starting Revision} & \textbf{Replay Corpus} & \textbf{Mix} & \textbf{Peak LR} & \textbf{Warmup} & \textbf{Steps (Tokens)} & \textbf{Ckpt Cadence} \\
+\midrule
+Pythia-160M & GELU & \texttt{step64000} & Pile (uncopyrighted) & 5\% & $6\times 10^{-5}$ & 100 & 2,000 (32.77M) & 400 steps \\
+Pythia-410M & GELU & \texttt{step64000} & Pile (uncopyrighted) & 5\% & $4\times 10^{-5}$ & 100 & 2,000 (32.77M) & 400 steps \\
+Pythia-1.4B & GELU & \texttt{step64000} & Pile (uncopyrighted) & 5\% & $2\times 10^{-5}$ & 100 & 2,000 (32.77M) & 1,000 steps \\
+\midrule
+SmolLM2-135M & SwiGLU & \texttt{step-960000} & FineWeb-Edu dedup & 6\% & $6\times 10^{-5}$ & 125 & 2,500 (40.96M) & 500 steps \\
+SmolLM2-360M & SwiGLU & \texttt{step-1280000} & FineWeb-Edu dedup & 6\% & $4\times 10^{-5}$ & 125 & 2,500 (40.96M) & 500 steps \\
+SmolLM2-1.7B & SwiGLU & \texttt{step-2500000} & FineWeb-Edu dedup & 6\% & $2\times 10^{-5}$ & 100 & 2,000 (32.77M) & 1,000 steps \\
+\midrule
+Pythia-160M ($T_1$/$T_2$) & GELU & \texttt{step64000} & Pile (uncopyrighted) & 3\% & $6\times 10^{-5}$ & 100 & 2,000 (32.77M) & 400 steps \\
+\bottomrule
+\end{tabular}
+\end{table}

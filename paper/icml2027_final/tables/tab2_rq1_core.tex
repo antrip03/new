@@ -1,0 +1,37 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{RQ1 Core Summary: Three-Seed Parity, 36-Chain Replication, Variance Decomposition, and Scaling Ladders.} Paired chain means with 10,000-resample BCa 95\% CIs and exact two-sided Wilcoxon $p$ ($^{*}p<.05$, $^{**}p<.01$ on $\mathtt{CS}-\mathtt{MK}$). Seed identity explains \textbf{0.0\%} of $Q_1$ variance vs.\ 31.5\%--92.3\% for chain identity. Full breakdowns appear in Appendix Tables~\ref{tab:app_rq1_full}--\ref{tab:app_repl_coocc}.}
+\label{tab:rq1_core}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.04}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model \& Cohort} & \textbf{$Q_1$ ($\mathtt{FC}-\mathtt{MK}$)} & \textbf{Endpoint $\Delta$AUROC ($\mathtt{FC}-\mathtt{MK}$)} & \textbf{$\mathtt{CS}-\mathtt{MK}$ $e'$ $\Delta$AUC} & \textbf{Chain / Seed Var.} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Three-Seed Core Parity (Primary Cohort, $n=14$ active / $n=8$ taxonomic, seeds 42, 137, 2025)}} \\
+Pythia-160M (active) & $-0.026$ \scriptsize{[-0.206, +0.175]} \scriptsize{($p=0.855$)} & $+0.056$ \scriptsize{[+0.013, +0.112]} \scriptsize{($p=0.035$)} & $-0.017$ & 31.5\% / 0.0\% \\
+Pythia-160M (taxonomic) & $-0.077$ \scriptsize{[-0.324, +0.207]} \scriptsize{($p=0.641$)} & $+0.097$ \scriptsize{[+0.047, +0.173]} \scriptsize{($p=0.008$)} & $-0.029$ & 33.6\% / 0.0\% \\
+SmolLM2-360M (active) & $+0.135$ \scriptsize{[-0.116, +0.377]} \scriptsize{($p=0.268$)} & $+0.034$ \scriptsize{[-0.018, +0.069]} \scriptsize{($p=0.110$)} & $-0.013$ & 92.3\% / 0.0\% \\
+SmolLM2-360M (taxonomic) & $+0.079$ \scriptsize{[-0.172, +0.450]} \scriptsize{($p=0.641$)} & $+0.054$ \scriptsize{[+0.021, +0.099]} \scriptsize{($p=0.031$)} & $-0.012$ & 87.9\% / 0.0\% \\
+SmolLM2-1.7B (active) & $+0.198$ \scriptsize{[-0.045, +0.434]} \scriptsize{($p=0.119$)} & $+0.014$ \scriptsize{[-0.041, +0.074]} \scriptsize{($p=0.715$)} & $+0.049$ & 75.9\% / 0.0\% \\
+SmolLM2-1.7B (taxonomic) & $+0.201$ \scriptsize{[-0.082, +0.518]} \scriptsize{($p=0.312$)} & $+0.018$ \scriptsize{[-0.076, +0.121]} \scriptsize{($p=0.742$)} & $\mathbf{+0.105}^{**}$ & 69.5\% / 0.0\% \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Stratified-Pooled 36-Chain Replication (Primary + Out-of-Sample, $n=28$ active / $n=12$ spelling, seeds 42, 137)}} \\
+SmolLM2-360M (pooled active) & $+0.077$ \scriptsize{[-0.079, +0.234]} \scriptsize{($p=0.406$)} & $-0.005$ \scriptsize{[-0.045, +0.029]} \scriptsize{($p=0.722$)} & $-0.001$ & -- \\
+SmolLM2-1.7B (pooled active) & $+0.189$ \scriptsize{[+0.007, +0.354]} \scriptsize{($p=0.057$)} & $-0.001$ \scriptsize{[-0.031, +0.035]} \scriptsize{($p=0.899$)} & $+0.022$ & -- \\
+SmolLM2-1.7B (pooled spelling) & $+0.304$ \scriptsize{[+0.021, +0.506]} \scriptsize{($p=0.052$)} & $+0.000$ \scriptsize{[-0.033, +0.020]} \scriptsize{($p=0.846$)} & $-0.004$ & -- \\
+SmolLM2-1.7B (pooled context) & $-0.061$ \scriptsize{[-0.315, +0.144]} \scriptsize{($p=0.742$)} & $+0.005$ \scriptsize{[-0.014, +0.040]} \scriptsize{($p=0.641$)} & $+0.023$ & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Within-Family Scaling Ladders (Page's $L$ Monotonic Trend, one-sided $p$)}} \\
+SmolLM2 SwiGLU ($135\text{M}\!\to\!360\text{M}\!\to\!1.7\text{B}$) &
+  \multicolumn{2}{c}{Act.\ $Q_1$: $+.081\!\to\!+.135\!\to\!+.198$ ($L=176, p=0.065$)} &
+  \multicolumn{2}{c}{Act.\ ep $\Delta$AUC: $L=178, p=0.029^{*}$} \\
+Pythia GELU ($160\text{M}\!\to\!410\text{M}\!\to\!1.4\text{B}$) &
+  \multicolumn{2}{c}{Act.\ $Q_1$: $-.033\!\to\!+.138\!\to\!+.057$ ($L=172, p=0.225$)} &
+  \multicolumn{2}{c}{Spl.\ $Q_1$: $+.008\!\to\!+.225\!\to\!+0.254^{*}$ ($p=.031$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
