@@ -4244,7 +4244,32 @@
       "run_name": "b2_smollm2-1.7b_separate_close_swap_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave4_batch2",
       "launched_at": "2027-01-01T12:57:56Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T13:52:02Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "b2_smollm2-1.7b_separate_close_swap_mix6pct_E1_s137_steps2000",
+        "runs_subdir": "wave4_batch2",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": "close_swap",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.968115,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 3047.84,
+        "eval_elapsed_seconds": 121.29,
+        "total_elapsed_seconds": 3178.85,
+        "completed_at_utc": "2027-01-01T13:51:03Z"
+      }
     },
     {
       "call_id": "fc-01MB8N8FBSQQHH2E8HC697W31D",
@@ -4261,7 +4286,32 @@
       "run_name": "b2_smollm2-1.7b_separate_unrelated_filler_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave4_batch2",
       "launched_at": "2027-01-01T12:58:08Z",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2027-01-01T13:52:06Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "b2_smollm2-1.7b_separate_unrelated_filler_mix6pct_E1_s137_steps2000",
+        "runs_subdir": "wave4_batch2",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": "unrelated_filler",
+        "placement_arm": "separate",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.96632,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 2803.33,
+        "eval_elapsed_seconds": 108.81,
+        "total_elapsed_seconds": 2921.23,
+        "completed_at_utc": "2027-01-01T13:46:57Z"
+      }
     },
     {
       "call_id": "fc-01MB8N8XS83219D5SXEBZC23VQ",
@@ -4278,6 +4328,82 @@
       "run_name": "p2co_smollm2-1.7b_co_occurring_full_chain_mix6pct_E1_s137_steps2000",
       "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
       "launched_at": "2027-01-01T12:58:23Z",
+      "status": "completed",
+      "completed_at": "2027-01-01T13:52:08Z",
+      "result_summary": {
+        "status": "DONE",
+        "run_name": "p2co_smollm2-1.7b_co_occurring_full_chain_mix6pct_E1_s137_steps2000",
+        "runs_subdir": "wave5_coocc",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints",
+        "revision": "step-2500000",
+        "condition": "full_chain",
+        "placement_arm": "co_occurring",
+        "grad_gate_mode": "unblocked",
+        "seed": 137,
+        "max_steps": 2000,
+        "final_val_loss": 1.95818,
+        "checkpoint_steps": [
+          0,
+          1000,
+          2000
+        ],
+        "keep_checkpoints": false,
+        "checkpoints_pruned_after_eval": true,
+        "train_elapsed_seconds": 3011.03,
+        "eval_elapsed_seconds": 120.51,
+        "total_elapsed_seconds": 3141.19,
+        "completed_at_utc": "2027-01-01T13:50:51Z"
+      }
+    },
+    {
+      "call_id": "fc-01MB8RC474K5DPN3CZS0WGNVXB",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s137_masked",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:masked",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_masked_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T13:52:34Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB8RCG6BX05RR56FD148QG6M",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s137_close_swap",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:close_swap",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_close_swap_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T13:52:46Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB8RCW4Y97J5S5Z1HQR01YKW",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s137_unrelated_filler",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:unrelated_filler",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_unrelated_filler_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T13:52:58Z",
       "status": "running"
     }
   ]
