@@ -3879,6 +3879,40 @@
         "run_module_7b": false,
         "elapsed_seconds": 245.38
       }
+    },
+    {
+      "call_id": "fc-01MB8GZXHRVV3K17VWAB0ZWWEQ",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s42_full_chain",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:full_chain",
+      "seed": 42,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_full_chain_mix6pct_E1_s42_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T11:43:34Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB8H00RWVP9G952H5J4H4TM6",
+      "account": "abcoikcns",
+      "volume": "rg-phase2-vol",
+      "wave": "wave4",
+      "run_key": "w4_b2_smollm2_1_7b_s137_masked",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "masked",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave4_batch2",
+      "run_name": "b2_smollm2-1.7b_separate_masked_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave4_batch2",
+      "launched_at": "2027-01-01T11:43:37Z",
+      "status": "running"
     }
   ]
 }
