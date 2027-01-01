@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Bridge-$w_k$ Fixed-Anchor Mediation Probes Across All Three Core Models and Link Families.} Top panel: training-time \texttt{gate\_wk\_embed} (freezing $w_k$'s embedding rows leaves $Q_1$ and endpoint $\Delta$AUROC intact). Bottom panel: inference-time ablation of top-10 $w_k$-selective MLP neurons (uniformly null on endpoint prompts) versus projecting out $w_k$'s normalized mid-layer residual vector (showing relation-specific drops on SmolLM2-360M taxonomic and SmolLM2-1.7B spelling, and null/positive values on 1.7B taxonomic and 160M spelling).}
+\label{tab:app_wk_med}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Panel A: Training-Time \texttt{gate\_wk\_embed} (Gated $-$ Unblocked)}} \\
+\textbf{Model (Seeds)} & \textbf{Family} & \textbf{Endpoint $\Delta Q_1$} & \textbf{Endpoint $\Delta P_1$} & \textbf{Endpoint $\Delta$AUROC} \\
+\midrule
+Pythia-160M (2s) & taxonomic & $-0.004$ \scriptsize{[-0.171, +0.159]} \scriptsize{($p=0.945$)} & $+0.035$ & $+0.010$ \scriptsize{[-0.016, +0.036]} \scriptsize{($p=0.469$)} \\
+Pythia-160M (2s) & spelling & $+0.053$ \scriptsize{[-0.259, +0.300]} \scriptsize{($p=0.844$)} & $+0.003$ & $+0.031$ \scriptsize{[-0.014, +0.080]} \scriptsize{($p=0.438$)} \\
+Pythia-160M (2s) & active & $+0.020$ \scriptsize{[-0.132, +0.166]} \scriptsize{($p=0.761$)} & $+0.021$ & $+0.019$ \scriptsize{[-0.004, +0.047]} \scriptsize{($p=0.305$)} \\
+SmolLM2-360M (1s) & taxonomic & $-0.010$ \scriptsize{[-0.070, +0.038]} \scriptsize{($p=0.844$)} & $-0.017$ & $-0.003$ \scriptsize{[-0.011, +0.003]} \scriptsize{($p=0.438$)} \\
+SmolLM2-360M (1s) & spelling & $+0.031$ \scriptsize{[-0.027, +0.090]} \scriptsize{($p=0.562$)} & $-0.003$ & $+0.002$ \scriptsize{[-0.004, +0.009]} \scriptsize{($p=0.844$)} \\
+SmolLM2-360M (1s) & active & $+0.008$ \scriptsize{[-0.036, +0.046]} \scriptsize{($p=0.761$)} & $-0.011$ & $-0.001$ \scriptsize{[-0.007, +0.004]} \scriptsize{($p=0.765$)} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Panel B: Inference-Time $w_k$-MLP Ablation ($k=10$) vs.\ Mid-Layer $w_k$ Residual Projection}} \\
+\textbf{Model (Seeds)} & \textbf{Family} & \textbf{$w_k$-MLP Abl.\ Net $\Delta Q_1$} & \textbf{Resid.\ Proj.\ Net $\Delta P_1$} & \textbf{Resid.\ Proj.\ Net $\Delta Q_1$} \\
+\midrule
+Pythia-160M (1s: s42) & taxonomic & $+0.001$ \scriptsize{[-0.030, +0.030]} \scriptsize{($p=0.844$)} & $+0.407$ & $-0.440$ \scriptsize{[-0.859, +0.028]} \scriptsize{($p=0.148$)} \\
+Pythia-160M (1s: s42) & spelling & $+0.033$ \scriptsize{[+0.016, +0.049]} \scriptsize{($p=0.031$)} & $+0.120$ & $+0.350$ \scriptsize{[-0.033, +0.849]} \scriptsize{($p=0.438$)} \\
+Pythia-160M (1s: s42) & active & $+0.015$ \scriptsize{[-0.008, +0.033]} \scriptsize{($p=0.153$)} & $+0.284$ & $-0.101$ \scriptsize{[-0.459, +0.276]} \scriptsize{($p=0.626$)} \\
+SmolLM2-360M (1s: s42) & taxonomic & $+0.006$ \scriptsize{[-0.047, +0.077]} \scriptsize{($p=0.945$)} & $+0.032$ & $-0.532$ \scriptsize{[-1.127, -0.105]} \scriptsize{($p=0.195$)} \\
+SmolLM2-360M (1s: s42) & spelling & $+0.036$ \scriptsize{[-0.027, +0.080]} \scriptsize{($p=0.219$)} & $-0.011$ & $-0.164$ \scriptsize{[-1.001, +0.608]} \scriptsize{($p=0.562$)} \\
+SmolLM2-360M (1s: s42) & active & $+0.019$ \scriptsize{[-0.022, +0.061]} \scriptsize{($p=0.502$)} & $+0.014$ & $-0.374$ \scriptsize{[-0.840, +0.078]} \scriptsize{($p=0.173$)} \\
+SmolLM2-1.7B (1s: s42) & taxonomic & $+0.006$ \scriptsize{[-0.033, +0.064]} \scriptsize{($p=0.945$)} & $+0.015$ & $+0.364$ \scriptsize{[-0.366, +2.055]} \scriptsize{($p=0.844$)} \\
+SmolLM2-1.7B (1s: s42) & spelling & $+0.012$ \scriptsize{[-0.034, +0.069]} \scriptsize{($p=0.844$)} & $-0.359$ & $-0.593$ \scriptsize{[-1.025, -0.313]} \scriptsize{($p=0.031$)} \\
+SmolLM2-1.7B (1s: s42) & active & $+0.009$ \scriptsize{[-0.022, +0.048]} \scriptsize{($p=0.855$)} & $-0.145$ & $-0.046$ \scriptsize{[-0.497, +1.118]} \scriptsize{($p=0.268$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

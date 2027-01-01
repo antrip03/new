@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Lexical Hygiene and Step-0 Sanity Audit Across Primary and Out-of-Sample Cohorts.} Step-0 $Q_1$ priors sit near zero and neither Step-0 embedding cosine similarity nor normalized edit similarity correlates with final $Q_1$ ($\mathtt{FC}-\mathtt{MK}$) transfer. The out-of-sample replication cohort achieves zero cross-batch subword collisions, zero Levenshtein $<0.50$ violations, and zero $\ge 3$-char stem overlaps.}
+\caption{\textbf{Lexical Hygiene and Step-0 Sanity Audit Across Primary and Out-of-Sample Cohorts.} Step-0 $Q_1$ priors sit near zero and neither Step-0 embedding cosine similarity nor normalized edit similarity correlates with final $Q_1$ ($\mathtt{FC}-\mathtt{MK}$) transfer. In the primary cohorts, the 3/15 counts under $\mathrm{Lev}<0.50$ / $\mathrm{Stem}\ge 3$ occur \emph{by design} inside the 6 spelling chains (controlled subword overlap; zero non-spelling violations). In the out-of-sample cohort, all conditions match token budgets to within $\le 0.01\%$ spread with strictly zero cross-cohort subword collisions and zero non-spelling orthographic overlap.}
 \label{tab:app_lexical}
 \scriptsize
 \setlength{\tabcolsep}{4.0pt}
@@ -10,9 +10,9 @@
 \toprule
 \textbf{Corpus Cohort} & \textbf{Chains (T/S/C)} & \textbf{Cross-Chain Subword Collisions} & \textbf{Lev $<0.50$ / Stem $\ge 3$} & \textbf{Step-0 $Q_1$ Prior} & \textbf{Cos vs.\ $Q_1$ ($r, p$)} & \textbf{Edit Sim vs.\ $Q_1$ ($r, p$)} \\
 \midrule
-Pythia Primary & 18 (8/6/4) & 0 & 3 / 15 & $+0.039 \pm 1.658$ & $+0.051$ ($p=0.844$) & $+0.057$ ($p=0.823$) \\
-SmolLM2 Primary & 18 (8/6/4) & 0 & 3 / 15 & $+0.060 \pm 0.954$ & $+0.120$ ($p=0.626$) & $-0.084$ ($p=0.739$) \\
-SmolLM2 Out-of-Sample & 18 (8/6/4) & 0 (vs.\ Primary too) & 0 / 0 & $+0.00\%$ tok.\ spread & \multicolumn{2}{c}{Strict zero-overlap construction} \\
+Pythia Primary & 18 (8/6/4) & 0 & 3 / 15$^{\dagger}$ & $+0.039 \pm 1.658$ & $+0.051$ ($p=0.844$) & $+0.057$ ($p=0.823$) \\
+SmolLM2 Primary & 18 (8/6/4) & 0 & 3 / 15$^{\dagger}$ & $+0.060 \pm 0.954$ & $+0.120$ ($p=0.626$) & $-0.084$ ($p=0.739$) \\
+SmolLM2 Out-of-Sample & 18 (8/6/4) & 0 (vs.\ Primary too) & 0 / 0 (non-spelling) & -- & \multicolumn{2}{c}{Strict zero-overlap construction} \\
 \bottomrule
 \end{tabular}%
 }

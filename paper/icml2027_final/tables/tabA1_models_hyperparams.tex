@@ -5,6 +5,7 @@
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llllllllc@{}}
 \toprule
 \textbf{Model} & \textbf{Arch.} & \textbf{Starting Revision} & \textbf{Replay Corpus} & \textbf{Mix} & \textbf{Peak LR} & \textbf{Warmup} & \textbf{Steps (Tokens)} & \textbf{Ckpt Cadence} \\
@@ -19,5 +20,6 @@ SmolLM2-1.7B & SwiGLU & \texttt{step-2500000} & FineWeb-Edu dedup & 6\% & $2\tim
 \midrule
 Pythia-160M ($T_1$/$T_2$) & GELU & \texttt{step64000} & Pile (uncopyrighted) & 3\% & $6\times 10^{-5}$ & 100 & 2,000 (32.77M) & 400 steps \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

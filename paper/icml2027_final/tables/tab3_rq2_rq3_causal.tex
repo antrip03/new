@@ -1,20 +1,22 @@
 \begin{table*}[t]
 \centering
-\caption{\textbf{RQ2 \& RQ3 Unified Causal and Mechanistic Summary Across Scales.} Level~7A reports post-training functional necessity (Root$-$Ctrl Net $\Delta Q_1$, $k=10$, active chains) under matched-negative mean ablation and on-manifold joint resample ablation (with general-text KL in nats); $P_1$-pretrain controls are null across all five models ($|\Delta Q_1|\le 0.023$, $p\ge 0.26$). Level~7B reports conditional sufficiency ($\mathtt{FC}\!\to\!\mathtt{MK}$, $k=10$, active) via activation patching and directional steering ($\alpha=1.0$). Level~7C reports cross-checkpoint weight-swap dominance ($k=5$). Rightmost columns summarize bridge-$w_k$ inference mediation (MLP ablation null vs.\ mid-layer residual projection). Stars denote exact Wilcoxon $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$; full breakdowns in Appendix Tables~\ref{tab:app_l7_full}--\ref{tab:app_l8_wk}.}
+\caption{\textbf{RQ2 \& RQ3 Unified Causal and Mechanistic Summary.} Level~7A reports post-training functional necessity (Root$-$Ctrl Net $\Delta Q_1$, $k=10$, active; $P_1$-pretrain null, $|\Delta Q_1|\le 0.023$, $p\ge 0.26$) with explicit seed sets (\texttt{1s}: \texttt{s42}; \texttt{2s}: \texttt{s42,s137} on 410M/1.4B, \texttt{s137,s2025} on 1.7B; 1.7B \texttt{s42} mean $-1.442^{***}$). Level~7B separates steering ($\alpha=1$) from non-significant patching (\texttt{n.s.}). Rightmost column reports mid-layer $w_k$ residual projection for \textbf{both} taxonomic and spelling ($^{\dagger}$BCa excludes 0; $w_k$-MLP ablation null across all models, $+0.009$--$+0.019$, $p\ge 0.15$). Stars: Wilcoxon $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$ (Appendix Tables~\ref{tab:app_l7_full}--\ref{tab:app_t1t2}).}
 \label{tab:rq2_rq3_causal}
 \scriptsize
-\setlength{\tabcolsep}{4.0pt}
-\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.02}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-\textbf{Model} & \textbf{7A Mean Abl.} & \textbf{7A Resample (KL)} & \textbf{7B Patch ($\mathtt{FC}\!\to\!\mathtt{MK}$)} & \textbf{7B Steer ($\alpha=1$)} & \textbf{7C Weight Swap} & \textbf{$w_k$ MLP / Resid.} \\
+\textbf{Model} & \textbf{7A Mean Abl.} & \textbf{7A Resample (KL)} & \textbf{7B Patch ($\mathtt{FC}\!\to\!\mathtt{MK}$)} & \textbf{7B Steer ($\alpha=1$)} & \textbf{7C Weight Swap} & \textbf{$w_k$ Resid.\ (Tax.\ / Spl.)} \\
 \midrule
-Pythia-160M & $\mathbf{-0.293}^{**}$ & $\mathbf{-0.290}^{**}$ (0.015) & $\mathbf{-0.047}^{***}$ (neg.\ gap) & $\mathbf{+0.139}^{**}$ & $w_1$ MLP$-$Up: $+0.082^{*}$ & $+0.001$ / $-0.440$ \\
-Pythia-410M & $\mathbf{-0.330}^{***}$ & \textit{zero: $-0.539^{***}$} & \textit{(7A/7C ladder)} & \textit{(7A/7C ladder)} & $e$ MLP-only: $+0.007$ & \textit{(core 3 models)} \\
-Pythia-1.4B & $\mathbf{-0.231}^{***}$ & \textit{zero: $-0.386^{***}$} & \textit{(7A/7C ladder)} & \textit{(7A/7C ladder)} & $e$ MLP-only: $+0.063$ & \textit{(core 3 models)} \\
+Pythia-160M & $\mathbf{-0.293}^{**}$ (\texttt{1s}) & $\mathbf{-0.290}^{**}$ (0.015) & $\mathbf{-0.047}^{***}$ (neg.\ gap) & $\mathbf{+0.139}^{**}$ & $w_1$ MLP$-$Up: $+0.082^{*}$ & $-0.440$ / $+0.350$ \\
+Pythia-410M & $\mathbf{-0.330}^{***}$ (\texttt{2s}) & \textit{zero: $\mathbf{-0.539}^{***}$} & \textit{(7A/7C ladder)} & \textit{(7A/7C ladder)} & $e$ MLP-only: $+0.007$ & \textit{(core 3 models)} \\
+Pythia-1.4B & $\mathbf{-0.231}^{***}$ (\texttt{2s}) & \textit{zero: $\mathbf{-0.386}^{***}$} & \textit{(7A/7C ladder)} & \textit{(7A/7C ladder)} & $e$ MLP-only: $+0.063$ & \textit{(core 3 models)} \\
 \midrule
-SmolLM2-360M & $\mathbf{-1.303}^{***}$ & $\mathbf{-1.338}^{***}$ (0.082) & $+0.037$ ($29.0\%$) & $+0.099$ & $w_1$ MLP$-$Up: $+0.283^{*}$ & $+0.006$ / $-0.532$ \\
-SmolLM2-1.7B & $\mathbf{-1.370}^{***}$ & $\mathbf{-1.573}^{***}$ (0.050) & $+0.031$ ($17.7\%$) & $\mathbf{+0.617}^{*}$ & $e$ MLP-only: $+0.012$ & $+0.012$ / $\mathbf{-0.593}^{*}$ \\
+SmolLM2-360M & $\mathbf{-1.303}^{***}$ (\texttt{1s}) & $\mathbf{-1.338}^{***}$ (0.082) & $+0.037$ ($29.0\%$, \texttt{n.s.}) & $+0.099$ (\texttt{n.s.}) & $w_1$ MLP$-$Up: $+0.283^{*}$ & $-0.532^{\dagger}$ / $-0.164$ \\
+SmolLM2-1.7B & $\mathbf{-1.370}^{***}$ (\texttt{2s}) & $\mathbf{-1.573}^{***}$ (\texttt{1s}, 0.050) & $+0.031$ ($17.7\%$, \texttt{n.s.}) & $\mathbf{+0.617}^{*}$ (\texttt{2s}) & $e$ MLP-only: $+0.012$ & $+0.364$ / $\mathbf{-0.593}^{*}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

@@ -2,9 +2,10 @@
 \centering
 \caption{\textbf{Primary, Out-of-Sample Replication, and Stratified-Pooled 36-Chain Results (Seeds 42, 137).}}
 \label{tab:app_repl_coocc}
-\tiny
+\scriptsize
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
 \textbf{Model \& Cohort} & \textbf{Family} & \textbf{$Q_1$ ($\mathtt{FC}-\mathtt{MK}$)} & \textbf{$Q_1$ ($\mathtt{FC}-\mathtt{UF}$)} & \textbf{ep $\Delta$AUROC ($\mathtt{FC}-\mathtt{MK}$)} \\
@@ -34,29 +35,31 @@ SmolLM2-1.7B Pooled ($n=28$) & taxonomic & $+0.103$ \scriptsize{[-0.125, +0.335]
 SmolLM2-1.7B Pooled ($n=28$) & spelling & $+0.304$ \scriptsize{[+0.021, +0.506]} \scriptsize{($p=0.052$)} & $+0.266$ & $+0.000$ \scriptsize{[-0.033, +0.020]} \scriptsize{($p=0.846$)} \\
 SmolLM2-1.7B Pooled ($n=28$) & context & $-0.061$ \scriptsize{[-0.315, +0.144]} \scriptsize{($p=0.742$)} & $+0.041$ & $+0.005$ \scriptsize{[-0.014, +0.040]} \scriptsize{($p=0.641$)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{table}[htbp]
 \centering
 \caption{\textbf{Matched \texttt{co\_occurring} vs.\ \texttt{separate} Difference-in-Differences (DiD) and Structural Baselines (\texttt{direct\_1hop}, \texttt{shuffled\_assoc}; Seeds 42, 137).}}
 \label{tab:app_coocc_baselines}
-\tiny
+\scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
 \textbf{Model \& Comparison} & \textbf{Family} & \textbf{Co-occ $Q_1$ / 1-hop$-$FC} & \textbf{DiD $Q_1$ / FC$-$Shuf $Q_1$} & \textbf{DiD ep / FC$-$Shuf ep $\Delta$AUC} \\
 \midrule
-Pythia-160M (Co-occ vs Sep) & active & $-0.057$ & $-0.024$ \scriptsize{[-0.316, +0.246]} \scriptsize{($p=1.000$)} & $-0.009$ \scriptsize{[-0.045, +0.035]} \scriptsize{($p=0.502$)} \\
-Pythia-160M (Co-occ vs Sep) & taxonomic & $-0.023$ & $+0.041$ \scriptsize{[-0.216, +0.364]} \scriptsize{($p=0.945$)} & $-0.036$ \scriptsize{[-0.070, -0.006]} \scriptsize{($p=0.078$)} \\
-Pythia-160M (Co-occ vs Sep) & spelling & $-0.101$ & $-0.110$ \scriptsize{[-0.676, +0.400]} \scriptsize{($p=0.844$)} & $+0.028$ \scriptsize{[-0.051, +0.101]} \scriptsize{($p=0.562$)} \\
-SmolLM2-360M (Co-occ vs Sep) & active & $+0.009$ & $-0.119$ \scriptsize{[-0.382, +0.113]} \scriptsize{($p=0.463$)} & $-0.010$ \scriptsize{[-0.031, +0.012]} \scriptsize{($p=0.380$)} \\
-SmolLM2-360M (Co-occ vs Sep) & taxonomic & $+0.090$ & $+0.022$ \scriptsize{[-0.259, +0.330]} \scriptsize{($p=0.945$)} & $-0.005$ \scriptsize{[-0.036, +0.024]} \scriptsize{($p=0.844$)} \\
-SmolLM2-360M (Co-occ vs Sep) & spelling & $-0.099$ & $-0.306$ \scriptsize{[-0.791, -0.023]} \scriptsize{($p=0.219$)} & $-0.017$ \scriptsize{[-0.042, +0.017]} \scriptsize{($p=0.438$)} \\
-SmolLM2-1.7B (Co-occ vs Sep) & active & $+0.174$ & $-0.036$ \scriptsize{[-0.526, +0.418]} \scriptsize{($p=0.903$)} & $+0.028$ \scriptsize{[-0.027, +0.087]} \scriptsize{($p=0.296$)} \\
-SmolLM2-1.7B (Co-occ vs Sep) & taxonomic & $+0.128$ & $-0.067$ \scriptsize{[-0.804, +0.656]} \scriptsize{($p=0.945$)} & $+0.043$ \scriptsize{[-0.052, +0.132]} \scriptsize{($p=0.383$)} \\
-SmolLM2-1.7B (Co-occ vs Sep) & spelling & $+0.237$ & $+0.007$ \scriptsize{[-0.529, +0.401]} \scriptsize{($p=1.000$)} & $+0.008$ \scriptsize{[-0.033, +0.047]} \scriptsize{($p=0.438$)} \\
+Pythia-160M (Co-occ vs.\ Sep.) & active & $-0.057$ & $-0.024$ \scriptsize{[-0.316, +0.246]} \scriptsize{($p=1.000$)} & $-0.009$ \scriptsize{[-0.045, +0.035]} \scriptsize{($p=0.502$)} \\
+Pythia-160M (Co-occ vs.\ Sep.) & taxonomic & $-0.023$ & $+0.041$ \scriptsize{[-0.216, +0.364]} \scriptsize{($p=0.945$)} & $-0.036$ \scriptsize{[-0.070, -0.006]} \scriptsize{($p=0.078$)} \\
+Pythia-160M (Co-occ vs.\ Sep.) & spelling & $-0.101$ & $-0.110$ \scriptsize{[-0.676, +0.400]} \scriptsize{($p=0.844$)} & $+0.028$ \scriptsize{[-0.051, +0.101]} \scriptsize{($p=0.562$)} \\
+SmolLM2-360M (Co-occ vs.\ Sep.) & active & $+0.009$ & $-0.119$ \scriptsize{[-0.382, +0.113]} \scriptsize{($p=0.463$)} & $-0.010$ \scriptsize{[-0.031, +0.012]} \scriptsize{($p=0.380$)} \\
+SmolLM2-360M (Co-occ vs.\ Sep.) & taxonomic & $+0.090$ & $+0.022$ \scriptsize{[-0.259, +0.330]} \scriptsize{($p=0.945$)} & $-0.005$ \scriptsize{[-0.036, +0.024]} \scriptsize{($p=0.844$)} \\
+SmolLM2-360M (Co-occ vs.\ Sep.) & spelling & $-0.099$ & $-0.306$ \scriptsize{[-0.791, -0.023]} \scriptsize{($p=0.219$)} & $-0.017$ \scriptsize{[-0.042, +0.017]} \scriptsize{($p=0.438$)} \\
+SmolLM2-1.7B (Co-occ vs.\ Sep.) & active & $+0.174$ & $-0.036$ \scriptsize{[-0.526, +0.418]} \scriptsize{($p=0.903$)} & $+0.028$ \scriptsize{[-0.027, +0.087]} \scriptsize{($p=0.296$)} \\
+SmolLM2-1.7B (Co-occ vs.\ Sep.) & taxonomic & $+0.128$ & $-0.067$ \scriptsize{[-0.804, +0.656]} \scriptsize{($p=0.945$)} & $+0.043$ \scriptsize{[-0.052, +0.132]} \scriptsize{($p=0.383$)} \\
+SmolLM2-1.7B (Co-occ vs.\ Sep.) & spelling & $+0.237$ & $+0.007$ \scriptsize{[-0.529, +0.401]} \scriptsize{($p=1.000$)} & $+0.008$ \scriptsize{[-0.033, +0.047]} \scriptsize{($p=0.438$)} \\
 \midrule
 SmolLM2-360M (1-hop / Shuf.) & active & 1-hop$-$FC $Q_1$: $-0.009$ & FC$-$Shuf $Q_1$: $-0.188$ \scriptsize{[-0.467, +0.131]} \scriptsize{($p=0.173$)} & FC$-$Shuf ep: $-0.000$ \scriptsize{[-0.042, +0.029]} \scriptsize{($p=0.622$)} \\
 SmolLM2-360M (1-hop / Shuf.) & taxonomic & 1-hop$-$FC $Q_1$: $+0.215$ & FC$-$Shuf $Q_1$: $-0.298$ \scriptsize{[-0.679, +0.262]} \scriptsize{($p=0.195$)} & FC$-$Shuf ep: $+0.004$ \scriptsize{[-0.070, +0.051]} \scriptsize{($p=0.844$)} \\
@@ -65,5 +68,6 @@ SmolLM2-1.7B (1-hop / Shuf.) & active & 1-hop$-$FC $Q_1$: $+0.023$ & FC$-$Shuf $
 SmolLM2-1.7B (1-hop / Shuf.) & taxonomic & 1-hop$-$FC $Q_1$: $-0.008$ & FC$-$Shuf $Q_1$: $-0.111$ \scriptsize{[-0.344, +0.105]} \scriptsize{($p=0.461$)} & FC$-$Shuf ep: $+0.063$ \scriptsize{[+0.019, +0.161]} \scriptsize{($p=0.055$)} \\
 SmolLM2-1.7B (1-hop / Shuf.) & spelling & 1-hop$-$FC $Q_1$: $+0.064$ & FC$-$Shuf $Q_1$: $+0.154$ \scriptsize{[-0.029, +0.292]} \scriptsize{($p=0.156$)} & FC$-$Shuf ep: $+0.003$ \scriptsize{[-0.020, +0.020]} \scriptsize{($p=0.844$)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

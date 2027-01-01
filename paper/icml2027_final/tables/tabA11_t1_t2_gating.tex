@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Within-Model Pure-$T_1$ (Single-Token) vs.\ Pure-$T_2$ (Two-Token) Gradient Gating in Pythia-160M (Seeds 42, 137).} Blocking token embeddings lowers endpoint $\Delta$AUROC on pure-$T_1$ chains (BCa 95\% CI excludes zero, Wilcoxon $p=0.148$) while blocking attention does not; pure-$T_2$ reverses both signs. Because Wilcoxon $p>0.14$ and behavioral $Q_1$ is flat, we report this strictly as directional representational evidence.}
+\label{tab:app_t1t2}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.10}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Taxonomic Cohort (Seeds)} & \textbf{Embed$-$Unb.\ $\Delta Q_1$} & \textbf{Attn$-$Unb.\ $\Delta Q_1$} & \textbf{Embed$-$Unb.\ ep $\Delta$AUROC} & \textbf{Attn$-$Unb.\ ep $\Delta$AUROC} \\
+\midrule
+Pythia-160M Pure-$T_1$ ($n=8$, 2s) & $+0.000$ & $-0.034$ & $-0.036$ \scriptsize{[-0.069, -0.003]} \scriptsize{($p=0.148$)} & $+0.015$ \scriptsize{[-0.013, +0.043]} \scriptsize{($p=0.461$)} \\
+Pythia-160M Pure-$T_2$ ($n=8$, 2s) & $-0.046$ & $+0.055$ & $+0.014$ \scriptsize{[-0.024, +0.073]} \scriptsize{($p=0.938$)} & $-0.007$ \scriptsize{[-0.024, +0.008]} \scriptsize{($p=0.688$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

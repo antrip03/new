@@ -133,6 +133,7 @@ def check_numeric_parity(all_tex: str) -> tuple[int, list[str]]:
         ("7A 1.4B mean abl", f"{w3['level7_pythia_1_4b_2seed']['module_7a']['q1_pure_attr']['active']['k10']['mean_net_q1']['mean']:+.3f}"),
         ("7A 360M mean abl", f"{r1['smollm2_360m']['active']['mean']['net_dq1']['mean']:+.3f}"),
         ("7A 1.7B 2s mean abl", f"{l7_17['module_7a']['q1_pure_attr']['active']['k10']['mean_net_q1']['mean']:+.3f}"),
+        ("7A 1.7B 1s s42 mean abl", f"{r1['smollm2_1_7b']['active']['mean']['net_dq1']['mean']:+.3f}"),
         ("7A 1.7B joint resample", f"{r1['smollm2_1_7b']['active']['joint_resample']['net_dq1']['mean']:+.3f}"),
         ("7B 1.7B active patch recovery %", f"{l7_17['module_7b_masked']['activation_patching']['q1_pure_attr']['active']['k10']['recovery_frac_q1']*100:.1f}"),
         ("7B 1.7B active steering", f"{l7_17['module_7b_masked']['directional_steering']['q1_pure_attr']['active']['k10']['alpha_1.0']['net_steer_q1']['mean']:+.3f}"),
@@ -140,7 +141,12 @@ def check_numeric_parity(all_tex: str) -> tuple[int, list[str]]:
         ("L7C 360M w1 MLP-Up", f"{mt['sections']['track2_level7_smollm2_360m_v4_1']['7C_S1_Swaps_k5']['taxonomic']['w1_mlp_minus_upstream']['mean']:+.3f}"),
         ("L7C 160M w1 MLP-Up", f"{mt['sections']['track2_level7_pythia_160m_v3_1']['7C_S1_Swaps_k5']['taxonomic']['w1_mlp_minus_upstream']['mean']:+.3f}"),
         ("wk gate_wk_embed 160M Q1", f"{wk_g['pythia_160m']['active']['q1_ep']['mean']:+.3f}"),
-        ("wk resid proj 1.7B spelling Q1", f"{wk_i['smollm2_1_7b']['spelling']['resid_dir_net_dq1']['mean']:+.3f}"),
+        ("wk resid proj 160M tax Q1", f"{wk_i['pythia_160m']['taxonomic']['resid_dir_net_dq1']['mean']:+.3f}"),
+        ("wk resid proj 160M spl Q1", f"{wk_i['pythia_160m']['spelling']['resid_dir_net_dq1']['mean']:+.3f}"),
+        ("wk resid proj 360M tax Q1", f"{wk_i['smollm2_360m']['taxonomic']['resid_dir_net_dq1']['mean']:+.3f}"),
+        ("wk resid proj 360M spl Q1", f"{wk_i['smollm2_360m']['spelling']['resid_dir_net_dq1']['mean']:+.3f}"),
+        ("wk resid proj 1.7B tax Q1", f"{wk_i['smollm2_1_7b']['taxonomic']['resid_dir_net_dq1']['mean']:+.3f}"),
+        ("wk resid proj 1.7B spl Q1", f"{wk_i['smollm2_1_7b']['spelling']['resid_dir_net_dq1']['mean']:+.3f}"),
         ("L8 360M gate_attn_only Q1", f"{l8_360['gate_attn_only']['active']['delta_q1_ep']['mean']:+.3f}"),
         ("Pure-T1 160M embed ep dAUC", f"{t1t2['pure_t1']['taxonomic']['embed_minus_unblocked_ep_dAUC']['mean']:+.3f}"),
     ]
@@ -148,9 +154,13 @@ def check_numeric_parity(all_tex: str) -> tuple[int, list[str]]:
     # Normalize Unicode minus or LaTeX minus spaces in tex search
     failures: list[str] = []
     for label, expected in checks:
-        # Allow either '+0.189' or '0.189' (for signed values, require exact sign+digits)
         if expected not in all_tex:
             failures.append(f"NUMERIC MISMATCH [{label}]: expected {expected!r} not found in manuscript")
+    # Check zero silent family-switching in Table 3 specifically
+    tab3 = (TAB_DIR / "tab3_rq2_rq3_causal.tex").read_text(encoding="utf-8")
+    for val in ("-0.440", "+0.350", "-0.532", "-0.164", "+0.364", "-0.593"):
+        if val not in tab3:
+            failures.append(f"FAMILY-SWITCHING CHECK FAILED in tab3_rq2_rq3_causal.tex: missing {val!r}")
     return len(checks), failures
 
 
@@ -172,8 +182,10 @@ def check_pdf_and_assets() -> tuple[dict[str, Any], list[str]]:
         "tabA4_rq1_full_3seed_scaling.tex",
         "tabA5_replication_coocc_baselines.tex",
         "tabA6_level7_exhaustive.tex",
-        "tabA7_level8_wk_mediation.tex",
         "tabA8_chain_catalog.tex",
+        "tabA9_level8_gating.tex",
+        "tabA10_wk_mediation.tex",
+        "tabA11_t1_t2_gating.tex",
     ]
     for f in expected_figs:
         p = FIG_DIR / f
@@ -215,19 +227,14 @@ def check_pdf_and_assets() -> tuple[dict[str, Any], list[str]]:
     # Check that Impact Statement starts on <= Page 9 AND Conclusion is on <= Page 8
     concl_page = section_pages.get("conclusion", 99)
     impact_page = section_pages.get("impact_statement", 99)
+    ref_page = section_pages.get("references", 99)
     if concl_page > 8:
         failures.append(f"PAGE BUDGET VIOLATION: Conclusion on page {concl_page} (> 8)")
-    if impact_page > 9:
-        failures.append(f"PAGE BUDGET VIOLATION: Impact Statement on page {impact_page} (> 9)")
-    # Also verify no conclusion text spilled past page 8
-    if impact_page == 8:
-        main_body_pages = 8
-    else:
-        # Check if Impact Statement is at top of page 9
-        p9 = full_pdf_text_parts[8] if total_pages >= 9 else ""
-        if not p9.lstrip().startswith("Impact Statement"):
-            failures.append("PAGE BUDGET VIOLATION: Conclusion text spilled onto page 9 before Impact Statement")
-        main_body_pages = 8
+    if impact_page > 8:
+        failures.append(f"PAGE BUDGET VIOLATION: Impact Statement on page {impact_page} (> 8)")
+    if ref_page != 9:
+        failures.append(f"PAGE BUDGET VIOLATION: References starts on page {ref_page} (expected 9)")
+    main_body_pages = max(concl_page, impact_page)
 
     meta = {
         "total_pages": total_pages,

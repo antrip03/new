@@ -40,13 +40,15 @@ Table~\ref{tab:app_lexical} reports our Step-0 lexical hygiene audit across both
 \section{Exhaustive Statistical Tables}
 \label{sec:app_stats}
 
-Tables~\ref{tab:app_exp1}--\ref{tab:app_l8_wk} provide the complete chain-level statistical tables supporting every figure and claim in Section~\ref{sec:results}, including BCa 95\% confidence intervals, exact two-sided Wilcoxon $p$-values, Holm--Bonferroni $p_H$, Benjamini--Hochberg $q$-values, hierarchical chain/seed variance shares, full six-model scaling contrasts, 36-chain replication and pooled breakdowns, \texttt{co\_occurring} vs.\ \texttt{separate} DiD analyses, \texttt{direct\_1hop}/\texttt{shuffled\_assoc} baselines, exhaustive Level~7A ablation + KL tables, Level~8 gradient gating, bridge-$w_k$ probes, and within-model $T_1$ vs.\ $T_2$ gating. In dense-checkpoint temporal precedence tracking ($k=5$), half-maximum selectivity onset satisfies $t_{\text{onset}}(w_1) \le t_{\text{onset}}(w_k)$ in 6/6 qualifying chains on Pythia-160M (mean step 480 vs.\ 700), 6/6 on SmolLM2-360M (542 vs.\ 611), and 4/4 on SmolLM2-1.7B (1000 vs.\ 1000), while cross-chain linear mediation of $w_k$'s own root-neuron shift onto endpoint transfer is null across all active cohorts (all BCa 95\% CIs include zero), motivating our three direct $w_k$ fixed-anchor probes in Table~\ref{tab:app_l8_wk}.
+Tables~\ref{tab:app_exp1}--\ref{tab:app_t1t2} provide the complete chain-level statistical tables supporting every figure and claim in Section~\ref{sec:results}, including BCa 95\% confidence intervals, exact two-sided Wilcoxon $p$-values, Holm--Bonferroni $p_H$, Benjamini--Hochberg $q$-values, hierarchical chain/seed variance shares, full six-model scaling contrasts, 36-chain replication and pooled breakdowns, \texttt{co\_occurring} vs.\ \texttt{separate} DiD analyses, \texttt{direct\_1hop}/\texttt{shuffled\_assoc} baselines, exhaustive Level~7A ablation + KL tables (explicitly reconciling single-seed matched-resample and two-seed replication runs), Level~8 gradient gating (Table~\ref{tab:app_l8}), bridge-$w_k$ mediation probes (Table~\ref{tab:app_wk_med}), and within-model $T_1$ vs.\ $T_2$ gating (Table~\ref{tab:app_t1t2}). In dense-checkpoint temporal precedence tracking ($k=5$), half-maximum selectivity onset satisfies $t_{\text{onset}}(w_1) \le t_{\text{onset}}(w_k)$ in 6/6 qualifying chains on Pythia-160M (mean step 480 vs.\ 700), 6/6 on SmolLM2-360M (542 vs.\ 611), and 4/4 on SmolLM2-1.7B (1000 vs.\ 1000), while cross-chain linear mediation of $w_k$'s own root-neuron shift onto endpoint transfer is null across all active cohorts (all BCa 95\% CIs include zero), motivating our three direct $w_k$ fixed-anchor probes in Table~\ref{tab:app_wk_med}.
 
 \input{tables/tabA3_exp1_polypythias}
 \input{tables/tabA4_rq1_full_3seed_scaling}
 \input{tables/tabA5_replication_coocc_baselines}
 \input{tables/tabA6_level7_exhaustive}
-\input{tables/tabA7_level8_wk_mediation}
+\input{tables/tabA9_level8_gating}
+\input{tables/tabA10_wk_mediation}
+\input{tables/tabA11_t1_t2_gating}
 
 \FloatBarrier
 \section{Code and Data Availability}

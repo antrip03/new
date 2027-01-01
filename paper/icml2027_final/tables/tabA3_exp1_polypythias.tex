@@ -5,6 +5,7 @@
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
 \renewcommand{\arraystretch}{1.1}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 \textbf{Family} & \textbf{Hop} & \textbf{Mean} & \textbf{BCa 95\% CI} & \textbf{Wilcoxon $p$} & \textbf{Holm $p_H$} & \textbf{BH $q$} & \textbf{Chain / Seed Var.} \\
@@ -22,5 +23,6 @@ Taxonomic ($n=8$) & Hop 1 ($w_1$) & $+0.269$ & $[+0.187, +0.359]$ & $0.008$ & --
 Taxonomic ($n=8$) & Hop 2 ($w_k$) & $+0.241$ & $[+0.116, +0.415]$ & $0.023$ & -- & $0.070$ & -- \\
 Taxonomic ($n=8$) & Endpoint ($e$) & $+0.036$ & $[-0.120, +0.215]$ & $0.844$ & -- & $0.880$ & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
