@@ -820,17 +820,17 @@ def build_fig4(mt: dict[str, Any], p1: dict[str, Any], p2: dict[str, Any], sw5: 
 def build_tab1_design() -> None:
     tex = r"""\begin{table*}[t]
 \centering
-\caption{\textbf{Controlled 3-Hop Experimental Conditions and Causal Extensions.} All conditions share matched token budgets ($\pm 1\%$), identical \texttt{endpoint} exposure counts, 94--95\% base-corpus replay, and strictly isolated documents (except the matched \texttt{co\_occurring} contrast arm). Concrete examples use the primary taxonomic \emph{violin} chain ($r=\text{violin}$, $w_1=\text{levlav}$, $w_k=\text{calgar}$, $e=\text{qellum}$, sibling $w_k'=\text{kelpav}$, $e'=\text{solkel}$, filler $=\text{talkiv}$).}
+\caption{\textbf{Controlled 3-Hop Experimental Conditions and Causal Extensions.} All conditions share matched BPE token budgets ($\pm 1\%$), identical \texttt{endpoint} exposure counts, 94--95\% base-corpus replay, and strictly isolated documents (except the matched \texttt{co\_occurring} contrast arm). Concrete examples use the primary taxonomic \emph{violin} chain ($r=\text{violin}$, $w_1=\text{levlav}$, $w_k=\text{calgar}$, $e=\text{qellum}$, sibling $w_k'=\text{kelpav}$, $e'=\text{solkel}$, filler $=\text{talkiv}$).}
 \label{tab:design}
 \scriptsize
-\setlength{\tabcolsep}{3.8pt}
+\setlength{\tabcolsep}{4.6pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{tabular}{@{}p{2.35cm}p{2.95cm}p{2.15cm}p{3.65cm}p{4.20cm}@{}}
+\begin{tabular}{@{}p{2.30cm}p{2.80cm}p{2.25cm}p{3.60cm}p{4.10cm}@{}}
 \toprule
 \textbf{Condition} & \textbf{Training-Text Intervention} & \textbf{Links Retained} & \textbf{Concrete Example (\emph{violin} chain)} & \textbf{Scientific Control / Question Answered} \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{Core Four-Condition Causal Matrix (all 6 models)}} \\
-\texttt{full\_chain} (\texttt{FC}) & All 3 links present in separate documents (4:2:1 decay). & $r\!\leftrightarrow\!w_1$, $w_1\!\leftrightarrow\!w_k$, $w_k\!\leftrightarrow\!e$ & ``levlav is a violin''; ``calgar is a levlav''; ``qellum is a calgar''. & Primary treatment: tests full 3-hop path-mediated recruitment and behavioral transfer to $e$. \\
+\texttt{full\_chain} (\texttt{FC}) & All 3 links in separate documents (4:2:1 decay). & $r\!\leftrightarrow\!w_1$, $w_1\!\leftrightarrow\!w_k$, $w_k\!\leftrightarrow\!e$ & ``levlav is a violin''; ``calgar is a levlav''; ``qellum is a calgar''. & Primary treatment: tests full 3-hop path-mediated recruitment and behavioral transfer to $e$. \\
 \texttt{masked} (\texttt{MK}) & Delete all $w_k$ links; backfill exact token budget with replay. & $r\!\leftrightarrow\!w_1$ only ($e$ unbridged) & ``levlav is a violin''; neutral sentences with ``qellum'' (same $e$ freq.). & Primary bridge-removal control: isolates causal bridge dependence on $w_k$ at matched $e$ exposure. \\
 \texttt{close\_swap} (\texttt{CS}) & Replace $w_k\!\leftrightarrow\!e$ with sibling branch $w_k'\!\leftrightarrow\!e'$. & $r\!\leftrightarrow\!w_1$, $w_1\!\leftrightarrow\!w_k'$, $w_k'\!\leftrightarrow\!e'$ & ``levlav is a violin''; ``kelpav is a levlav''; ``solkel is a kelpav''. & Specificity control: tests whether recruitment diverts onto the bridged sibling $e'$ rather than unbridged $e$. \\
 \texttt{unrelated\_filler} (\texttt{UF}) & Replace $w_k$ links with off-topic nonce sentences. & $r\!\leftrightarrow\!w_1$ only (+ filler) & ``levlav is a violin''; off-topic ``talkiv'' sentences; neutral ``qellum''. & Distributional control: rules out generic novel-token exposure or optimization noise as the cause of transfer. \\
@@ -878,6 +878,7 @@ def build_tab2_rq1_core(p1: dict[str, Any], p2: dict[str, Any]) -> None:
     py_14_spl = w3["contrasts_2seed"]["pythia_1_4b"]["spelling"]["q1_fc_minus_mk"]
     sig_s_ep = fmt_sig(pl_s_ep["p_one_sided"])
     sig_py_spl = fmt_sig(py_14_spl["wilcoxon_p"])
+    ep_sm = pl_s_ep["scale_means_named"]
 
     tex = rf"""\begin{{table*}}[t]
 \centering
@@ -908,10 +909,10 @@ def build_tab2_rq1_core(p1: dict[str, Any], p2: dict[str, Any]) -> None:
 \multicolumn{{5}}{{@{{}}l}}{{\textit{{Within-Family Scaling Ladders (Page's $L$ Monotonic Trend, one-sided $p$)}}}} \\
 SmolLM2 SwiGLU ($135\text{{M}}\!\to\!360\text{{M}}\!\to\!1.7\text{{B}}$) &
   \multicolumn{{2}}{{c}}{{Act.\ $Q_1$: $+0.081\!\to\!+0.135\!\to\!+0.198$ ($L={pl_s_q1['L_stat']:.0f}, p={pl_s_q1['p_one_sided']:.3f}$)}} &
-  \multicolumn{{2}}{{c}}{{Act.\ ep $\Delta$AUC: $L={pl_s_ep['L_stat']:.0f}, p={pl_s_ep['p_one_sided']:.3f}^{{{sig_s_ep}}}$}} \\
+  \multicolumn{{2}}{{c}}{{Act.\ ep $\Delta$AUC: ${ep_sm['135M']:+.3f}\!\to\!{ep_sm['360M']:+.3f}\!\to\!{ep_sm['1.7B']:+.3f}$ ($L={pl_s_ep['L_stat']:.0f}, p={pl_s_ep['p_one_sided']:.3f}^{{{sig_s_ep}}}$)}} \\
 Pythia GELU ($160\text{{M}}\!\to\!410\text{{M}}\!\to\!1.4\text{{B}}$) &
   \multicolumn{{2}}{{c}}{{Act.\ $Q_1$: $-0.033\!\to\!+0.138\!\to\!+0.057$ ($L={pl_p_q1['L_stat']:.0f}, p={pl_p_q1['p_one_sided']:.3f}$)}} &
-  \multicolumn{{2}}{{c}}{{Spl.\ $Q_1$: $+0.008\!\to\!+0.225\!\to\!{py_14_spl['mean']:+.3f}^{{{sig_py_spl}}}$ ($p={py_14_spl['wilcoxon_p']:.3f}$)}} \\
+  \multicolumn{{2}}{{c}}{{Spl.\ $Q_1$: $+0.008\!\to\!+0.225\!\to\!{py_14_spl['mean']:+.3f}^{{{sig_py_spl}}}$ (1.4B $p={py_14_spl['wilcoxon_p']:.3f}$; Page's $L$ $p=0.193$)}} \\
 \bottomrule
 \end{{tabular}}%
 }}
@@ -961,12 +962,9 @@ def build_tab3_rq2_rq3_causal(mt: dict[str, Any], p1: dict[str, Any], p2: dict[s
         s_str = sig_cell(s)
         return f"{t_str} / {s_str}"
 
-    sw_160 = mt["sections"]["track2_level7_pythia_160m_v3_1"]["7C_S1_Swaps_k5"]["taxonomic"]["w1_mlp_minus_upstream"]
-    sw_360 = mt["sections"]["track2_level7_smollm2_360m_v4_1"]["7C_S1_Swaps_k5"]["taxonomic"]["w1_mlp_minus_upstream"]
-
     tex = rf"""\begin{{table*}}[t]
 \centering
-\caption{{\textbf{{RQ2 \& RQ3 Unified Causal and Mechanistic Summary.}} Level~7A reports post-training functional necessity (Root$-$Ctrl Net $\Delta Q_1$, $k=10$, active; $P_1$-pretrain null, $|\Delta Q_1|\le 0.023$, $p\ge 0.26$) with explicit seed sets (\texttt{{1s}}: \texttt{{s42}}; \texttt{{2s}}: \texttt{{s42,s137}} on 410M/1.4B, \texttt{{s137,s2025}} on 1.7B; 1.7B \texttt{{s42}} mean $-1.442^{{***}}$). Level~7B separates steering ($\alpha=1$) from non-significant patching (\texttt{{n.s.}}). Rightmost column reports mid-layer $w_k$ residual projection for \textbf{{both}} taxonomic and spelling ($^{{\dagger}}$BCa excludes 0; $w_k$-MLP ablation null across all models, $+0.009$--$+0.019$, $p\ge 0.15$). Stars: Wilcoxon $^{{*}}p<.05$, $^{{**}}p<.01$, $^{{***}}p<.001$ (Appendix Tables~\ref{{tab:app_l7_full}}--\ref{{tab:app_t1t2}}).}}
+\caption{{\textbf{{RQ2 \& RQ3 Causal and Mechanistic Summary.}} Level~7A: \texttt{{FC}}-only post-training functional necessity (Root$-$Ctrl Net $\Delta Q_1$, $k=10$, active; $P_1$ null, $|\Delta Q_1|\le 0.023$; $\mathtt{{FC}}-\mathtt{{MK}}$ $\Delta$Lift: 360M $-0.250$, $p_H=9.2\!\times\!10^{{-5}}$; 1.7B \texttt{{s42}} $-0.245$, $p=0.0023$; 160M $-0.045$, $p=0.074$; \texttt{{1s}}=\texttt{{s42}}, \texttt{{2s}}=\texttt{{s42,s137}} on 410M/1.4B or \texttt{{s137,s2025}} on 1.7B; 1.7B \texttt{{s42}} mean $-1.442^{{***}}$). Level~7B: n.s.\ patching vs.\ non-selective steering ($P_1$ $+0.383^*$ on 360M, $+0.685$ on 1.7B). Right: mid-layer $w_k$ residual projection for \textbf{{both}} tax.\ and spl.\ ($^{{\dagger}}$BCa $<0$; $w_k$-MLP zero impairment, $+0.009$--$+0.019$). Stars: $^{{*}}p<.05$, $^{{**}}p<.01$, $^{{***}}p<.001$ (Tables~\ref{{tab:app_l7_full}}--\ref{{tab:app_t1t2}}).}}
 \label{{tab:rq2_rq3_causal}}
 \scriptsize
 \setlength{{\tabcolsep}}{{3.4pt}}
@@ -974,14 +972,14 @@ def build_tab3_rq2_rq3_causal(mt: dict[str, Any], p1: dict[str, Any], p2: dict[s
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{@{{}}lcccccc@{{}}}}
 \toprule
-\textbf{{Model}} & \textbf{{7A Mean Abl.}} & \textbf{{7A Resample (KL)}} & \textbf{{7B Patch ($\mathtt{{FC}}\!\to\!\mathtt{{MK}}$)}} & \textbf{{7B Steer ($\alpha=1$)}} & \textbf{{7C Weight Swap}} & \textbf{{$w_k$ Resid.\ (Tax.\ / Spl.)}} \\
+\textbf{{Model}} & \textbf{{7A Mean (\texttt{{FC}})}} & \textbf{{7A Resample (KL)}} & \textbf{{7B Patch ($\mathtt{{FC}}\!\to\!\mathtt{{MK}}$)}} & \textbf{{7B Steer ($\alpha=1$)}} & \textbf{{7C Weight Swap}} & \textbf{{$w_k$ Resid.\ (Tax.\ / Spl.)}} \\
 \midrule
-Pythia-160M & {sig_cell(m7a_160)} (\texttt{{1s}}) & {sig_cell(r7a_160)} ({kl_160:.3f}) & {sig_cell(p7b_160['patch_q1'])} (neg.\ gap) & {sig_cell(p7b_160['steer_q1'])} & $w_1$ MLP$-$Up: $+0.082^{{*}}$ & {wk_pair('pythia_160m')} \\
+Pythia-160M & {sig_cell(m7a_160)} (\texttt{{1s}}) & {sig_cell(r7a_160)} ({kl_160:.3f}) & {sig_cell(p7b_160['patch_q1'])} (neg.\ gap) & {sig_cell(p7b_160['steer_q1'])} & Tax.\ $w_1$ MLP$-$Up: $+0.082^{{*}}$ & {wk_pair('pythia_160m')} \\
 Pythia-410M & {sig_cell(m7a_410)} (\texttt{{2s}}) & \textit{{zero: {sig_cell(z7a_410)}}} & \textit{{(7A/7C ladder)}} & \textit{{(7A/7C ladder)}} & $e$ MLP-only: $+0.007$ & \textit{{(core 3 models)}} \\
 Pythia-1.4B & {sig_cell(m7a_14b)} (\texttt{{2s}}) & \textit{{zero: {sig_cell(z7a_14b)}}} & \textit{{(7A/7C ladder)}} & \textit{{(7A/7C ladder)}} & $e$ MLP-only: $+0.063$ & \textit{{(core 3 models)}} \\
 \midrule
-SmolLM2-360M & {sig_cell(m7a_360)} (\texttt{{1s}}) & {sig_cell(r7a_360)} ({kl_360:.3f}) & $+0.037$ ($29.0\%$, \texttt{{n.s.}}) & $+0.099$ (\texttt{{n.s.}}) & $w_1$ MLP$-$Up: $+0.283^{{*}}$ & {wk_pair('smollm2_360m')} \\
-SmolLM2-1.7B & {sig_cell(m7a_17b_2s)} (\texttt{{2s}}) & {sig_cell(r7a_17b_1s)} (\texttt{{1s}}, {kl_17b:.3f}) & $+{p7b_17b_patch['net_patch_q1']['mean']:.3f}$ ($17.7\%$, \texttt{{n.s.}}) & {sig_cell(p7b_17b_steer['net_steer_q1'])} (\texttt{{2s}}) & $e$ MLP-only: $+0.012$ & {wk_pair('smollm2_1_7b')} \\
+SmolLM2-360M & {sig_cell(m7a_360)} (\texttt{{1s}}) & {sig_cell(r7a_360)} ({kl_360:.3f}) & $+0.037$ ($29.0\%$, \texttt{{n.s.}}) & $+0.099$ (\texttt{{n.s.}}) & Tax.\ $w_1$ MLP$-$Up: $+0.283^{{*}}$ & {wk_pair('smollm2_360m')} \\
+SmolLM2-1.7B & {sig_cell(m7a_17b_2s)} (\texttt{{2s}}) & {sig_cell(r7a_17b_1s)} (\texttt{{1s}}, {kl_17b:.3f}) & $+{p7b_17b_patch['net_patch_q1']['mean']:.3f}$ ($17.7\%$, \texttt{{n.s.}}) & {sig_cell(p7b_17b_steer['net_steer_q1'])} (\texttt{{2s}}, bleed) & $e$ MLP-only: $+0.012$ & {wk_pair('smollm2_1_7b')} \\
 \bottomrule
 \end{{tabular}}%
 }}
@@ -1004,7 +1002,7 @@ def build_appendix_tables(
     # --- Table A1: Model Architecture, Revisions, Replay, Hyperparameters & Run Ledger ---
     tabA1 = r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Complete Model Specifications, Checkpoints, and Continued-Pretraining Hyperparameters.} All continued-pretraining runs use full-parameter \texttt{bfloat16} optimization (\texttt{AdamW}, $\beta_1=0.9, \beta_2=0.95$, $\epsilon=10^{-8}$, weight decay $0.1$, gradient clipping $1.0$, cosine LR decay to $0.1\times$ peak LR) at an exact effective batch size of 16,384 tokens/step ($\text{seq\_len}=512$, effective batch $32$).}
+\caption{\textbf{Complete Model Specifications, Checkpoints, and Continued-Pretraining Hyperparameters.} All continued-pretraining runs use full-parameter \texttt{bfloat16} optimization (\texttt{AdamW}, $\beta_1=0.9, \beta_2=0.95$, $\epsilon=10^{-8}$, weight decay $0.1$, gradient clipping $1.0$, cosine LR decay to $0.1\times$ peak LR) at an exact effective batch size of 16,384 tokens/step ($\text{seq\_len}=512$, effective batch $32$: micro-batch $16\times 2$ on 160M/135M; micro-batch $8\times 4$ on 410M/1.4B/360M/1.7B).}
 \label{tab:app_models}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -1238,14 +1236,14 @@ SmolLM2 Out-of-Sample & 18 (8/6/4) & 0 (vs.\ Primary too) & 0 / 0 (non-spelling)
 """
     (TAB_DIR / "tabA5_replication_coocc_baselines.tex").write_text(tabA5a.strip() + "\n\n" + tabA5b.strip() + "\n", encoding="utf-8")
 
-    # --- Table A8: Exhaustive Level 7A (Zero, Mean, Joint Resample + KL) — Explicitly Reconciling 1s vs 2s! ---
+    # --- Table A8: Exhaustive Level 7A (Zero, Mean, Joint Resample + KL) + FC-MK ΔLift ---
     r1 = p1["job1_resample_kl"]
     l7_17 = p2["wave2_smollm2_1_7b_level7_2seed"]
     rows_a6 = []
     for mkey, mlbl in [
-        ("pythia_160m", "Pythia-160M (1s: s42)"),
-        ("smollm2_360m", "SmolLM2-360M (1s: s42)"),
-        ("smollm2_1_7b", "SmolLM2-1.7B (1s: s42)"),
+        ("pythia_160m", "Pythia-160M (\\texttt{FC}, 1s: s42)"),
+        ("smollm2_360m", "SmolLM2-360M (\\texttt{FC}, 1s: s42)"),
+        ("smollm2_1_7b", "SmolLM2-1.7B (\\texttt{FC}, 1s: s42)"),
     ]:
         for fam in ("active", "taxonomic", "spelling", "context"):
             z = r1[mkey][fam]["zero"]
@@ -1257,26 +1255,37 @@ SmolLM2 Out-of-Sample & 18 (8/6/4) & 0 (vs.\ Primary too) & 0 / 0 (non-spelling)
             )
     rows_a6.append(r"\midrule")
     for mkey, mlbl, src in [
-        ("smollm2_1_7b_2s", "SmolLM2-1.7B (2s: s137, s2025)", l7_17["module_7a"]["q1_pure_attr"]),
-        ("pythia_410m", "Pythia-410M (2s: s42, s137)", w3["level7_pythia_410m_2seed"]["module_7a"]["q1_pure_attr"]),
-        ("pythia_1_4b", "Pythia-1.4B (2s: s42, s137)", w3["level7_pythia_1_4b_2seed"]["module_7a"]["q1_pure_attr"]),
+        ("smollm2_1_7b_2s", "SmolLM2-1.7B (\\texttt{FC}, 2s: s137, s2025)", l7_17["module_7a"]["q1_pure_attr"]),
+        ("pythia_410m", "Pythia-410M (\\texttt{FC}, 2s: s42, s137)", w3["level7_pythia_410m_2seed"]["module_7a"]["q1_pure_attr"]),
+        ("pythia_1_4b", "Pythia-1.4B (\\texttt{FC}, 2s: s42, s137)", w3["level7_pythia_1_4b_2seed"]["module_7a"]["q1_pure_attr"]),
     ]:
         for fam in ("active", "taxonomic", "spelling", "context"):
             rows_a6.append(
                 f"{mlbl} & {fam} & {fmt_stat_tex(src[fam]['k10']['zero_net_q1'],3,True)} & "
                 f"{fmt_stat_tex(src[fam]['k10']['mean_net_q1'],3,True)} & -- & -- \\\\"
             )
+    rows_a6.append(r"\midrule")
+    for mlbl, sec_key, q1_key in [
+        ("Pythia-160M ($\\mathtt{FC}\\!-\\!\\mathtt{MK}$ $\\Delta$Lift, 2s)", "stage4a_pythia160m_v3_1", "7A_q1_pure_attr_k10_FC_minus_MK_Root_minus_Ctrl"),
+        ("SmolLM2-360M ($\\mathtt{FC}\\!-\\!\\mathtt{MK}$ $\\Delta$Lift, 2s)", "track2_level7_smollm2_360m_v4_1", "7A_q1_pure_attr_k10_Root_minus_Ctrl"),
+        ("SmolLM2-1.7B ($\\mathtt{FC}\\!-\\!\\mathtt{MK}$ $\\Delta$Lift, 1s: s42)", "stage4c_smollm2_1_7b", "7A_q1_pure_attr_k10_FC_minus_MK_Root_minus_Ctrl"),
+    ]:
+        f = mt["sections"][sec_key][q1_key]["all"]
+        rows_a6.append(
+            f"{mlbl} & all (18) & {fmt_stat_tex(f['q1_zero_net'],3,True)} & "
+            f"{fmt_stat_tex(f['q1_mean_net'],3,True)} & -- & -- \\\\"
+        )
     tabA6 = r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Exhaustive Level 7A Post-Training Functional Necessity ($k=10$, \texttt{q1\_pure\_attr}, Root$-$Ctrl Net $\Delta Q_1$) and General-Text KL Divergence.} Seed sets are labeled explicitly so the single-seed matched-resample rows (\texttt{s42}: SmolLM2-1.7B mean $-1.442$, resample $-1.573$) and the two-seed replication rows (\texttt{s137, s2025}: SmolLM2-1.7B mean $-1.370$) reconcile directly with Table~\ref{tab:rq2_rq3_causal}. Active-chain general-text KL under joint resampling sits between $0.015$ and $0.082$ nats. Note that \texttt{context} chains also exhibit substantial $Q_1$-attribution ablation drops because the attribution screener identifies units active on the prompt's surface completion regardless of bridge provenance.}
+\caption{\textbf{Exhaustive Level 7A Post-Training Functional Necessity ($k=10$, \texttt{q1\_pure\_attr}, Root$-$Ctrl Net $\Delta Q_1$) and General-Text KL Divergence.} Explicitly distinguishes \texttt{FC}-only ablation from differential $\mathtt{FC}-\mathtt{MK}$ $\Delta$Lift (bottom block: 360M $p_H=9.2\!\times\!10^{-5}$; 1.7B \texttt{s42} $p=0.0023$; 160M $p=0.074$). Single-seed matched-resample rows (\texttt{s42}, evaluated in \texttt{bfloat16}; Pythia-160M on a freshly trained \texttt{s42} checkpoint giving $-0.293$ vs.\ $-0.440$ across all 18 chains in our \texttt{float32} 2-seed sweep, $p_H=4\!\times\!10^{-5}$) reconcile directly with Table~\ref{tab:rq2_rq3_causal}. Active-chain general-text KL sits between $0.015$ and $0.082$ nats. Negative-control \texttt{context} chains drop comparably across all five models because attribution selects whichever units sustain a prompt's current $Q_1$ margin regardless of bridge origin.}
 \label{tab:app_l7_full}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.05}
+\renewcommand{\arraystretch}{1.04}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccc@{}}
 \toprule
-\textbf{Model (Seeds)} & \textbf{Family} & \textbf{Zero-Abl Net $\Delta Q_1$} & \textbf{Mean-Abl Net $\Delta Q_1$} & \textbf{Joint-Resample Net $\Delta Q_1$} & \textbf{Resample KL (Root / Ctrl)} \\
+\textbf{Model (Estimand \& Seeds)} & \textbf{Family} & \textbf{Zero-Abl Net $\Delta Q_1$} & \textbf{Mean-Abl Net $\Delta Q_1$} & \textbf{Joint-Resample Net $\Delta Q_1$} & \textbf{Resample KL (Root / Ctrl)} \\
 \midrule
 """ + "\n".join(rows_a6) + r"""
 \bottomrule
@@ -1329,7 +1338,7 @@ SmolLM2 Out-of-Sample & 18 (8/6/4) & 0 (vs.\ Primary too) & 0 / 0 (non-spelling)
             )
     rows_a10_bot = []
     for mkey, mlbl in [("pythia_160m", "Pythia-160M (1s: s42)"), ("smollm2_360m", "SmolLM2-360M (1s: s42)"), ("smollm2_1_7b", "SmolLM2-1.7B (1s: s42)")]:
-        for fam in ("taxonomic", "spelling", "active"):
+        for fam in ("taxonomic", "spelling", "active", "context"):
             d = wk_i[mkey][fam]
             rows_a10_bot.append(
                 f"{mlbl} & {fam} & {fmt_stat_tex(d['k10_mean_net_dq1'],3,True)} & "
@@ -1337,7 +1346,7 @@ SmolLM2 Out-of-Sample & 18 (8/6/4) & 0 (vs.\ Primary too) & 0 / 0 (non-spelling)
             )
     tabA10 = r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Bridge-$w_k$ Fixed-Anchor Mediation Probes Across All Three Core Models and Link Families.} Top panel: training-time \texttt{gate\_wk\_embed} (freezing $w_k$'s embedding rows leaves $Q_1$ and endpoint $\Delta$AUROC intact). Bottom panel: inference-time ablation of top-10 $w_k$-selective MLP neurons (uniformly null on endpoint prompts) versus projecting out $w_k$'s normalized mid-layer residual vector (showing relation-specific drops on SmolLM2-360M taxonomic and SmolLM2-1.7B spelling, and null/positive values on 1.7B taxonomic and 160M spelling).}
+\caption{\textbf{Bridge-$w_k$ Mediation Probes Across All Three Core Models and All Link Families.} Top panel: training-time \texttt{gate\_wk\_embed} (freezing $w_k$'s embedding rows leaves $Q_1$ and endpoint $\Delta$AUROC intact). Bottom panel: inference-time ablation of top-10 $w_k$-selective MLP neurons shows zero impairment across all models and families (active $+0.009$--$+0.019$, $p\ge 0.15$; tiny $+0.033^*$, $p=0.031$ positive bump on 160M spelling), whereas projecting out $w_k$'s normalized mid-layer residual vector shows tentative, relation-specific sensitivity (null on active across all 3 models, $p\ge 0.17$; significant in 1 of 9 active/family cells: 1.7B spelling $-0.593^*$, $p=0.031$, with $\Delta P_1=-0.359$; also drops 360M context $-0.555$, $\Delta P_1=-0.962$).}
 \label{tab:app_wk_med}
 \scriptsize
 \setlength{\tabcolsep}{3.8pt}

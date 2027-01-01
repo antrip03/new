@@ -1,6 +1,6 @@
 # Final Complete Experimental Dossier — Recursive Generalization in LLM MLP Neurons
 
-> **Auto-Generated:** `2027-01-01 18:03:54 UTC` by `scripts/build_final_dossier.py` directly from verified persisted JSON artifacts (`artifacts/paper_stats/master_tables.json`, `results/icml_rev_v1/phase1_summary.json`, `results/icml_rev_v1/phase2_summary.json`, `paper/icml2027_final/derived_paper_stats.json`, `artifacts/exp1_polypythias/exp1_polypythias_results.json`, `results/icml_rev_v1/smollm2_t1_vocab_audit.json`, `results/icml_rev_v1/phase2/spawned_jobs.json`, and all `chains_pilot.json` catalogs). **Zero hand-transcribed numbers.** Significance stars denote exact two-sided Wilcoxon `p`: `* p < 0.05`, `** p < 0.01`, `*** p < 0.001`. Confidence intervals are 10,000-resample BCa 95% CIs unless noted.
+> **Auto-Generated:** `2027-01-01 19:03:53 UTC` by `scripts/build_final_dossier.py` directly from verified persisted JSON artifacts (`artifacts/paper_stats/master_tables.json`, `results/icml_rev_v1/phase1_summary.json`, `results/icml_rev_v1/phase2_summary.json`, `paper/icml2027_final/derived_paper_stats.json`, `artifacts/exp1_polypythias/exp1_polypythias_results.json`, `results/icml_rev_v1/smollm2_t1_vocab_audit.json`, `results/icml_rev_v1/phase2/spawned_jobs.json`, and all `chains_pilot.json` catalogs). **Zero hand-transcribed numbers.** Significance stars denote exact two-sided Wilcoxon `p`: `* p < 0.05`, `** p < 0.01`, `*** p < 0.001`. Confidence intervals are 10,000-resample BCa 95% CIs unless noted.
 
 ## Table of Contents
 1. [Executive Overview, Guardrails & Compute Accounting](#1-executive-overview-guardrails--compute-accounting)
@@ -65,11 +65,11 @@
 | `Pythia-160M` | `EleutherAI/pythia-160m@step64000` | GPT-NeoX GELU | 160M | 12L / 3072 MLP | `step64000` | The Pile (95% replay / 5% chain) | `lr=6e-5`, warmup 100, 2000 steps, 32.77M tok | `42, 137, 2025` |
 | `Pythia-410M` | `EleutherAI/pythia-410m@step64000` | GPT-NeoX GELU | 410M | 24L / 4096 MLP | `step64000` | The Pile (95% replay / 5% chain) | `lr=4e-5`, warmup 100, 2000 steps, 32.77M tok | `42, 137` |
 | `Pythia-1.4B` | `EleutherAI/pythia-1.4b@step64000` | GPT-NeoX GELU | 1.4B | 24L / 8192 MLP | `step64000` | The Pile (95% replay / 5% chain) | `lr=2e-5`, warmup 100, 2000 steps, 32.77M tok | `42, 137` |
-| `SmolLM2-135M` | `HuggingFaceTB/SmolLM2-135M-intermediate-checkpoints@step-600000` | Llama SwiGLU | 135M | 30L / 1536 MLP | `step-600000` | FineWeb-Edu (94% replay / 6% chain) | `lr=6e-5`, warmup 125, 2500 steps, 40.96M tok | `42` |
+| `SmolLM2-135M` | `HuggingFaceTB/SmolLM2-135M-intermediate-checkpoints@step-960000` | Llama SwiGLU | 135M | 30L / 1536 MLP | `step-960000` | FineWeb-Edu (94% replay / 6% chain) | `lr=6e-5`, warmup 125, 2500 steps, 40.96M tok | `42` |
 | `SmolLM2-360M` | `HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints@step-1280000` | Llama SwiGLU | 360M | 32L / 2560 MLP | `step-1280000` | FineWeb-Edu (94% replay / 6% chain) | `lr=4e-5`, warmup 125, 2500 steps, 40.96M tok | `42, 137, 2025` |
 | `SmolLM2-1.7B` | `HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints@step-2500000` | Llama SwiGLU | 1.7B | 24L / 8192 MLP | `step-2500000` | FineWeb-Edu (94% replay / 6% chain) | `lr=2e-5`, warmup 100, 2000 steps, 32.77M tok | `42, 137, 2025` |
 
-> **Chain Cohort Composition:** Every synthetic 18-chain cohort consists of **14 active chains** (**8 taxonomic** + **6 spelling**) plus **4 negative-control context chains** (`18` total per cohort; **36 total** when pooling Batch 1 + Batch 2: **28 active** = **16 taxonomic** + **12 spelling**, plus **8 context**). All runs use AdamW (`beta1=0.9, beta2=0.95, wd=0.1, grad_clip=1.0`), sequence length `1024`, global batch size `16` (`16,384` tokens/step), simultaneous 4:2:1 hop exposure decay, and matched token budgets (±1%).
+> **Chain Cohort Composition & Batch Geometry:** Every synthetic 18-chain cohort consists of **14 active chains** (**8 taxonomic** + **6 spelling**) plus **4 negative-control context chains** (`18` total per cohort; **36 total** when pooling Batch 1 + Batch 2: **28 active** = **16 taxonomic** + **12 spelling**, plus **8 context**). All runs use AdamW (`beta1=0.9, beta2=0.95, wd=0.1, grad_clip=1.0`), sequence length **`seq_len = 512`**, and effective global batch size **`32`** (`16,384` tokens/step; `micro_batch_size = 16, grad_accum_steps = 2` on `Pythia-160M` & `SmolLM2-135M`; `micro_batch_size = 8, grad_accum_steps = 4` on `Pythia-410M`, `Pythia-1.4B`, `SmolLM2-360M`, & `SmolLM2-1.7B`), simultaneous 4:2:1 hop exposure decay, and matched **BPE token budgets** (`±1%`; raw whitespace word-count spread `1.81%–2.59%`).
 
 ## 3. Corpora, Lexical Hygiene Audits, Vocabulary Audit & Complete Chain Catalogs
 
@@ -81,7 +81,7 @@
 | SmolLM2 Out-of-Sample (`V4.1 Batch 2`, 18 chains) | 0 cross-batch collisions | 0 / 0 (non-spelling) | Strict zero-overlap construction | — (token spread `<= 0.01%`) | — | — |
 
 ### 3.2 SmolLM2 Tokenizer `T1` Vocabulary Audit
-- Audited `SmolLM2-360M` vocabulary (49,152 tokens): `1001` Zipf-0 Latin single-token slots, `62` non-top-50k-English-prefix slots (all technical/morphological stems like `subgen`, `decolon`, `orthodont`, `rhiz`, `flavon`), and **0** strictly non-cognate, English-prefix-free Latin `T1` slots. Therefore `SmolLM2` uses clean 2-token `T2` Latin nonces across all 36 chains, and the direct `T1` vs. `T2` tokenization contrast is isolated cleanly inside `Pythia-160M` (Section 12.2).
+- Audited `SmolLM2-360M` vocabulary (49,152 tokens): `1001` Zipf-0 Latin single-token slots, `62` non-top-50k-English-prefix slots (all technical/morphological stems like `subgen`, `decolon`, `orthodont`, `rhiz`, `flavon`), and **0** strictly non-cognate, English-prefix-free Latin `T1` slots. Therefore `SmolLM2` uses clean 2-token `T2` Latin nonces across all 36 chains, and the direct `T1` vs. `T2` tokenization contrast is isolated cleanly inside `Pythia-160M` (Section 12.4).
 
 ### 3.3 Complete Chain Catalogs
 
@@ -374,7 +374,9 @@ All entries report `Root - Ctrl` net endpoint `ΔQ1` (`Δlog p`) for top-`k` `Q1
 | SmolLM2-1.7B (1s: s42) | spelling (n=6) | `-1.723*` [-2.413, -1.161] (p=0.0312) | `-1.162*` [-1.447, -0.823] (p=0.0312) | `-1.240*` [-1.560, -0.878] (p=0.0312) | `0.0582` / `0.0222` | `-0.038` [-0.102, +0.060] (p=0.3125) |
 | SmolLM2-1.7B (1s: s42) | context (n=4) | `-1.632` [-2.026, -1.125] (p=0.1250) | `-1.479` [-1.650, -1.339] (p=0.1250) | `-1.525` [-1.597, -1.319] (p=0.1250) | `0.0471` / `0.0094` | `-0.094` [-0.305, -0.017] (p=0.2500) |
 
-### 10.2 Multi-Seed Level 7A Sweep Across Scaling Ladders (`k=5, 10, 20`, `Q1`-Attributed vs. `P1`-Pretrain Null)
+> **Forensic Reconciliation (`Pythia-160M` `s42` `-0.440` in `MASTER_EXPERIMENTAL_DOSSIER.md` §9 vs. `-0.293` in §10.1 above):** Code and JSON log inspection (`src/rg/train_modal.py`, `artifacts/level7_full_sweep/level7_pythia_160m_v3_1.json`, `results/icml_rev_v1/evals/pythia_160m_s42_both.json`) pins down three exact differences: (1) **Different trained checkpoint on `Pythia-160M`:** Track 2 `level7_full_sweep` evaluated the Stage 3B checkpoint `l8_pythia-160m_separate_full_chain_mix5pct_E1_s42_steps2000` (matching `l8_..._eval_summary.json` to 4 decimals: `+2.3401` vs. `+2.3403` on `violin`), whereas Phase 1 `resample_kl` evaluated a freshly retrained `s42` checkpoint (`rev1_pythia-160m_separate_full_chain_mix5pct_E1_s42_steps2000`, `violin` `base_q1_ep = +2.6237`, `max|Δbase_q1| = 0.910`); (2) **Evaluation precision (`float32` vs. `bfloat16`):** `level7_full_sweep._load_clean` loads checkpoints in `torch.float32`, whereas `run_icml_rev_eval` loads in `torch.bfloat16` (explaining the smaller `0.03–0.06` mean-ablation shift even on identical `SmolLM2-360M` and `SmolLM2-1.7B` `v6` checkpoints: `1.7B` `s42` active mean `-1.388` in `fp32` vs. `-1.442` in `bf16`; `360M` `s42` active mean `-1.244` in `fp32` vs. `-1.303` in `bf16`); and (3) **Cohort/seed slice:** `MASTER_EXPERIMENTAL_DOSSIER.md` §9 reported `all (n=18)` averaged over `2` seeds (`s42` active `-0.747 / -0.403`, `s137` active `-0.774 / -0.433`; `all` 2-seed `-0.751 / -0.440`), versus Phase 1 `s42` `active (n=14)` (`-0.644 / -0.293`). Both evaluations confirm large, statistically significant `Q1`-attributed drops with zero `P1`-pretrain effect.
+
+### 10.2 Multi-Seed Level 7A Sweep Across Scaling Ladders (`k=5, 10, 20`, `Q1`-Attributed vs. `P1`-Pretrain Null, `FC`-Only)
 | Model (Seeds) | k | Family | Q1-attr Zero Net ΔQ1 | Q1-attr Mean Net ΔQ1 | P1-pretrain Mean Net ΔQ1 (Null) |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | Pythia-410M (2s: s42, s137) | k5 | active | `-0.304***` [-0.489, -0.177] (p=0.0009) | `-0.141**` [-0.209, -0.053] (p=0.0052) | `-0.001` [-0.010, +0.006] (p=0.9515) |
@@ -414,25 +416,43 @@ All entries report `Root - Ctrl` net endpoint `ΔQ1` (`Δlog p`) for top-`k` `Q1
 | SmolLM2-1.7B (2s: s137, s2025) | k20 | spelling | `-2.150*` [-3.002, -1.381] (p=0.0312) | `-1.588*` [-2.150, -1.070] (p=0.0312) | `-0.001` [-0.061, +0.035] (p=0.8438) |
 | SmolLM2-1.7B (2s: s137, s2025) | k20 | context | `-2.182` [-2.854, -1.715] (p=0.1250) | `-2.232` [-2.386, -2.126] (p=0.1250) | `-0.007` [-0.099, +0.048] (p=1.0000) |
 
-### 10.3 Stage 3A / Track 2 Level 7A Holm-Corrected Reference Anchors (`k=10`, 2-Seed `s42, s137`)
-| Model (Seeds) | Neuron Set | Family | Zero Net ΔQ1 | Mean Net ΔQ1 | Holm p_H (Mean) |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| Pythia-160M (2s: s42, s137) | Q1-pure-attr | all (n=18) | `-0.751***` [-0.971, -0.584] (p=8.00e-06) | `-0.440***` [-0.546, -0.332] (p=8.00e-06) | `4.00e-05` |
-| Pythia-160M (2s: s42, s137) | Q1-pure-attr | taxonomic (n=8) | `-0.689**` [-1.111, -0.428] (p=0.0078) | `-0.359**` [-0.526, -0.204] (p=0.0078) | `0.0234` |
-| Pythia-160M (2s: s42, s137) | Q1-pure-attr | spelling (n=6) | `-0.856*` [-1.201, -0.537] (p=0.0312) | `-0.496*` [-0.715, -0.353] (p=0.0312) | — |
-| Pythia-160M (2s: s42, s137) | Q1-pure-attr | context (n=4) | `-0.719` [-0.852, -0.580] (p=0.1250) | `-0.517` [-0.667, -0.277] (p=0.1250) | — |
-| Pythia-160M (2s: s42, s137) | P1-pretrain (null) | all (n=18) | `+0.004` [-0.019, +0.023] (p=0.5226) | `-0.000` [-0.046, +0.035] (p=0.8650) | — |
-| Pythia-160M (2s: s42, s137) | P1-pretrain (null) | taxonomic (n=8) | `+0.013` [-0.011, +0.034] (p=0.3125) | `+0.023` [-0.007, +0.076] (p=0.3828) | — |
-| Pythia-160M (2s: s42, s137) | P1-pretrain (null) | spelling (n=6) | `+0.023` [-0.017, +0.053] (p=0.3125) | `+0.006` [-0.133, +0.078] (p=0.6875) | — |
-| Pythia-160M (2s: s42, s137) | P1-pretrain (null) | context (n=4) | `-0.042` [-0.088, -0.017] (p=0.1250) | `-0.056` [-0.110, -0.024] (p=0.1250) | — |
-| SmolLM2-360M (2s: s42, s137) | Q1-pure-attr | all (n=18) | `-0.211***` [-0.328, -0.121] (p=0.0008) | `-0.250***` [-0.367, -0.165] (p=2.30e-05) | `9.20e-05` |
-| SmolLM2-360M (2s: s42, s137) | Q1-pure-attr | taxonomic (n=8) | `-0.360**` [-0.531, -0.232] (p=0.0078) | `-0.388**` [-0.569, -0.269] (p=0.0078) | `0.0197` |
-| SmolLM2-360M (2s: s42, s137) | Q1-pure-attr | spelling (n=6) | `-0.034` [-0.113, +0.079] (p=0.6875) | `-0.066` [-0.113, -0.008] (p=0.0625) | — |
-| SmolLM2-360M (2s: s42, s137) | Q1-pure-attr | context (n=4) | `-0.177` [-0.321, -0.092] (p=0.1250) | `-0.249` [-0.415, -0.097] (p=0.1250) | — |
-| SmolLM2-360M (2s: s42, s137) | P1-pretrain (null) | all (n=18) | `-0.007` [-0.027, +0.010] (p=0.5226) | `-0.012` [-0.031, +0.005] (p=0.2645) | — |
-| SmolLM2-360M (2s: s42, s137) | P1-pretrain (null) | taxonomic (n=8) | `-0.024` [-0.060, +0.002] (p=0.3125) | `-0.025` [-0.058, +0.005] (p=0.1953) | — |
-| SmolLM2-360M (2s: s42, s137) | P1-pretrain (null) | spelling (n=6) | `+0.004` [-0.008, +0.023] (p=1.0000) | `-0.009` [-0.031, +0.004] (p=0.5625) | — |
-| SmolLM2-360M (2s: s42, s137) | P1-pretrain (null) | context (n=4) | `+0.009` [-0.025, +0.059] (p=1.0000) | `+0.009` [-0.017, +0.048] (p=0.8750) | — |
+### 10.3 Stage 3A / Track 2 / Stage 4 Level 7A Holm-Corrected Reference Anchors (`k=10`: `FC`-Only vs. `FC - MK ΔLift`)
+Explicitly distinguishes **`FC`-only** ablation (`Root - Ctrl` drop inside `full_chain`) from **`FC - MK ΔLift`** differential ablation (how much more ablation drops `full_chain` than `masked`) so cross-model rows are strictly apples-to-apples.
+
+| Model (Seeds) | Estimand | Neuron Set | Family | Zero Net ΔQ1 | Mean Net ΔQ1 | Holm p_H (Mean) |
+| :--- | :---: | :--- | :--- | :--- | :--- | :---: |
+| Pythia-160M (2s: s42, s137) | `FC`-only | Q1-pure-attr | all (n=18) | `-0.7514***` [-0.9705, -0.5844] (p=8.00e-06) | `-0.4398***` [-0.5463, -0.3324] (p=8.00e-06) | `4.00e-05` |
+| Pythia-160M (2s: s42, s137) | `FC`-only | Q1-pure-attr | taxonomic (n=8) | `-0.6890**` [-1.1111, -0.4281] (p=0.0078) | `-0.3592**` [-0.5264, -0.2041] (p=0.0078) | `0.0234` |
+| Pythia-160M (2s: s42, s137) | `FC`-only | Q1-pure-attr | spelling (n=6) | `-0.8558*` [-1.2012, -0.5366] (p=0.0312) | `-0.4956*` [-0.7147, -0.3533] (p=0.0312) | — |
+| Pythia-160M (2s: s42, s137) | `FC`-only | Q1-pure-attr | context (n=4) | `-0.7194` [-0.8517, -0.5800] (p=0.1250) | `-0.5171` [-0.6670, -0.2773] (p=0.1250) | — |
+| Pythia-160M (2s: s42, s137) | `FC`-only | P1-pretrain (null) | all (n=18) | `+0.0040` [-0.0187, +0.0231] (p=0.5226) | `-0.0003` [-0.0461, +0.0355] (p=0.8650) | — |
+| Pythia-160M (2s: s42, s137) | `FC`-only | P1-pretrain (null) | taxonomic (n=8) | `+0.0131` [-0.0112, +0.0345] (p=0.3125) | `+0.0231` [-0.0067, +0.0764] (p=0.3828) | — |
+| Pythia-160M (2s: s42, s137) | `FC`-only | P1-pretrain (null) | spelling (n=6) | `+0.0225` [-0.0170, +0.0528] (p=0.3125) | `+0.0057` [-0.1325, +0.0780] (p=0.6875) | — |
+| Pythia-160M (2s: s42, s137) | `FC`-only | P1-pretrain (null) | context (n=4) | `-0.0417` [-0.0877, -0.0175] (p=0.1250) | `-0.0560` [-0.1096, -0.0242] (p=0.1250) | — |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | all (n=18) | `-0.0249` [-0.0728, +0.0175] (p=0.4171) | `-0.0450` [-0.0842, -0.0034] (p=0.0737) | `0.2211` |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | taxonomic (n=8) | `-0.0269` [-0.0784, +0.0276] (p=0.5469) | `-0.0626` [-0.1198, +0.0059] (p=0.1484) | `0.2969` |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | spelling (n=6) | `+0.0224` [-0.0303, +0.0871] (p=0.6875) | `-0.0301` [-0.1064, +0.0427] (p=0.3125) | — |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | context (n=4) | `-0.0920` [-0.2172, +0.0284] (p=0.6250) | `-0.0322` [-0.1071, +0.0362] (p=0.6250) | — |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | all (n=18) | `+0.0049` [-0.0054, +0.0166] (p=0.3927) | `+0.0031` [-0.0082, +0.0146] (p=0.6397) | — |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | taxonomic (n=8) | `+0.0110` [-0.0038, +0.0229] (p=0.1094) | `+0.0037` [-0.0182, +0.0187] (p=0.7422) | — |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | spelling (n=6) | `+0.0110` [-0.0069, +0.0360] (p=0.5625) | `+0.0129` [-0.0050, +0.0358] (p=0.5625) | — |
+| Pythia-160M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | context (n=4) | `-0.0164` [-0.0305, -0.0060] (p=0.2500) | `-0.0131` [-0.0178, -0.0103] (p=0.1250) | — |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | all (n=18) | `-0.2106***` [-0.3280, -0.1213] (p=0.0008) | `-0.2497***` [-0.3666, -0.1649] (p=2.30e-05) | `9.20e-05` |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | taxonomic (n=8) | `-0.3601**` [-0.5306, -0.2325] (p=0.0078) | `-0.3876**` [-0.5692, -0.2694] (p=0.0078) | `0.0197` |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | spelling (n=6) | `-0.0335` [-0.1126, +0.0792] (p=0.6875) | `-0.0663` [-0.1126, -0.0081] (p=0.0625) | — |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | Q1-pure-attr | context (n=4) | `-0.1773` [-0.3209, -0.0922] (p=0.1250) | `-0.2491` [-0.4154, -0.0967] (p=0.1250) | — |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | all (n=18) | `-0.0075` [-0.0272, +0.0098] (p=0.5226) | `-0.0122` [-0.0310, +0.0046] (p=0.2645) | — |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | taxonomic (n=8) | `-0.0244` [-0.0599, +0.0016] (p=0.3125) | `-0.0255` [-0.0582, +0.0048] (p=0.1953) | — |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | spelling (n=6) | `+0.0040` [-0.0085, +0.0233] (p=1.0000) | `-0.0089` [-0.0312, +0.0039] (p=0.5625) | — |
+| SmolLM2-360M (2s: s42, s137) | `FC - MK ΔLift` | P1-pretrain (null) | context (n=4) | `+0.0090` [-0.0252, +0.0594] (p=1.0000) | `+0.0093` [-0.0173, +0.0477] (p=0.8750) | — |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | Q1-pure-attr | all (n=18) | `-0.2379**` [-0.3451, -0.1196] (p=0.0016) | `-0.2445**` [-0.3507, -0.1174] (p=0.0023) | `0.0047` |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | Q1-pure-attr | taxonomic (n=8) | `-0.2643` [-0.4671, -0.0022] (p=0.1094) | `-0.2959` [-0.4797, -0.0068] (p=0.0547) | `0.0547` |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | Q1-pure-attr | spelling (n=6) | `-0.2171` [-0.3064, -0.0937] (p=0.0625) | `-0.1870*` [-0.2788, -0.0578] (p=0.0312) | — |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | Q1-pure-attr | context (n=4) | `-0.2165` [-0.3174, -0.1055] (p=0.1250) | `-0.2278` [-0.3713, -0.0150] (p=0.2500) | — |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | P1-pretrain (null) | all (n=18) | `-0.0026` [-0.0109, +0.0032] (p=0.7660) | `-0.0055` [-0.0179, +0.0051] (p=0.5798) | — |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | P1-pretrain (null) | taxonomic (n=8) | `-0.0033` [-0.0121, +0.0041] (p=0.5469) | `-0.0145` [-0.0310, +0.0066] (p=0.1484) | — |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | P1-pretrain (null) | spelling (n=6) | `+0.0038` [-0.0016, +0.0096] (p=0.4375) | `-0.0060` [-0.0343, +0.0058] (p=1.0000) | — |
+| SmolLM2-1.7B (1s: s42) | `FC - MK ΔLift` | P1-pretrain (null) | context (n=4) | `-0.0105` [-0.0355, +0.0051] (p=0.6250) | `+0.0133` [+0.0040, +0.0237] (p=0.1250) | — |
 
 ## 11. RQ2 Conditional Sufficiency (Level 7B Activation Patching & Directional Steering)
 
@@ -546,7 +566,7 @@ Transplanting top-`k` neurons from `full_chain` into `masked` (`FC -> MK`) via e
 
 ## 13. RQ3 Weight Localization (Level 7C Swaps) & Bridge-wk Fixed-Anchor Mediation Probes
 
-### 13.1 Level 7C Five-Way Cross-Checkpoint Weight Swaps (`mlp_only - upstream_only`, `k=5`, 2 Seeds)
+### 13.1 Level 7C Five-Way Cross-Checkpoint Weight Swaps (`mlp_only - upstream_only`, `k=5`)
 | Model | Family | Hop 1 (w1) MLP - Upstream | w1 Holm p_H | Bridge (wk) MLP - Upstream | Endpoint (e) MLP - Upstream |
 | :--- | :---: | :--- | :---: | :--- | :--- |
 | Pythia-160M (2s: s42, s137) | taxonomic | `+0.082*` [+0.033, +0.147] (p=0.0391) | `0.0469` | `-0.048` [-0.124, -0.011] (p=0.1094) | `-0.026` [-0.082, +0.026] (p=0.4688) |
@@ -557,6 +577,10 @@ Transplanting top-`k` neurons from `full_chain` into `masked` (`FC -> MK`) via e
 | SmolLM2-360M (2s: s42, s137) | spelling | `-0.057` [-0.144, +0.017] (p=0.3125) | — | `+0.012` [-0.109, +0.176] (p=1.0000) | `+0.011` [-0.066, +0.055] (p=0.5625) |
 | SmolLM2-360M (2s: s42, s137) | all | `+0.109` [+0.019, +0.231] (p=0.1454) | — | `-0.006` [-0.075, +0.053] (p=0.7337) | `+0.030` [-0.005, +0.059] (p=0.0730) |
 | SmolLM2-360M (2s: s42, s137) | context | `+0.011` [-0.043, +0.068] (p=0.8750) | — | `+0.020` [-0.028, +0.057] (p=0.3750) | `+0.052` [-0.040, +0.134] (p=0.6250) |
+| SmolLM2-1.7B (1s: s42) | taxonomic | `+0.273*` [+0.133, +0.371] (p=0.0156) | `0.0469` | `-0.064` [-0.271, +0.017] (p=0.6406) | `-0.033` [-0.102, +0.015] (p=0.3125) |
+| SmolLM2-1.7B (1s: s42) | spelling | `-0.052` [-0.211, +0.007] (p=0.8438) | — | `-0.024` [-0.145, +0.029] (p=1.0000) | `-0.003` [-0.013, +0.018] (p=0.4375) |
+| SmolLM2-1.7B (1s: s42) | all | `+0.108` [+0.021, +0.208] (p=0.0539) | — | `-0.041` [-0.141, +0.001] (p=0.4233) | `-0.008` [-0.045, +0.019] (p=0.5509) |
+| SmolLM2-1.7B (1s: s42) | context | `+0.018` [-0.054, +0.067] (p=0.8750) | — | `-0.024` [-0.041, -0.009] (p=0.1250) | `+0.037` [-0.006, +0.102] (p=0.6250) |
 
 ### 13.2 Scaling-Ladder Level 7C Endpoint Weight Swaps (`Pythia-410M`, `Pythia-1.4B`, `SmolLM2-1.7B`, 2 Seeds)
 | Model | Family | ΔAUROC (`mlp_only`) | ΔAUROC (`upstream_only`) | ΔAUROC (`full_trained`) | Interaction (`full - mlp - up`) |

@@ -234,7 +234,7 @@ def build_dossier() -> str:
         ["`Pythia-160M`", "`EleutherAI/pythia-160m@step64000`", "GPT-NeoX GELU", "160M", "12L / 3072 MLP", "`step64000`", "The Pile (95% replay / 5% chain)", "`lr=6e-5`, warmup 100, 2000 steps, 32.77M tok", "`42, 137, 2025`"],
         ["`Pythia-410M`", "`EleutherAI/pythia-410m@step64000`", "GPT-NeoX GELU", "410M", "24L / 4096 MLP", "`step64000`", "The Pile (95% replay / 5% chain)", "`lr=4e-5`, warmup 100, 2000 steps, 32.77M tok", "`42, 137`"],
         ["`Pythia-1.4B`", "`EleutherAI/pythia-1.4b@step64000`", "GPT-NeoX GELU", "1.4B", "24L / 8192 MLP", "`step64000`", "The Pile (95% replay / 5% chain)", "`lr=2e-5`, warmup 100, 2000 steps, 32.77M tok", "`42, 137`"],
-        ["`SmolLM2-135M`", "`HuggingFaceTB/SmolLM2-135M-intermediate-checkpoints@step-600000`", "Llama SwiGLU", "135M", "30L / 1536 MLP", "`step-600000`", "FineWeb-Edu (94% replay / 6% chain)", "`lr=6e-5`, warmup 125, 2500 steps, 40.96M tok", "`42`"],
+        ["`SmolLM2-135M`", "`HuggingFaceTB/SmolLM2-135M-intermediate-checkpoints@step-960000`", "Llama SwiGLU", "135M", "30L / 1536 MLP", "`step-960000`", "FineWeb-Edu (94% replay / 6% chain)", "`lr=6e-5`, warmup 125, 2500 steps, 40.96M tok", "`42`"],
         ["`SmolLM2-360M`", "`HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints@step-1280000`", "Llama SwiGLU", "360M", "32L / 2560 MLP", "`step-1280000`", "FineWeb-Edu (94% replay / 6% chain)", "`lr=4e-5`, warmup 125, 2500 steps, 40.96M tok", "`42, 137, 2025`"],
         ["`SmolLM2-1.7B`", "`HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints@step-2500000`", "Llama SwiGLU", "1.7B", "24L / 8192 MLP", "`step-2500000`", "FineWeb-Edu (94% replay / 6% chain)", "`lr=2e-5`, warmup 100, 2000 steps, 32.77M tok", "`42, 137, 2025`"],
     ]
@@ -245,8 +245,8 @@ def build_dossier() -> str:
     ))
     out.append("")
     out.append(
-        "> **Chain Cohort Composition:** Every synthetic 18-chain cohort consists of **14 active chains** (**8 taxonomic** + **6 spelling**) plus **4 negative-control context chains** (`18` total per cohort; **36 total** when pooling Batch 1 + Batch 2: **28 active** = **16 taxonomic** + **12 spelling**, plus **8 context**). "
-        "All runs use AdamW (`beta1=0.9, beta2=0.95, wd=0.1, grad_clip=1.0`), sequence length `1024`, global batch size `16` (`16,384` tokens/step), simultaneous 4:2:1 hop exposure decay, and matched token budgets (±1%)."
+        "> **Chain Cohort Composition & Batch Geometry:** Every synthetic 18-chain cohort consists of **14 active chains** (**8 taxonomic** + **6 spelling**) plus **4 negative-control context chains** (`18` total per cohort; **36 total** when pooling Batch 1 + Batch 2: **28 active** = **16 taxonomic** + **12 spelling**, plus **8 context**). "
+        "All runs use AdamW (`beta1=0.9, beta2=0.95, wd=0.1, grad_clip=1.0`), sequence length **`seq_len = 512`**, and effective global batch size **`32`** (`16,384` tokens/step; `micro_batch_size = 16, grad_accum_steps = 2` on `Pythia-160M` & `SmolLM2-135M`; `micro_batch_size = 8, grad_accum_steps = 4` on `Pythia-410M`, `Pythia-1.4B`, `SmolLM2-360M`, & `SmolLM2-1.7B`), simultaneous 4:2:1 hop exposure decay, and matched **BPE token budgets** (`±1%`; raw whitespace word-count spread `1.81%–2.59%`)."
     )
     out.append("")
 
@@ -297,7 +297,7 @@ def build_dossier() -> str:
         f"- Audited `{va['model']}` vocabulary (49,152 tokens): `{va['total_zipf0_latin_t1']}` Zipf-0 Latin single-token slots, "
         f"`{va['non_top50k_prefix_count']}` non-top-50k-English-prefix slots (all technical/morphological stems like `subgen`, `decolon`, `orthodont`, `rhiz`, `flavon`), "
         "and **0** strictly non-cognate, English-prefix-free Latin `T1` slots. Therefore `SmolLM2` uses clean 2-token `T2` Latin nonces across all 36 chains, "
-        "and the direct `T1` vs. `T2` tokenization contrast is isolated cleanly inside `Pythia-160M` (Section 12.2)."
+        "and the direct `T1` vs. `T2` tokenization contrast is isolated cleanly inside `Pythia-160M` (Section 12.4)."
     )
     out.append("")
 
@@ -641,8 +641,16 @@ def build_dossier() -> str:
         [":---", ":---", ":---", ":---", ":---", ":---:", ":---"],
     ))
     out.append("")
+    out.append(
+        "> **Forensic Reconciliation (`Pythia-160M` `s42` `-0.440` in `MASTER_EXPERIMENTAL_DOSSIER.md` §9 vs. `-0.293` in §10.1 above):** "
+        "Code and JSON log inspection (`src/rg/train_modal.py`, `artifacts/level7_full_sweep/level7_pythia_160m_v3_1.json`, `results/icml_rev_v1/evals/pythia_160m_s42_both.json`) pins down three exact differences: "
+        "(1) **Different trained checkpoint on `Pythia-160M`:** Track 2 `level7_full_sweep` evaluated the Stage 3B checkpoint `l8_pythia-160m_separate_full_chain_mix5pct_E1_s42_steps2000` (matching `l8_..._eval_summary.json` to 4 decimals: `+2.3401` vs. `+2.3403` on `violin`), whereas Phase 1 `resample_kl` evaluated a freshly retrained `s42` checkpoint (`rev1_pythia-160m_separate_full_chain_mix5pct_E1_s42_steps2000`, `violin` `base_q1_ep = +2.6237`, `max|Δbase_q1| = 0.910`); "
+        "(2) **Evaluation precision (`float32` vs. `bfloat16`):** `level7_full_sweep._load_clean` loads checkpoints in `torch.float32`, whereas `run_icml_rev_eval` loads in `torch.bfloat16` (explaining the smaller `0.03–0.06` mean-ablation shift even on identical `SmolLM2-360M` and `SmolLM2-1.7B` `v6` checkpoints: `1.7B` `s42` active mean `-1.388` in `fp32` vs. `-1.442` in `bf16`; `360M` `s42` active mean `-1.244` in `fp32` vs. `-1.303` in `bf16`); and "
+        "(3) **Cohort/seed slice:** `MASTER_EXPERIMENTAL_DOSSIER.md` §9 reported `all (n=18)` averaged over `2` seeds (`s42` active `-0.747 / -0.403`, `s137` active `-0.774 / -0.433`; `all` 2-seed `-0.751 / -0.440`), versus Phase 1 `s42` `active (n=14)` (`-0.644 / -0.293`). Both evaluations confirm large, statistically significant `Q1`-attributed drops with zero `P1`-pretrain effect."
+    )
+    out.append("")
 
-    out.append("### 10.2 Multi-Seed Level 7A Sweep Across Scaling Ladders (`k=5, 10, 20`, `Q1`-Attributed vs. `P1`-Pretrain Null)")
+    out.append("### 10.2 Multi-Seed Level 7A Sweep Across Scaling Ladders (`k=5, 10, 20`, `Q1`-Attributed vs. `P1`-Pretrain Null, `FC`-Only)")
     l7_models = [
         ("Pythia-410M (2s: s42, s137)", w3["level7_pythia_410m_2seed"]["module_7a"]),
         ("Pythia-1.4B (2s: s42, s137)", w3["level7_pythia_1_4b_2seed"]["module_7a"]),
@@ -669,30 +677,39 @@ def build_dossier() -> str:
     ))
     out.append("")
 
-    out.append("### 10.3 Stage 3A / Track 2 Level 7A Holm-Corrected Reference Anchors (`k=10`, 2-Seed `s42, s137`)")
+    out.append("### 10.3 Stage 3A / Track 2 / Stage 4 Level 7A Holm-Corrected Reference Anchors (`k=10`: `FC`-Only vs. `FC - MK ΔLift`)")
+    out.append(
+        "Explicitly distinguishes **`FC`-only** ablation (`Root - Ctrl` drop inside `full_chain`) from **`FC - MK ΔLift`** differential ablation "
+        "(how much more ablation drops `full_chain` than `masked`) so cross-model rows are strictly apples-to-apples."
+    )
+    out.append("")
     t2_rows = []
-    for mlbl, sec_key in [
-        ("Pythia-160M (2s: s42, s137)", "track2_level7_pythia_160m_v3_1"),
-        ("SmolLM2-360M (2s: s42, s137)", "track2_level7_smollm2_360m_v4_1"),
-    ]:
+    anchor_specs = [
+        ("Pythia-160M (2s: s42, s137)", "`FC`-only", "track2_level7_pythia_160m_v3_1", "7A_q1_pure_attr_k10_Root_minus_Ctrl", "7A_p1_pretrain_k10_Root_minus_Ctrl"),
+        ("Pythia-160M (2s: s42, s137)", "`FC - MK ΔLift`", "stage4a_pythia160m_v3_1", "7A_q1_pure_attr_k10_FC_minus_MK_Root_minus_Ctrl", "7A_p1_pretrain_k10_FC_minus_MK_Root_minus_Ctrl"),
+        ("SmolLM2-360M (2s: s42, s137)", "`FC - MK ΔLift`", "track2_level7_smollm2_360m_v4_1", "7A_q1_pure_attr_k10_Root_minus_Ctrl", "7A_p1_pretrain_k10_Root_minus_Ctrl"),
+        ("SmolLM2-1.7B (1s: s42)", "`FC - MK ΔLift`", "stage4c_smollm2_1_7b", "7A_q1_pure_attr_k10_FC_minus_MK_Root_minus_Ctrl", "7A_p1_pretrain_k10_FC_minus_MK_Root_minus_Ctrl"),
+    ]
+    for mlbl, est_lbl, sec_key, q1_key, p1_key in anchor_specs:
         sec = mt["sections"][sec_key]
-        for attr_lbl, attr_key in [("Q1-pure-attr", "7A_q1_pure_attr_k10_Root_minus_Ctrl"), ("P1-pretrain (null)", "7A_p1_pretrain_k10_Root_minus_Ctrl")]:
+        for attr_lbl, attr_key in [("Q1-pure-attr", q1_key), ("P1-pretrain (null)", p1_key)]:
             for fam in ("all", "taxonomic", "spelling", "context"):
                 f = sec[attr_key][fam]
                 ph_m = f["q1_mean_net"].get("holm_p_adj")
                 ph_str = f"`{fmt_p(ph_m)}`" if ph_m is not None else "—"
                 t2_rows.append([
                     mlbl,
+                    est_lbl,
                     attr_lbl,
                     f"{fam} (n={f['q1_mean_net']['n']})",
-                    fmt_stat_cell(f["q1_zero_net"]),
-                    fmt_stat_cell(f["q1_mean_net"]),
+                    fmt_stat_cell(f["q1_zero_net"], digits=4),
+                    fmt_stat_cell(f["q1_mean_net"], digits=4),
                     ph_str,
                 ])
     out.append(md_table(
-        ["Model (Seeds)", "Neuron Set", "Family", "Zero Net ΔQ1", "Mean Net ΔQ1", "Holm p_H (Mean)"],
+        ["Model (Seeds)", "Estimand", "Neuron Set", "Family", "Zero Net ΔQ1", "Mean Net ΔQ1", "Holm p_H (Mean)"],
         t2_rows,
-        [":---", ":---", ":---", ":---", ":---", ":---:"],
+        [":---", ":---:", ":---", ":---", ":---", ":---", ":---:"],
     ))
     out.append("")
 
@@ -868,11 +885,12 @@ def build_dossier() -> str:
     # =========================================================================
     out.append("## 13. RQ3 Weight Localization (Level 7C Swaps) & Bridge-wk Fixed-Anchor Mediation Probes")
     out.append("")
-    out.append("### 13.1 Level 7C Five-Way Cross-Checkpoint Weight Swaps (`mlp_only - upstream_only`, `k=5`, 2 Seeds)")
+    out.append("### 13.1 Level 7C Five-Way Cross-Checkpoint Weight Swaps (`mlp_only - upstream_only`, `k=5`)")
     sw_rows = []
     for mlbl, sec_key in [
         ("Pythia-160M (2s: s42, s137)", "track2_level7_pythia_160m_v3_1"),
         ("SmolLM2-360M (2s: s42, s137)", "track2_level7_smollm2_360m_v4_1"),
+        ("SmolLM2-1.7B (1s: s42)", "stage4c_smollm2_1_7b"),
     ]:
         sw = mt["sections"][sec_key]["7C_S1_Swaps_k5"]
         for fam in ("taxonomic", "spelling", "all", "context"):

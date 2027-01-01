@@ -149,6 +149,15 @@ def check_numeric_parity(all_tex: str) -> tuple[int, list[str]]:
         ("wk resid proj 1.7B spl Q1", f"{wk_i['smollm2_1_7b']['spelling']['resid_dir_net_dq1']['mean']:+.3f}"),
         ("L8 360M gate_attn_only Q1", f"{l8_360['gate_attn_only']['active']['delta_q1_ep']['mean']:+.3f}"),
         ("Pure-T1 160M embed ep dAUC", f"{t1t2['pure_t1']['taxonomic']['embed_minus_unblocked_ep_dAUC']['mean']:+.3f}"),
+        # Forensic reconciliation checks (FC - MK ΔLift, SwiGLU ep ΔAUROC means, Batch 2 taxonomic, config specs)
+        ("7A 360M FC-MK ΔLift mean", f"{mt['sections']['track2_level7_smollm2_360m_v4_1']['7A_q1_pure_attr_k10_Root_minus_Ctrl']['all']['q1_mean_net']['mean']:+.3f}"),
+        ("7A 1.7B s42 FC-MK ΔLift mean", f"{mt['sections']['stage4c_smollm2_1_7b']['7A_q1_pure_attr_k10_FC_minus_MK_Root_minus_Ctrl']['all']['q1_mean_net']['mean']:+.3f}"),
+        ("7A 160M FC-MK ΔLift mean", f"{mt['sections']['stage4a_pythia160m_v3_1']['7A_q1_pure_attr_k10_FC_minus_MK_Root_minus_Ctrl']['all']['q1_mean_net']['mean']:+.3f}"),
+        ("7C 1.7B s42 tax w1 MLP-Up", f"{mt['sections']['stage4c_smollm2_1_7b']['7C_S1_Swaps_k5']['taxonomic']['w1_mlp_minus_upstream']['mean']:+.3f}"),
+        ("SwiGLU Page L ep dAUC 135M", f"{w3['pages_l_smollm2_swiglu_135m_360m_1_7b_updated']['active']['endpoint_dAUC']['scale_means_named']['135M']:+.3f}"),
+        ("1.7B Batch 2 tax Q1", f"{w4['smollm2_1_7b']['batch2_2seed']['taxonomic']['q1_fc_minus_mk']['mean']:+.3f}"),
+        ("SmolLM2-135M verified revision", "step-960000"),
+        ("Verified seq_len=512", "seq\\_len}=512"),
     ]
 
     # Normalize Unicode minus or LaTeX minus spaces in tex search
@@ -161,6 +170,25 @@ def check_numeric_parity(all_tex: str) -> tuple[int, list[str]]:
     for val in ("-0.440", "+0.350", "-0.532", "-0.164", "+0.364", "-0.593"):
         if val not in tab3:
             failures.append(f"FAMILY-SWITCHING CHECK FAILED in tab3_rq2_rq3_causal.tex: missing {val!r}")
+    # Check calibrated claims (no oversold steering sufficiency, no stale step-600000, no fixed geometric anchor overclaim)
+    banned_overclaims = [
+        ("step-600000", "stale SmolLM2-135M revision (should be step-960000)"),
+        ("emergent conditional sufficiency", "oversold 1.7B steering conditional sufficiency"),
+        ("emerges significantly via directional steering", "oversold 1.7B steering conditional sufficiency"),
+        ("fixed geometric anchor", "overclaimed universal fixed geometric anchor"),
+        ("16/16 qualifying chains", "unqualified 1.7B coarse-cadence temporal precedence"),
+    ]
+    for phrase, reason in banned_overclaims:
+        if phrase.lower() in all_tex.lower():
+            failures.append(f"CALIBRATION CHECK FAILED [{reason}]: found {phrase!r} in manuscript")
+    # Also verify dossier config reconciliation parity
+    dossier_path = ROOT / "artifacts" / "FINAL_COMPLETE_EXPERIMENTS_DOSSIER.md"
+    if dossier_path.exists():
+        dtxt = dossier_path.read_text(encoding="utf-8")
+        if "step-600000" in dtxt:
+            failures.append("DOSSIER CONFIG MISMATCH: stale 'step-600000' found in FINAL_COMPLETE_EXPERIMENTS_DOSSIER.md")
+        if "seq_len = 512" not in dtxt:
+            failures.append("DOSSIER CONFIG MISMATCH: missing 'seq_len = 512' in FINAL_COMPLETE_EXPERIMENTS_DOSSIER.md")
     return len(checks), failures
 
 

@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Complete Model Specifications, Checkpoints, and Continued-Pretraining Hyperparameters.} All continued-pretraining runs use full-parameter \texttt{bfloat16} optimization (\texttt{AdamW}, $\beta_1=0.9, \beta_2=0.95$, $\epsilon=10^{-8}$, weight decay $0.1$, gradient clipping $1.0$, cosine LR decay to $0.1\times$ peak LR) at an exact effective batch size of 16,384 tokens/step ($\text{seq\_len}=512$, effective batch $32$).}
+\caption{\textbf{Complete Model Specifications, Checkpoints, and Continued-Pretraining Hyperparameters.} All continued-pretraining runs use full-parameter \texttt{bfloat16} optimization (\texttt{AdamW}, $\beta_1=0.9, \beta_2=0.95$, $\epsilon=10^{-8}$, weight decay $0.1$, gradient clipping $1.0$, cosine LR decay to $0.1\times$ peak LR) at an exact effective batch size of 16,384 tokens/step ($\text{seq\_len}=512$, effective batch $32$: micro-batch $16\times 2$ on 160M/135M; micro-batch $8\times 4$ on 410M/1.4B/360M/1.7B).}
 \label{tab:app_models}
 \scriptsize
 \setlength{\tabcolsep}{4pt}

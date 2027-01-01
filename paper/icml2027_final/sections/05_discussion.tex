@@ -8,17 +8,17 @@ To separate recursive generalization from capacity-driven superposition \citep{e
 \noindent\textit{\textbf{Definition (Recursive Generalization).} Given a directed chain $r \to w_1 \to \cdots \to w_k \to e$ trained in disjoint documents where $r$ and $e$ never co-occur, neuron set $S_r$ (anchored to $r$ prior to $e$) exhibits \emph{recursive generalization} iff: (1)~\textbf{Path-mediated recruitment:} $S_r$'s held-out selectivity for $e$ rises more under intact chains than under bridge-masked (\mk{}) or graph-scrambled (\texttt{shuffled\_assoc}) controls at matched $e$ frequency and diverts onto $e'$ under \cs{}; (2)~\textbf{Temporal precedence:} onset propagates sequentially ($t_{\text{onset}}(w_1)\le t_{\text{onset}}(w_k)$); and (3)~\textbf{Functional linkage:} a sparse post-training root-attributed subset exhibits post-training functional necessity (under on-manifold resampling) and non-trivial conditional sufficiency for transferring root-only facts to $e$.}
 
 This yields four falsifiable predictions:
-(1)~\emph{Cutting or diverting the bridge attenuates/redirects recruitment}---\textbf{confirmed} via bridge masking, monotonic 1.7B cuts, and \cs{} diversion ($p=0.0078$).
+(1)~\emph{Cutting or diverting the bridge attenuates/redirects recruitment}---\textbf{partially confirmed} via primary-cohort bridge masking, monotonic 1.7B cuts, and primary \cs{} diversion ($p=0.0078$), \emph{qualified} by out-of-sample \cs{} non-replication ($-0.024$).
 (2)~\emph{Ordered chains beat scrambled co-occurrence internally beneath a 1-hop ceiling}---\textbf{confirmed} on 1.7B taxonomic endpoint \dauroc{}, \emph{qualified} on raw \qone{} where scrambled associations also lift margins.
-(3)~\emph{Bridge mediation avoids $w_k$ embedding drift and $w_k$-MLP units}---\textbf{confirmed} uniformly, while mid-layer $w_k$ residual projection is \emph{qualified} as relation-specific (360M taxonomic, 1.7B spelling vs.\ null on 1.7B taxonomic, 160M spelling).
-(4)~\emph{Behavioral transfer scales uniformly across architectures}---\textbf{falsified}: emergence is architecture- and relation-selective (SwiGLU 1.7B active; GELU 1.4B spelling).
+(3)~\emph{Bridge mediation avoids $w_k$ embedding drift and $w_k$-MLP re-execution}---\textbf{confirmed} (zero impairment from $w_k$-MLP ablation), while mid-layer $w_k$ residual projection is \emph{tentative and relation-specific} (null on active across all 3 models, $p\ge 0.17$; significant in 1 of 9 active/family cells).
+(4)~\emph{Behavioral transfer scales uniformly across architectures}---\textbf{falsified}: emergence is architecture- and relation-selective (driven chiefly by spelling at 1.7B SwiGLU and 1.4B GELU).
 
 \subsection{Mechanistic Implications and Limitations}
 \label{sec:disc_limits}
-Mechanistically, Hop~1 writes into MLP key-value memories \citep{geva2021transformer} while deeper hops route upstream without moving $w_k$'s embedding. For safety, Level~7 vs.\ Level~8 is sobering: post-hoc editing strongly suppresses or steers formed behavior, yet training-time blocking merely triggers developmental rerouting.
+Mechanistically, taxonomic Hop~1 writes into MLP key-value memories \citep{geva2021transformer} while deeper hops become mixed/distributed without $w_k$ embedding drift or $w_k$-MLP re-execution. For safety, Level~7 vs.\ Level~8 is sobering: post-hoc editing strongly suppresses endpoint readout (and non-selectively steers shared root facts), yet training-time blocking merely triggers developmental rerouting.
 
 Four boundaries scope our claims:
 \textbf{(i)~Architecture:} dense autoregressive Transformers only (GELU/SwiGLU; no MoE/SSM/QK-Norm claims).
 \textbf{(ii)~Stimuli:} nonces block leakage but simplify semantics; PolyPythias trajectories remain subject to selection effects.
-\textbf{(iii)~Attribution \& partial conditional sufficiency:} \qone{}-attribution ablation drops \texttt{context} chains, \pone{}-steering bleeds into \qone{} at scale, and 10-neuron patching recovers $17.7$--$20.2\%$ ($p=0.173$, n.s.), implying distributed circuitry also contributes.
+\textbf{(iii)~Attribution \& incomplete conditional sufficiency:} \qone{}-attribution ablation drops unlinked \texttt{context} chains on all 5 models, \pone{}-steering exceeds \qone{}-steering on SwiGLU (indicating shared/distributed root readout), and 10-neuron patching recovers $17.7$--$20.2\%$ ($p=0.173$, n.s.).
 \textbf{(iv)~Optimization:} we verified validation stability and low KL ($\le 0.082$ nats) rather than exhaustive LR grids or full benchmark suites.

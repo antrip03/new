@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Bridge-$w_k$ Fixed-Anchor Mediation Probes Across All Three Core Models and Link Families.} Top panel: training-time \texttt{gate\_wk\_embed} (freezing $w_k$'s embedding rows leaves $Q_1$ and endpoint $\Delta$AUROC intact). Bottom panel: inference-time ablation of top-10 $w_k$-selective MLP neurons (uniformly null on endpoint prompts) versus projecting out $w_k$'s normalized mid-layer residual vector (showing relation-specific drops on SmolLM2-360M taxonomic and SmolLM2-1.7B spelling, and null/positive values on 1.7B taxonomic and 160M spelling).}
+\caption{\textbf{Bridge-$w_k$ Mediation Probes Across All Three Core Models and All Link Families.} Top panel: training-time \texttt{gate\_wk\_embed} (freezing $w_k$'s embedding rows leaves $Q_1$ and endpoint $\Delta$AUROC intact). Bottom panel: inference-time ablation of top-10 $w_k$-selective MLP neurons shows zero impairment across all models and families (active $+0.009$--$+0.019$, $p\ge 0.15$; tiny $+0.033^*$, $p=0.031$ positive bump on 160M spelling), whereas projecting out $w_k$'s normalized mid-layer residual vector shows tentative, relation-specific sensitivity (null on active across all 3 models, $p\ge 0.17$; significant in 1 of 9 active/family cells: 1.7B spelling $-0.593^*$, $p=0.031$, with $\Delta P_1=-0.359$; also drops 360M context $-0.555$, $\Delta P_1=-0.962$).}
 \label{tab:app_wk_med}
 \scriptsize
 \setlength{\tabcolsep}{3.8pt}
@@ -24,12 +24,15 @@ SmolLM2-360M (1s) & active & $+0.008$ \scriptsize{[-0.036, +0.046]} \scriptsize{
 Pythia-160M (1s: s42) & taxonomic & $+0.001$ \scriptsize{[-0.030, +0.030]} \scriptsize{($p=0.844$)} & $+0.407$ & $-0.440$ \scriptsize{[-0.859, +0.028]} \scriptsize{($p=0.148$)} \\
 Pythia-160M (1s: s42) & spelling & $+0.033$ \scriptsize{[+0.016, +0.049]} \scriptsize{($p=0.031$)} & $+0.120$ & $+0.350$ \scriptsize{[-0.033, +0.849]} \scriptsize{($p=0.438$)} \\
 Pythia-160M (1s: s42) & active & $+0.015$ \scriptsize{[-0.008, +0.033]} \scriptsize{($p=0.153$)} & $+0.284$ & $-0.101$ \scriptsize{[-0.459, +0.276]} \scriptsize{($p=0.626$)} \\
+Pythia-160M (1s: s42) & context & $+0.048$ \scriptsize{[-0.013, +0.089]} \scriptsize{($p=0.250$)} & $+0.269$ & $+0.749$ \scriptsize{[-0.037, +2.108]} \scriptsize{($p=0.375$)} \\
 SmolLM2-360M (1s: s42) & taxonomic & $+0.006$ \scriptsize{[-0.047, +0.077]} \scriptsize{($p=0.945$)} & $+0.032$ & $-0.532$ \scriptsize{[-1.127, -0.105]} \scriptsize{($p=0.195$)} \\
 SmolLM2-360M (1s: s42) & spelling & $+0.036$ \scriptsize{[-0.027, +0.080]} \scriptsize{($p=0.219$)} & $-0.011$ & $-0.164$ \scriptsize{[-1.001, +0.608]} \scriptsize{($p=0.562$)} \\
 SmolLM2-360M (1s: s42) & active & $+0.019$ \scriptsize{[-0.022, +0.061]} \scriptsize{($p=0.502$)} & $+0.014$ & $-0.374$ \scriptsize{[-0.840, +0.078]} \scriptsize{($p=0.173$)} \\
+SmolLM2-360M (1s: s42) & context & $-0.007$ \scriptsize{[-0.043, +0.028]} \scriptsize{($p=0.875$)} & $-0.962$ & $-0.555$ \scriptsize{[-1.272, +0.052]} \scriptsize{($p=0.375$)} \\
 SmolLM2-1.7B (1s: s42) & taxonomic & $+0.006$ \scriptsize{[-0.033, +0.064]} \scriptsize{($p=0.945$)} & $+0.015$ & $+0.364$ \scriptsize{[-0.366, +2.055]} \scriptsize{($p=0.844$)} \\
 SmolLM2-1.7B (1s: s42) & spelling & $+0.012$ \scriptsize{[-0.034, +0.069]} \scriptsize{($p=0.844$)} & $-0.359$ & $-0.593$ \scriptsize{[-1.025, -0.313]} \scriptsize{($p=0.031$)} \\
 SmolLM2-1.7B (1s: s42) & active & $+0.009$ \scriptsize{[-0.022, +0.048]} \scriptsize{($p=0.855$)} & $-0.145$ & $-0.046$ \scriptsize{[-0.497, +1.118]} \scriptsize{($p=0.268$)} \\
+SmolLM2-1.7B (1s: s42) & context & $-0.007$ \scriptsize{[-0.063, +0.030]} \scriptsize{($p=1.000$)} & $-0.053$ & $+0.413$ \scriptsize{[+0.044, +1.072]} \scriptsize{($p=0.250$)} \\
 \bottomrule
 \end{tabular}%
 }
