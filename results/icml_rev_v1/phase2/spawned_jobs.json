@@ -4408,6 +4408,57 @@
       "launched_at": "2027-01-01T13:52:58Z",
       "status": "canceled_user_stop",
       "error": "Stopped per user request after observing failures/restarts"
+    },
+    {
+      "call_id": "fc-01MB8SGSHH6RGQBC78VGA13561",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s137_masked",
+      "fn_name": "run_train_and_eval_h100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:masked",
+      "seed": 137,
+      "gpu": "H100",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_masked_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T14:12:35Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB8SH5H8THMWB63ZE9QA03CJ",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s137_close_swap",
+      "fn_name": "run_train_and_eval_h100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:close_swap",
+      "seed": 137,
+      "gpu": "H100",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_close_swap_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T14:12:47Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB8SHHHYNTBQAYPWFGYPS83F",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s137_unrelated_filler",
+      "fn_name": "run_train_and_eval_h100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:unrelated_filler",
+      "seed": 137,
+      "gpu": "H100",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_unrelated_filler_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T14:13:00Z",
+      "status": "running"
     }
   ]
 }

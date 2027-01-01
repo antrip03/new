@@ -1107,6 +1107,7 @@ def action_spawn_wave(
     account: str = "guneesh-g",
     run_keys_filter: set[str] | None = None,
     max_a100_cap: int = MAX_CONCURRENT_A100,
+    use_h100: bool = False,
 ) -> None:
     vol_name = _configure_account(account)
     import modal
@@ -1126,7 +1127,7 @@ def action_spawn_wave(
     active_a100 = sum(
         1
         for j in ledger["jobs"]
-        if j.get("status") == "running" and j.get("gpu") == "A100-80GB" and j.get("account", "guneesh-g") == account
+        if j.get("status") == "running" and j.get("gpu") in ("A100-80GB", "H100") and j.get("account", "guneesh-g") == account
     )
     # Global across all accounts so we never duplicate a run_key on two accounts simultaneously
     active_or_done_keys = {j["run_key"] for j in ledger["jobs"] if j.get("status") in ("running", "completed")}
@@ -1162,7 +1163,10 @@ def action_spawn_wave(
             print(f"  staggering {STAGGER_SECONDS:.0f}s before next .spawn()...")
             time.sleep(STAGGER_SECONDS)
 
-        fn = modal.Function.from_name(APP_NAME, spec.fn_name)
+        eff_fn_name = "run_train_and_eval_h100" if (use_h100 and spec.fn_name == "run_train_and_eval_a100") else spec.fn_name
+        eff_gpu = "H100" if (use_h100 and spec.fn_name == "run_train_and_eval_a100") else spec.gpu
+
+        fn = modal.Function.from_name(APP_NAME, eff_fn_name)
         call = fn.spawn(**spec.kwargs)
         rec = {
             "call_id": call.object_id,
@@ -1170,11 +1174,11 @@ def action_spawn_wave(
             "volume": vol_name,
             "wave": spec.wave,
             "run_key": spec.run_key,
-            "fn_name": spec.fn_name,
+            "fn_name": eff_fn_name,
             "model": spec.model,
             "condition": spec.condition,
             "seed": spec.seed,
-            "gpu": spec.gpu,
+            "gpu": eff_gpu,
             "runs_subdir": spec.runs_subdir,
             "run_name": spec.run_name,
             "local_dir": spec.local_dir,
@@ -1184,11 +1188,11 @@ def action_spawn_wave(
         ledger["jobs"].append(rec)
         save_ledger(ledger)
         spawned_now += 1
-        if spec.gpu == "A10G":
+        if eff_gpu == "A10G":
             active_a10g += 1
-        elif spec.gpu == "A100-80GB":
+        elif eff_gpu in ("A100-80GB", "H100"):
             active_a100 += 1
-        print(f"SPAWNED [{account} | {spec.wave}] {spec.run_key} ({spec.gpu}) -> call_id={call.object_id}")
+        print(f"SPAWNED [{account} | {spec.wave}] {spec.run_key} ({eff_gpu}) -> call_id={call.object_id}")
 
     print(
         f"Spawned {spawned_now} job(s) for {wave} on {account} ({vol_name}). "
@@ -1404,6 +1408,7 @@ def main() -> None:
     ap.add_argument("--run-keys", default="", help="Comma-separated run_key filter for spawn_wave/eval_only")
     ap.add_argument("--max-spawn", type=int, default=0)
     ap.add_argument("--max-a100-cap", type=int, default=MAX_CONCURRENT_A100)
+    ap.add_argument("--use-h100", action="store_true")
     ap.add_argument("--skip-precache", action="store_true")
     args = ap.parse_args()
 
@@ -1426,6 +1431,7 @@ def main() -> None:
             account=args.account,
             run_keys_filter=rk_filter,
             max_a100_cap=args.max_a100_cap,
+            use_h100=args.use_h100,
         )
     elif args.action == "eval_only":
         if not args.wave or not args.run_keys:
