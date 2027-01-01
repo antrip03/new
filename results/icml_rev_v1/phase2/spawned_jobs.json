@@ -4228,6 +4228,57 @@
       "launched_at": "2027-01-01T11:51:42Z",
       "status": "canceled_preempt_cap",
       "error": "Canceled at $29.04/$30.00 after 6x A100 preemption restarted at step 0 (insufficient remaining credits to finish)"
+    },
+    {
+      "call_id": "fc-01MB8N83D19ZER3BBJVRB2NQWA",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave4",
+      "run_key": "w4_b2_smollm2_1_7b_s137_close_swap",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "close_swap",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave4_batch2",
+      "run_name": "b2_smollm2-1.7b_separate_close_swap_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave4_batch2",
+      "launched_at": "2027-01-01T12:57:56Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB8N8FBSQQHH2E8HC697W31D",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave4",
+      "run_key": "w4_b2_smollm2_1_7b_s137_unrelated_filler",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "unrelated_filler",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave4_batch2",
+      "run_name": "b2_smollm2-1.7b_separate_unrelated_filler_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave4_batch2",
+      "launched_at": "2027-01-01T12:58:08Z",
+      "status": "running"
+    },
+    {
+      "call_id": "fc-01MB8N8XS83219D5SXEBZC23VQ",
+      "account": "guneesh-g",
+      "volume": "rg-phase2-vol",
+      "wave": "wave5",
+      "run_key": "w5_coocc_smollm2_1_7b_s137_full_chain",
+      "fn_name": "run_train_and_eval_a100",
+      "model": "smollm2-1.7b",
+      "condition": "co_occurring:full_chain",
+      "seed": 137,
+      "gpu": "A100-80GB",
+      "runs_subdir": "wave5_coocc",
+      "run_name": "p2co_smollm2-1.7b_co_occurring_full_chain_mix6pct_E1_s137_steps2000",
+      "local_dir": "results/icml_rev_v1/phase2/wave5_coocc",
+      "launched_at": "2027-01-01T12:58:23Z",
+      "status": "running"
     }
   ]
 }
