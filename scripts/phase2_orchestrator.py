@@ -1101,6 +1101,7 @@ def action_spawn_wave(
     gpu_filter: str | None = None,
     account: str = "guneesh-g",
     run_keys_filter: set[str] | None = None,
+    max_a100_cap: int = MAX_CONCURRENT_A100,
 ) -> None:
     vol_name = _configure_account(account)
     import modal
@@ -1146,8 +1147,8 @@ def action_spawn_wave(
         if spec.gpu == "A10G" and active_a10g >= MAX_CONCURRENT_A10G:
             print(f"[CAP] Reached MAX_CONCURRENT_A10G={MAX_CONCURRENT_A10G} on {account}; stopping batch.")
             break
-        if spec.gpu == "A100-80GB" and active_a100 >= MAX_CONCURRENT_A100:
-            print(f"[CAP] Reached MAX_CONCURRENT_A100={MAX_CONCURRENT_A100} on {account}; stopping batch.")
+        if spec.gpu == "A100-80GB" and active_a100 >= max_a100_cap:
+            print(f"[CAP] Reached max_a100_cap={max_a100_cap} on {account}; stopping batch.")
             break
         if max_spawn is not None and spawned_now >= max_spawn:
             break
@@ -1397,6 +1398,7 @@ def main() -> None:
     ap.add_argument("--gpu", default="")
     ap.add_argument("--run-keys", default="", help="Comma-separated run_key filter for spawn_wave/eval_only")
     ap.add_argument("--max-spawn", type=int, default=0)
+    ap.add_argument("--max-a100-cap", type=int, default=MAX_CONCURRENT_A100)
     ap.add_argument("--skip-precache", action="store_true")
     args = ap.parse_args()
 
@@ -1418,6 +1420,7 @@ def main() -> None:
             gpu_filter=args.gpu or None,
             account=args.account,
             run_keys_filter=rk_filter,
+            max_a100_cap=args.max_a100_cap,
         )
     elif args.action == "eval_only":
         if not args.wave or not args.run_keys:
