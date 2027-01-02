@@ -1,0 +1,18 @@
+\begin{table}[ht]
+\centering
+\caption{Within-model pure-$T_1$ (single-token) vs.\ pure-$T_2$ (multi-token) gradient gating on Pythia-160M ($n=8$ taxonomic chains each, 2 seeds: s42, s137; gated minus unblocked). Because $p\ge 0.109$ across cells, these contrasts provide directional representational evidence only.}
+\label{tab:app_t1_t2}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Cohort ($n$)} & \textbf{Contrast} & \textbf{ep $\Delta$AUROC [BCa]} & \textbf{ep $p$} & \textbf{Behav.\ $\Delta Q_1$ ($p$)} \\
+\midrule
+Pure-$T_1$ (8) & \texttt{gate\_embed\_only} $-$ unblocked & $-0.036$ $[-0.07, -0.00]$ & $0.148$ & $+0.000$ ($0.945$) \\
+Pure-$T_1$ (8) & \texttt{gate\_attn\_only} $-$ unblocked & $+0.015$ $[-0.01, +0.04]$ & $0.461$ & $-0.034$ ($1.000$) \\
+\midrule
+Pure-$T_2$ (8) & \texttt{gate\_embed\_only} $-$ unblocked & $+0.014$ $[-0.02, +0.07]$ & $0.938$ & $-0.046$ ($0.945$) \\
+Pure-$T_2$ (8) & \texttt{gate\_attn\_only} $-$ unblocked & $-0.007$ $[-0.02, +0.01]$ & $0.688$ & $+0.055$ ($0.945$) \\
+\bottomrule
+\end{tabular}
+\end{table}

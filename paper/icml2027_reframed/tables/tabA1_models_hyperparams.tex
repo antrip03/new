@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering
+\caption{Complete model specifications and continued-pretraining hyperparameters across all seven experimental model suites. All controlled runs use full-parameter \texttt{bf16} AdamW ($\beta_1=0.9, \beta_2=0.95$, weight decay $0.1$, cosine LR schedule with $5\%$ warmup, gradient clip $1.0$, $\text{seq\_len}=512$, effective global batch $32 = 16,384$ tokens/step, zero embedding resizing).}
+\label{tab:app_models}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{MLP / Layers} & \textbf{Checkpoint} & \textbf{Replay Mix} & \textbf{Peak LR} & \textbf{Batch (mb$\times$ga)} & \textbf{Steps} & \textbf{Tokens} & \textbf{Seeds} \\
+\midrule
+PolyPythias-160M & GELU / 12L & 1k--143k (9 ckpts) & Natural Pile & Pretrain & Native & 143k & 300B & 4 \\
+Pythia-160M & GELU / 12L & \texttt{step64000} & 95\% Pile / 5\% chain & $6\times 10^{-5}$ & $16\times 2$ & 2,000 & 32.77M & 42, 137, 2025 \\
+Pythia-410M & GELU / 24L & \texttt{step64000} & 95\% Pile / 5\% chain & $4\times 10^{-5}$ & $8\times 4$ & 2,000 & 32.77M & 42, 137 \\
+Pythia-1.4B & GELU / 24L & \texttt{step64000} & 95\% Pile / 5\% chain & $2\times 10^{-5}$ & $8\times 4$ & 2,000 & 32.77M & 42, 137 \\
+SmolLM2-135M & SwiGLU / 30L & \texttt{step-960000} & 94\% FineWeb-Edu / 6\% & $6\times 10^{-5}$ & $16\times 2$ & 2,500 & 40.96M & 42 \\
+SmolLM2-360M & SwiGLU / 32L & \texttt{step-1280000} & 94\% FineWeb-Edu / 6\% & $4\times 10^{-5}$ & $8\times 4$ & 2,500 & 40.96M & 42, 137, 2025 \\
+SmolLM2-1.7B & SwiGLU / 24L & \texttt{step-2500000} & 94\% FineWeb-Edu / 6\% & $2\times 10^{-5}$ & $8\times 4$ & 2,000 & 32.77M & 42, 137, 2025 \\
+\bottomrule
+\end{tabular}
+\end{table}

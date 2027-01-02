@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Model coverage and counterfactual conditions.} Left: observational anchor plus six dense autoregressive Transformers across two within-family scaling ladders (full-parameter \texttt{bf16}, $\text{seq\_len}=512$, effective batch $32$, matched BPE budgets $\pm 1\%$). Right: counterfactual conditions on 36 zero-collision nonce chains (primary $n=18$ + replication $n=18$: 28 active [16 taxonomic, 12 spelling] + 8 context controls).}
+\label{tab:coverage_design}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccccc@{\hspace{10pt}}lll@{}}
+\toprule
+\textbf{Model} & \textbf{MLP} & \textbf{Ckpt.} & \textbf{Replay} & \textbf{Steps} & \textbf{S} & \textbf{Condition} & \textbf{Links Retained} & \textbf{Scientific Role} \\
+\midrule
+PolyPythias-160M & GELU & 1k--143k & Natural & Pretrain & 4 & \fc & $r\!\leftrightarrow\!w_1,\; w_1\!\leftrightarrow\!w_k,\; w_k\!\leftrightarrow\!e$ & Intact 3-hop disjoint chain \\
+Pythia-160M & GELU & 64k & 95\% Pile & 2,000 & 3 & \mk & $r\!\leftrightarrow\!w_1$ (replay; $e$ matched) & Removes bridge $w_k$ completely \\
+Pythia-410M & GELU & 64k & 95\% Pile & 2,000 & 2 & \cs & $r\!\leftrightarrow\!w_1,\; w_1\!\leftrightarrow\!w_k'\!\leftrightarrow\!e'$ & Diverts recruitment to sibling $e'$ \\
+Pythia-1.4B & GELU & 64k & 95\% Pile & 2,000 & 2 & \uf & $r\!\leftrightarrow\!w_1,\; w_1\!\leftrightarrow\!u\!\leftrightarrow\!e$ & Unlinked filler nonce $u$ \\
+SmolLM2-135M & SwiGLU & 960k & 94\% FW & 2,500 & 1 & \texttt{inc}/\texttt{out\_cut} & Delete $w_1\!\leftrightarrow\!w_k$ or $w_k\!\leftrightarrow\!e$ & Single-edge necessity test \\
+SmolLM2-360M & SwiGLU & 1.28M & 94\% FW & 2,500 & 3 & \texttt{direct\_1hop} & $r\!\leftrightarrow\!e$ (direct pair) & 1-hop associative upper bound \\
+SmolLM2-1.7B & SwiGLU & 2.50M & 94\% FW & 2,000 & 3 & \texttt{shuf}/\texttt{co\_occ} & Scrambled / single-passage & Order vs.\ co-occurrence controls \\
+\bottomrule
+\end{tabular}
+\end{table*}

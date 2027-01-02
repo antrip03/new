@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{Automated Step-0 lexical, subword, embedding-cosine, and permutation-regression hygiene audits across all chain cohorts. Zero cross-chain or external subword collisions occur anywhere; within-chain Lev/stem flags in primary cohorts arise by design from spelling chains (controlled orthographic overlap) and one sibling nonce. Neither endpoint--root edit similarity nor Step-0 embedding cosine predicts $Q_1$ ($\fc-\mk$) lift ($p\ge 0.29$). SmolLM2 tokenizer audit found 1,001 Zipf-0 Latin single tokens, of which only 62 survived English-prefix filtering (zero pure non-English single-token nonces), motivating our within-model pure-$T_1$ vs.\ pure-$T_2$ test on Pythia-160M.}
+\label{tab:app_hygiene}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Corpus Cohort} & \textbf{$n$} & \textbf{Cross / Ext.\ Coll.} & \textbf{Lev / Stem Flags} & \textbf{Step-0 Cos In 95\% Null} & \textbf{Edit Sim vs.\ $Q_1$} & \textbf{Step-0 Cos vs.\ $Q_1$} \\
+\midrule
+Pythia Primary (160M/410M/1.4B) & 18 & 0 / 0 & 3 / 15 & 18/18 ($|z|\le 1.40$) & $r=+0.06$ ($p=0.82$) & $r=+0.05$ ($p=0.84$) \\
+SmolLM2 Primary (135M/360M/1.7B) & 18 & 0 / 0 & 3 / 15 & 17/18 ($|z|\le 1.93$) & $r=-0.08$ ($p=0.74$) & $r=+0.12$ ($p=0.63$) \\
+SmolLM2 Out-of-Sample & 18 & 0 / 0 & 0 / 0 (non-spl.) & Verified & -- & -- \\
+\bottomrule
+\multicolumn{7}{@{}l}{\tiny Note: BPE token-budget spread across the 4 core conditions is $\le 0.91\%$ ($\pm 1\%$ parity); raw whitespace word spread is $1.81\%\text{--}2.59\%$.}
+\end{tabular}
+\end{table}

@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\caption{Natural pretraining PolyPythias-160M results (4 seeds, 9 checkpoints \texttt{1k--143k}, root anchor \texttt{step8000}, $k=5$ root minus layer/norm-matched random control neurons). Primary confirmatory family (all 4 hops) uses Holm--Bonferroni FWER ($p_H$).}
+\label{tab:app_exp1}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllccc@{}}
+\toprule
+\textbf{Family} & \textbf{Hop} & \textbf{Final AUROC Excess [BCa 95\% CI]} & \textbf{$p$} & \textbf{$p_H$} & \textbf{$\Delta$AUROC (8k$\to$143k)} & \textbf{Chain / Seed Var.} \\
+\midrule
+All ($n=16$) & Root ($r$) & $\mathbf{+0.467}^{***}$ $[+0.397, +0.533]$ & $<10^{-4}$ & $0.0001$ & $+0.090$ & 15.9\% / 0.0\% \\
+ & Hop 1 ($w_1$) & $\mathbf{+0.212}^{**}$ $[+0.099, +0.298]$ & $0.003$ & $0.010$ & $-0.056$ & 8.9\% / 6.7\% \\
+ & Hop 2 ($w_k$) & $\mathbf{+0.203}^{**}$ $[+0.063, +0.319]$ & $0.009$ & $0.018$ & $-0.036$ & 32.2\% / 2.1\% \\
+ & Endpoint ($e$) & $\mathbf{+0.157}^{*}$ $[+0.028, +0.284]$ & $0.039$ & $0.039$ & $+0.017$ & 29.1\% / 0.0\% \\
+\midrule
+Morphological ($n=8$) & Root ($r$) & $\mathbf{+0.436}^{**}$ $[+0.339, +0.531]$ & $0.008$ & -- & $+0.077$ & -- / -- \\
+ & Hop 1 ($w_1$) & $+0.155$ $[-0.037, +0.299]$ & $0.195$ & -- & $-0.058$ & -- / -- \\
+ & Hop 2 ($w_k$) & $+0.166$ $[-0.078, +0.328]$ & $0.195$ & -- & $-0.056$ & -- / -- \\
+ & Endpoint ($e$) & $\mathbf{+0.277}^{*}$ $[+0.107, +0.414]$ & $0.023$ & -- & $+0.090$ & -- / -- \\
+\midrule
+Taxonomic ($n=8$) & Root ($r$) & $\mathbf{+0.498}^{**}$ $[+0.399, +0.585]$ & $0.008$ & -- & $+0.102$ & -- / -- \\
+ & Hop 1 ($w_1$) & $\mathbf{+0.269}^{**}$ $[+0.187, +0.359]$ & $0.008$ & -- & $-0.054$ & -- / -- \\
+ & Hop 2 ($w_k$) & $\mathbf{+0.241}^{*}$ $[+0.116, +0.415]$ & $0.023$ & -- & $-0.015$ & -- / -- \\
+ & Endpoint ($e$) & $+0.036$ $[-0.120, +0.215]$ & $0.844$ & -- & $-0.056$ & -- / -- \\
+\bottomrule
+\end{tabular}
+\end{table}

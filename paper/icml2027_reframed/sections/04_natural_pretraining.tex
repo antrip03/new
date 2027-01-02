@@ -1,0 +1,17 @@
+\section{Natural Pretraining: Observational Anchor}
+\label{sec:natural}
+
+Before running synthetic interventions, we ask whether multi-hop selectivity arises in natural pretraining and already splits by relation type. Across four PolyPythias-160M seeds and nine checkpoints (\texttt{1k}--\texttt{143k}), we anchor top-$k=5$ root MLP neurons at \texttt{step8000} for 16 natural 4-hop chains (8 morphological, 8 taxonomic) and track Root $-$ Control AUROC excess through \texttt{step143000} (Figure~\ref{fig:natural}, Table~\ref{tab:app_exp1}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_natural_pretraining.pdf}
+  \caption{\textbf{Natural pretraining anchor on PolyPythias-160M (4 seeds, 9 checkpoints, 16 chains).} (a) All four hop positions show Holm-significant AUROC excess ($p_H \le 0.039$, BCa 95\% CIs), yet morphological lineages persist to distant endpoints ($+0.277^*$) while taxonomic lineages decay to chance ($+0.036$). (b) Hierarchical variance decomposition shows negligible seed variance ($\le 6.7\%$; $0.0\%$ at root/endpoint) vs.\ chain identity, with higher endpoint rank stability across weight seeds ($\rho=0.68$) than data-order seeds ($\rho=0.49$).}
+  \label{fig:natural}
+\end{figure*}
+
+\paragraph{Holm-Significant 4-Hop Staircase and Relation Split.}
+Pooled across all 16 chains, root-anchored neurons form a graded selectivity staircase surviving confirmatory Holm--Bonferroni correction at every hop: Root ($+0.467$, BCa $[+0.397,+0.533]$, $p_H=0.00012$), Hop~1 ($+0.212$, $p_H=0.010$), Hop~2 ($+0.203$, $p_H=0.025$), and Endpoint ($+0.157$, $[+0.028,+0.281]$, $p_H=0.039$). Disaggregating families reveals a sharp boundary: \textbf{morphological} lineages remain selective through the endpoint ($+0.277$, $p=0.023$), whereas \textbf{taxonomic} lineages hold at Hop~1 ($+0.163$) and Hop~2 ($+0.152$) before collapsing to chance at the endpoint ($+0.036$, $p=0.844$).
+
+\paragraph{Seed Stability and Observational Boundary.}
+Hierarchical variance decomposition confirms this pattern is not single-seed noise: pretraining seed explains $0.0\%$ of variance at root and endpoint ($6.7\%$ at $w_1$, $2.1\%$ at $w_k$) vs.\ $15.9\text{--}32.2\%$ from chain identity (all four hierarchical BCa CIs $>0$; endpoint $[+0.002,+0.316]$). Endpoint rankings correlate more strongly across weight-init shifts (\texttt{weight\_seed1}, Spearman $\rho=0.682$) than data-order shifts (\texttt{data\_seed1}, $\rho=0.485$; \texttt{joint\_seed1}, $\rho=0.244$). Because web pretraining contains direct $r\text{--}e$ co-occurrence and elevated \texttt{step8000} baselines ($\Delta\text{AUROC}$ \texttt{8k}$\to$\texttt{143k} is n.s.\ at $w_1,w_k,e$, $p\ge 0.25$), these observational results motivate our zero-collision controlled experiments.

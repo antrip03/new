@@ -1,0 +1,30 @@
+\begin{table}[ht]
+\centering
+\caption{Complete bridge-$w_k$ mediation probes across all three core models (\texttt{s42}) and all four chain subsets. Inference $w_k$-MLP ablation causes zero impairment anywhere (tiny $+0.033^*$ positive bump on 160M spelling); \texttt{gate\_wk\_embed} is null on both Pythia-160M and SmolLM2-360M; mid-layer $w_k$ residual projection is null on active across all three models ($p\ge 0.17$), significant in only 1/9 active/family cells (1.7B spelling $-0.593^*$, where $P_1$ also drops $-0.359$), and also lowers 360M context ($-0.555$) and $P_1$ ($-0.962$).}
+\label{tab:app_wk_mediation}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Model / Probe} & \textbf{Subset} & \textbf{$w_k$-MLP Abl.\ $\Delta Q_1$ ($p$)} & \textbf{$w_k$-Resid.\ Proj.\ $\Delta Q_1$ [BCa]} & \textbf{Resid.\ $p$} & \textbf{Resid.\ $\Delta P_1$ / Check} \\
+\midrule
+Pythia-160M & Active & $+0.015$ ($0.153$) & $-0.101$ $[-0.46, +0.28]$ & $0.626$ & $+0.284$ \\
+ & Taxonomic & $+0.001$ ($0.844$) & $-0.440$ $[-0.86, +0.03]$ & $0.148$ & $+0.407$ \\
+ & Spelling & $\mathbf{+0.033}^{*}$ ($0.031$) & $+0.350$ $[-0.03, +0.85]$ & $0.438$ & $+0.120$ \\
+ & Context & $+0.048$ ($0.250$) & $+0.749$ $[-0.04, +2.11]$ & $0.375$ & $+0.269$ \\
+\midrule
+SmolLM2-360M & Active & $+0.019$ ($0.502$) & $-0.374$ $[-0.84, +0.08]$ & $0.173$ & $+0.014$ \\
+ & Taxonomic & $+0.006$ ($0.945$) & $-0.532$ $[-1.13, -0.11]$ & $0.195$ & $+0.032$ \\
+ & Spelling & $+0.036$ ($0.219$) & $-0.164$ $[-1.00, +0.61]$ & $0.562$ & $-0.011$ \\
+ & Context & $-0.007$ ($0.875$) & $-0.555$ $[-1.27, +0.05]$ & $0.375$ & $-0.962$ \\
+\midrule
+SmolLM2-1.7B & Active & $+0.009$ ($0.855$) & $-0.046$ $[-0.50, +1.12]$ & $0.268$ & $-0.145$ \\
+ & Taxonomic & $+0.006$ ($0.945$) & $+0.364$ $[-0.37, +2.05]$ & $0.844$ & $+0.015$ \\
+ & Spelling & $+0.012$ ($0.844$) & $\mathbf{-0.593}^{*}$ $[-1.02, -0.31]$ & $0.031$ & $-0.359$ \\
+ & Context & $-0.007$ ($1.000$) & $+0.413$ $[+0.04, +1.07]$ & $0.250$ & $-0.053$ \\
+\midrule
+Pythia-160M \texttt{gate\_wk\_embed} & Active (14) & -- & $+0.020$ $[-0.13, +0.17]$ & $0.761$ & ep $\Delta$AUC $+0.019$ \\
+SmolLM2-360M \texttt{gate\_wk\_embed} & Active (14) & -- & $+0.008$ $[-0.04, +0.05]$ & $0.761$ & ep $\Delta$AUC $-0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}

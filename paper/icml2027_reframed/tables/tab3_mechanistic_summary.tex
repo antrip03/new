@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Core causal and mechanistic interventions across five intervened models.} Level 7A reports apples-to-apples $\fc$-only active ($n=14$) necessity (plus context $n=4$ and on-manifold resample [KL in nats]) separately from differential $\fc-\mk$ $\Delta\text{Lift}$ (all $n=18$). Level 7B contrasts exact patching against additive steering ($\alpha=1.0$; $P_1$-control steer in parentheses). Level 7C reports seed-averaged taxonomic Hop-1 ($w_1$) $\text{MLP}-\text{Upstream}$ across all five models. Bridge-$w_k$ residual projection reports taxonomic / spelling.}
+\label{tab:mechanistic_summary}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{7A FC-Only Mean} & \textbf{7A Ctx / Resamp.} & \textbf{7A FC$-$MK} & \textbf{7B Patch / Steer} & \textbf{7C Tax.\ $w_1$} & \textbf{$w_k$ Resid.\ Proj.} & \textbf{L8 Root Gate} \\
+& \textbf{(Act.\ / $P_1$ ctrl)} & \textbf{(Resamp.\ [KL])} & \textbf{$\Delta$Lift (Mean)} & \textbf{($Q_1$ vs.\ $P_1$)} & \textbf{MLP$-$Up} & \textbf{(Tax.\ / Spl.)} & \textbf{($w_1$ / $Q_1$)} \\
+\midrule
+Pythia-160M & $\mathbf{-0.418}^{***}$$^\dagger$ / $+0.016$ & $-0.517$ / $\mathbf{-0.290}^{**}$ [0.015] & $-0.045$ & $-0.047$ / $\mathbf{+0.139}^{**}$ ($+0.086$) & $\mathbf{+0.082}^{*}$$^\ddagger$ & $-0.440$ / $+0.350$ & $-0.013$ / $+0.085$ \\
+Pythia-410M & $\mathbf{-0.330}^{***}$ / $-0.002$ & $-0.401$ / -- & -- & -- & $+0.078$ & -- & -- \\
+Pythia-1.4B & $\mathbf{-0.231}^{***}$ / $-0.002$ & $-0.380$ / -- & -- & -- & $\mathbf{+0.190}^{**}$ & -- & -- \\
+\midrule
+SmolLM2-360M & $\mathbf{-1.261}^{***}$ / $+0.010$ & $-1.470$ / $\mathbf{-1.338}^{***}$ [0.082] & $\mathbf{-0.250}^{***}$$^\dagger$ & $+0.037$ / $+0.099$ ($\mathbf{+0.383}^{*}$) & $\mathbf{+0.283}^{*}$$^\ddagger$ & $-0.532$ / $-0.164$ & $\mathbf{-0.0092}^{***}$ / $+0.002$ \\
+SmolLM2-1.7B & $\mathbf{-1.370}^{***}$ / $-0.023$ & $-1.503$ / $\mathbf{-1.573}^{***}$ [0.050] & $\mathbf{-0.244}^{**}$ (s42) & $+0.031$ / $\mathbf{+0.617}^{*}$ ($+0.685$) & $\mathbf{+0.272}^{*}$ (3s) & $+0.364$ / $\mathbf{-0.593}^{*}$ & -- \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1pt}
+\parbox{\textwidth}{\tiny $^{\dagger}$Confirmatory Holm-corrected (all $n=18$): Pythia-160M FC-only $-0.440$ ($p_H=4.0\!\times\!10^{-5}$); SmolLM2-360M FC$-$MK $\Delta$Lift $-0.250$ ($p_H=9.2\!\times\!10^{-5}$). $^{\ddagger}$Pre-registered 2-model Holm $p_H=0.047$; all 5 models have taxonomic $w_1$ BCa 95\% CIs strictly $>0$ (410M BCa $[+0.019,+0.138], p=0.078$). Table~\ref{tab:app_level7a} gives all-18 rows and \texttt{s42} bf16 vs.\ fp32 reconciliation. $w_k$-MLP ablation causes zero impairment ($+0.009$ to $+0.019$ active).}
+\end{table*}

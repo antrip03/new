@@ -1,0 +1,29 @@
+\section{Experimental Framework}
+\label{sec:framework}
+
+We combine an observational natural-pretraining anchor with a counterfactual continued-pretraining suite spanning two dense Transformer families (Table~\ref{tab:coverage_design}; full specs and chain catalogs in Appendix~\ref{app:specs}).
+
+\input{tables/tab1_coverage_design}
+
+\subsection{Models, Checkpoints, and Continued Training}
+\paragraph{Observational Anchor.}
+We analyze four pretraining seeds of \textbf{PolyPythias-160M} \citep{vanderwal2025polypythias} across nine checkpoints (\texttt{1k}--\texttt{143k}): \texttt{primary}, weight-init replicate (\texttt{weight\_seed1}), data-order replicate (\texttt{data\_seed1}), and joint replicate (\texttt{joint\_seed1}). Top-$k=5$ root MLP neurons are anchored at \texttt{step8000} and tracked through \texttt{step143000} on 16 natural 4-hop chains (8 morphological, 8 taxonomic).
+
+\paragraph{Controlled Scaling Ladders.}
+We run full-parameter \texttt{bf16} continued pretraining (no LoRA, layer freezing, or embedding resizing) on \textbf{six dense Transformers} in two within-family ladders: \textbf{Pythia GELU} (160M, 410M, 1.4B from \texttt{step64000}; 95\% Pile replay, 2,000 steps = $32.77\text{M}$ tokens; \citealp{biderman2023pythia,gao2020pile}) and \textbf{SmolLM2 SwiGLU} (135M at \texttt{step-960000}, 360M at \texttt{step-1280000}, 1.7B at \texttt{step-2500000}; 94\% FineWeb-Edu replay, 2,000--2,500 steps = $32.77\text{--}40.96\text{M}$ tokens; \citealp{allal2025smollm2,penedo2024fineweb}). All runs share $\text{seq\_len}=512$ and effective batch $32$ ($16,384$ tok/step; Table~\ref{tab:app_models}). Mid-training checkpoints preserve both formed roots and plasticity; 94--95\% replay prevents forgetting. Core models (160M, 360M, 1.7B) use 3 seeds (42, 137, 2025), scaling models 2 seeds (42, 137), and 135M 1 seed (42).
+
+\subsection{Zero-Collision Chains, Hygiene, and Conditions}
+Each controlled chain links a real root $r$ (e.g., \texttt{violin}) via nonce intermediates ($w_1, w_k$) to a nonce endpoint $e$ ($r \to w_1 \to w_k \to e$). Two disjoint 18-chain cohorts (primary + out-of-sample replication) yield \textbf{36 total chains}: \textbf{28 active} (16 taxonomic, 12 spelling) plus \textbf{8 unlinked context controls} (4 per cohort) matching topical style without linking $r$ to $e$.
+
+Step-0 hygiene audits (Table~\ref{tab:app_hygiene}) verify zero cross-chain or external subword collisions, 18/18 endpoint--root pairs inside the 95\% null Step-0 cosine interval ($|z|\le 1.59$), and null permutation regressions from edit similarity or Step-0 cosine onto \qone\ lift ($p \ge 0.29$). Because SmolLM2's vocabulary yields zero pure Zipf-0 single-token nonces after English-prefix filtering (62/1,001 remain), we test tokenization directly via a within-model pure-$T_1$ vs.\ pure-$T_2$ gating check on Pythia-160M ($n=8$ each).
+
+Adjacent links appear in strictly \textbf{disjoint documents} (4:2:1 decay, zero non-adjacent co-occurrence, matched endpoint exposure and BPE budgets $\pm 1\%$). Four core conditions (\fc, \mk, \cs, \uf) are paired with single-edge cuts (\texttt{incoming\_cut}, \texttt{outgoing\_cut}), \texttt{direct\_1hop} ($r\!\leftrightarrow\!e$), \texttt{shuffled\_assoc} (unordered pairs), and matched single-passage \texttt{co\_occurring} runs (Table~\ref{tab:coverage_design}).
+
+\subsection{Three-Axis Probes, Interventions, and Statistics}
+\paragraph{Axes I \& II (Neural \mplus\ and Behavioral \qone, \pone).}
+We avoid LLM-as-a-judge labels and raw thresholds. At Step~0 we select top-$k$ root MLP neurons (layers $\ge 2$, non-dead) via AUROC + attribution alongside layer/norm-matched random controls, tracking excess \dauroc\ (Root $-$ Ctrl; corroborated by SMD/AUPRC). On template-disjoint held-out prompts querying $e$, \textbf{\qone} measures the paired target-vs.-foil logit margin (\dlogp) for a novel root-only fact, while \textbf{\pone} queries scrubbed real-root pretraining facts as an orthogonal control.
+
+\paragraph{Axis III (Interventions) and Statistical Protocol.}
+We apply five probes: (1) \textbf{Level~7A} zero, matched-negative mean, and on-manifold joint resample ablation ($k \in \{5,10,20\}$, \qone-attr.\ vs.\ \pone-pretrain) + general-text KL, separating \fc-only from differential $\fc-\mk$ $\Delta\text{Lift}$; (2) \textbf{Level~7B} exact patching ($\fc \to \mk$) and directional steering ($\alpha \in \{0.5,1.0,2.0\}$); (3) \textbf{Level~7C} 5-way cross-checkpoint weight swaps per hop; (4) \textbf{Level~8} bit-exact backward gradient gating during training (\texttt{gate\_root\_neurons}, controls, embeddings, attention, upstream); and (5) \textbf{Bridge-$w_k$} probes (\texttt{gate\_wk\_embed}, $w_k$-MLP ablation, mid-layer $w_k$ residual projection).
+
+All tests are paired at the \textbf{chain level} (averaging seeds per chain first; never treating seeds as independent chains) with 10,000-resample BCa 95\% CIs \citep{efron1987better} and exact two-sided Wilcoxon $p$ \citep{wilcoxon1945individual}. Pre-registered confirmatory families use Holm--Bonferroni FWER ($p_H$; \citealp{holm1979simple}); secondary breakdowns use BH-FDR ($q$; \citealp{benjamini1995controlling}); scaling trends use Page's $L$ \citep{page1963ordered}; and variance is decomposed via two-level hierarchical ANOVA.

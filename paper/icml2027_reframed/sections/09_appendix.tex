@@ -1,0 +1,58 @@
+\section{Model Specifications, Lexical Hygiene, and Complete Chain Catalog}
+\label{app:specs}
+
+Tables~\ref{tab:app_models}--\ref{tab:app_chains} document complete training hyperparameters across all seven model suites, automated Step-0 lexical/cosine/tokenizer audits, and the full 36-chain controlled catalog (18 primary + 18 out-of-sample replication; 28 active + 8 unlinked context controls).
+
+\input{tables/tabA1_models_hyperparams}
+\input{tables/tabA2_lexical_hygiene}
+\input{tables/tabA3_chain_catalog}
+
+\FloatBarrier
+\section{Natural Pretraining Anchor (PolyPythias-160M)}
+\label{app:exp1}
+
+Table~\ref{tab:app_exp1} reports full 4-seed PolyPythias-160M statistics across all four hop positions (\texttt{root}, \texttt{w1}, \texttt{wk}, \texttt{endpoint}) for All ($n=16$), Morphological ($n=8$: \texttt{act}, \texttt{art}, \texttt{care}, \texttt{form}, \texttt{help}, \texttt{move}, \texttt{play}, \texttt{sign} derivational chains), and Taxonomic ($n=8$: \texttt{bird}, \texttt{boat}, \texttt{book}, \texttt{coin}, \texttt{fish}, \texttt{rose}, \texttt{star}, \texttt{tree} conceptual chains) families, including Holm--Bonferroni adjusted $p_H$ values, \texttt{step8000}$\to$\texttt{step143000} $\Delta\text{AUROC}$, and hierarchical chain vs.\ seed variance shares.
+
+\input{tables/tabA4_exp1_polypythias}
+
+\FloatBarrier
+\section{Full Six-Model Scaling Ladders and Structural Controls}
+\label{app:scaling_controls}
+
+Table~\ref{tab:app_scaling_full} gives all four chain subsets (\texttt{active}, \texttt{taxonomic}, \texttt{spelling}, \texttt{context}) across all six controlled models in both scaling ladders (Pythia GELU 160M/410M/1.4B; SmolLM2 SwiGLU 135M/360M/1.7B). Table~\ref{tab:app_controls} compiles out-of-sample replication and 36-chain stratified pooling (Panel~A), matched \texttt{co\_occurring} vs.\ \texttt{separate} difference-in-differences and 1.7B single-edge cuts (Panel~B), and \texttt{direct\_1hop} / \texttt{shuffled\_assoc} baselines (Panel~C).
+
+\input{tables/tabA5_scaling_full}
+\input{tables/tabA6_controls_replication}
+
+\FloatBarrier
+\section{Exhaustive Causal Interventions: Levels 7A, 7B, and 7C}
+\label{app:level7}
+
+Tables~\ref{tab:app_level7a}--\ref{tab:app_level7c} provide complete results for post-training functional necessity (explicitly separating \fc-only ablation from differential $\fc-\mk$ $\Delta\text{Lift}$, including on-manifold joint resampling KL and the forensic Pythia-160M \texttt{s42} \texttt{bf16} vs.\ 2-seed \texttt{fp32} reconciliation), conditional sufficiency sensitivity sweeps across $k \in \{5,10,20\}$ and $\alpha \in \{0.5,1.0,2.0\}$ with \pone\ controls, and the full 5-model per-hop Level~7C weight-swap localization matrix.
+
+\input{tables/tabA7_level7a_full}
+\input{tables/tabA8_level7b_sweep}
+\input{tables/tabA9_level7c_5model}
+
+\FloatBarrier
+\section{Developmental Gradient Gating, Bridge-\texorpdfstring{$w_k$}{wk} Probes, and Tokenization}
+\label{app:level8_wk}
+
+Tables~\ref{tab:app_level8}--\ref{tab:app_t1_t2} report complete Level~8 gradient-gating modes across SmolLM2-360M and Pythia-160M, complete bridge-$w_k$ probes (\texttt{gate\_wk\_embed}, inference $w_k$-MLP ablation, and mid-layer $w_k$ residual projection across all three core models and four chain subsets), and the within-model pure-$T_1$ vs.\ pure-$T_2$ Pythia-160M gating comparison.
+
+\input{tables/tabA10_level8_gating}
+\input{tables/tabA11_wk_mediation}
+\input{tables/tabA12_t1_t2_gating}
+
+\FloatBarrier
+\section{Statistical Protocol, Multiple-Testing Ledger, and Variance Decomposition}
+\label{app:stats}
+
+\paragraph{Confirmatory vs.\ Secondary vs.\ Exploratory Hierarchy.}
+To maintain strict Type-I error control, we separate pre-registered confirmatory families (Holm--Bonferroni FWER, $p_H$) from secondary subgroup breakdowns (Benjamini--Hochberg FDR, $q$) and follow-up replication/extension contrasts (exact two-sided paired Wilcoxon $p$ + 10,000-resample BCa 95\% CIs). Three pre-registered confirmatory families survive Holm correction:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{Natural Pretraining 4-Hop Staircase (PolyPythias-160M, $m=4$):} Root $p_H=0.00012$, Hop~1 $p_H=0.0101$, Hop~2 $p_H=0.0253$, Endpoint $p_H=0.0386$.
+\item \textbf{Post-Training Functional Necessity (Level~7A, $k=10$ \qone-attributed mean ablation):} Pythia-160M \fc-only $p_H=4.0\!\times\!10^{-5}$; SmolLM2-360M differential $\fc-\mk$ $\Delta\text{Lift}$ $p_H=9.2\!\times\!10^{-5}$ (replicated on Pythia-410M $p=0.0001$, Pythia-1.4B $p=0.0002$, SmolLM2-1.7B \fc-only $p=0.0001$, and SmolLM2-1.7B \texttt{s42} $\fc-\mk$ $p=0.0023$).
+\item \textbf{Taxonomic Hop-1 MLP Weight Localization (Level~7C, $k=5$, pre-registered 2-model family):} Pythia-160M $p_H=0.047$ and SmolLM2-360M $p_H=0.047$ (replicated across Pythia-410M BCa $[+0.019,+0.138]$, Pythia-1.4B $p=0.0078$, and SmolLM2-1.7B 3-seed $p=0.0156$).
+\end{enumerate}
+Conversely, primary-cohort behavioral \qone\ ($\fc-\mk$) contrasts on $n=14$ active chains do \emph{not} survive BH-FDR ($q \ge 0.25$) because chain heterogeneity dominates variance: two-level hierarchical ANOVA across our three 3-seed core models yields \textbf{0.0\% training-seed variance} on all three models vs.\ \textbf{31.5\%} (Pythia-160M), \textbf{92.3\%} (SmolLM2-360M), and \textbf{75.9\%} (SmolLM2-1.7B) chain variance share. Dense-checkpoint temporal precedence confirms $t_{\text{onset}}(w_1) \le t_{\text{onset}}(w_k)$ on 12/12 qualifying chains in Pythia-160M (\texttt{step 480} vs.\ \texttt{700}) and SmolLM2-360M (\texttt{542} vs.\ \texttt{611}), plus 4/4 coarse-cadence ties at \texttt{step 1000} in SmolLM2-1.7B, while cross-chain linear mediation regressions remain null across all active cohorts.
